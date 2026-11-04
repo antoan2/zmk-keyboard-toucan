@@ -7,6 +7,14 @@
 		tapping-term-ms = <200>;                            \
 		quick-tap-ms = <125>;
 
+/* Backspace; Shift+Backspace sends Delete (Shift is released for it). */
+bspc_del: backspace_delete {
+	compatible = "zmk,behavior-mod-morph";
+	#binding-cells = <0>;
+	bindings = <&kp BACKSPACE>, <&kp DELETE>;
+	mods = <(MOD_LSFT|MOD_RSFT)>;
+};
+
 /* -------------------------------------------------------------------------- */
 /* 2) Mouse
 /* -------------------------------------------------------------------------- */

@@ -66,6 +66,7 @@ COMBOS_BY_DISPLAY_LAYER = {
         "␣",
         "ENTER",
         "Ctl+ENTER",
+        "Sft+ENTER",
         "Esc",
         "Cut",
         "Copy",

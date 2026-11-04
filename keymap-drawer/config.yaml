@@ -3,6 +3,8 @@ parse_config:
     '&vim_save': :w
     '&vim_save_quit': :wq
     SPE_ENTRY: SPE
+    '&thumb_sl NUM_L SPE_L': {t: SPE, h: NUM}
+    '&thumb_bs SYM_L 0': {t: ⌫ ⇧⌦, h: SYM}
     '&mouse_left_click_base': LClick↩BASE
     MOU_ENTRY:
       t: SPE
