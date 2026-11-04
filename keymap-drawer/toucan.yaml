@@ -41,10 +41,10 @@ layers:
   - .
   - /
   - DELETE
-  - t: ↹
-    h: num
-  - t: BACKSPACE
-    h: sym
+  - t: SPE
+    h: NUM
+  - t: ⌫ ⇧⌦
+    h: SYM
   - t: ␣
     h: nav
   - ENTER
@@ -144,7 +144,8 @@ layers:
     type: trans
   - t: ▽
     type: trans
-  - type: held
+  - t: ▽
+    type: trans
   - t: ▽
     type: trans
   - t: ▽
@@ -197,7 +198,8 @@ layers:
   - F12
   - t: ▽
     type: trans
-  - type: held
+  - t: ▽
+    type: trans
   - t: ▽
     type: trans
   - '0'
@@ -681,14 +683,14 @@ combos:
   l:
   - Combos/Symbols
 - p:
-  - 22
-  - 12
+  - 27
+  - 17
   k: '!'
   l:
   - Combos/Symbols
 - p:
-  - 27
-  - 17
+  - 22
+  - 12
   k: '?'
   l:
   - Combos/Symbols
@@ -772,6 +774,12 @@ combos:
   - 12
   - 13
   k: ENTER
+  l:
+  - Combos/Edit
+- p:
+  - 13
+  - 14
+  k: Sft+ENTER
   l:
   - Combos/Edit
 - p:
