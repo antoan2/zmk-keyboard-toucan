@@ -24,6 +24,10 @@
 // expressed as a layer that a listener child node watches for.
 #define PREC_L 6
 #define ULTRA_L 7
+// Active while wl-kbptr picks a target: the "rt" combo opens it (F16, bound in
+// Sway) and switches here; "sd"/"df" click left/right and "wer" cancels, each
+// returning to BASE_L. All keys are &trans so hint labels type as letters.
+#define KBPTR_L 8
 
 // Keyboard keys positions
 // 0  1  2  3  4  5               6  7  8  9  10 11
@@ -154,6 +158,12 @@
         #define COMBO_KEYS_SYM_LT 30 31 // "nm" -> "<"
         #define COMBO_KEYS_SYM_GT 31 32 // "m," -> ">"
         #define COMBO_KEYS_SYM_ARROW 32 33 // ",." -> "->"
+
+        // Keyboard pointer (wl-kbptr). The click/exit combos live on KBPTR_L only.
+        #define COMBO_KEYS_KBPTR 4 5 // "rt" -> F16 + KBPTR_L
+        #define COMBO_KEYS_KBPTR_LCLICK 14 15 // "sd" -> left click + BASE_L
+        #define COMBO_KEYS_KBPTR_RCLICK 15 16 // "df" -> right click + BASE_L
+        #define COMBO_KEYS_KBPTR_EXIT 2 3 4 // "wer" -> Esc + BASE_L
         #include "combos.dtsi"
     };
 
@@ -171,7 +181,7 @@
 &trans        &kp Q         &kp W         &kp E          &kp R           &kp T                       &kp Y  &kp U           &kp I          &kp O         &kp P         &trans
 &trans        &hmrl LGUI A  &hmrl LALT S  &hmrl LCTRL D  &hmsl LSHIFT F  &kp G                       &kp H  &hmsr RSHIFT J  &hmrr RCTRL K  &hmrr LALT L  SPE_ENTRY    &trans
 &trans        &kp Z         &kp X         &kp C          &kp V           &kp B                       &kp N  &kp M           &kp COMMA      &kp DOT       &kp SLASH     &trans
-                                        &kp DELETE  &thumb_sl NUM_L SPE_L &thumb_bs SYM_L 0       &space NAV_L SPACE  &kp ENTER  &kt SPACE
+                                        &kp F14     &thumb_sl NUM_L SPE_L &thumb_bs SYM_L 0       &space NAV_L SPACE  &kp ENTER  &kt SPACE
             >;
         };
 
@@ -249,6 +259,17 @@
 
         ultra_precision_layer {
             display-name = "ultra";
+            bindings = <
+&trans  &trans  &trans  &trans  &trans  &trans                 &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans                 &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans                 &trans  &trans  &trans  &trans  &trans  &trans
+                        &trans  &trans  &trans                 &trans  &trans  &trans
+            >;
+        };
+
+        // See KBPTR_L. Only its combos (combos.dtsi) do anything here.
+        kbptr_layer {
+            display-name = "kbptr";
             bindings = <
 &trans  &trans  &trans  &trans  &trans  &trans                 &trans  &trans  &trans  &trans  &trans  &trans
 &trans  &trans  &trans  &trans  &trans  &trans                 &trans  &trans  &trans  &trans  &trans  &trans

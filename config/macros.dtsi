@@ -264,4 +264,25 @@ special_oe_maj: special_oe_maj {
 	compatible = "zmk,behavior-macro";
 	#binding-cells = <0>;
 	bindings = <&kp LS(RA(K))>;
+};// Keyboard pointer (wl-kbptr). F16 opens the hint overlay (Sway binding);
+// KBPTR_L turns "sd"/"df" into clicks until a click or "wer" returns to BASE_L.
+kbptr_start: kbptr_start {
+	compatible = "zmk,behavior-macro";
+	#binding-cells = <0>;
+	bindings = <&macro_tap &kp F16 &to KBPTR_L>;
+};
+kbptr_lclick: kbptr_lclick {
+	compatible = "zmk,behavior-macro";
+	#binding-cells = <0>;
+	bindings = <&macro_tap &mkp LCLK &to BASE_L>;
+};
+kbptr_rclick: kbptr_rclick {
+	compatible = "zmk,behavior-macro";
+	#binding-cells = <0>;
+	bindings = <&macro_tap &mkp RCLK &to BASE_L>;
+};
+kbptr_exit: kbptr_exit {
+	compatible = "zmk,behavior-macro";
+	#binding-cells = <0>;
+	bindings = <&macro_tap &kp ESC &to BASE_L>;
 };
