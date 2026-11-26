@@ -40,7 +40,7 @@ layers:
   - ','
   - .
   - /
-  - DELETE
+  - Dictate
   - t: SPE
     h: NUM
   - t: ⌫ ⇧⌦
@@ -483,6 +483,79 @@ layers:
     type: trans
   - t: ▽
     type: trans
+  kbptr:
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
   Combos/Symbols:
   - ''
   - ''
@@ -521,6 +594,43 @@ layers:
   - ''
   - ''
   Combos/Edit:
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  Combos/Pointer:
   - ''
   - ''
   - ''
@@ -792,3 +902,28 @@ combos:
   a: top
   o: 0.01
   w: 50.0
+- p:
+  - 3
+  - 4
+  k: KBPTR
+  l:
+  - Combos/Pointer
+- p:
+  - 11
+  - 12
+  k: LClick↩BASE
+  l:
+  - Combos/Pointer
+- p:
+  - 12
+  - 13
+  k: RClick↩BASE
+  l:
+  - Combos/Pointer
+- p:
+  - 1
+  - 2
+  - 3
+  k: Esc↩BASE
+  l:
+  - Combos/Pointer
