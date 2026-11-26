@@ -75,12 +75,9 @@ COMBOS_BY_DISPLAY_LAYER = {
         ":w",
         ":wq",
     ],
-    # wl-kbptr: "rt" opens it (base layer); the others only fire on the kbptr layer.
+    # wl-kbptr: "rt" taps F16 to open it.
     "Combos/Pointer": [
         "KBPTR",
-        "LClick↩BASE",
-        "RClick↩BASE",
-        "Esc↩BASE",
     ],
 }
 

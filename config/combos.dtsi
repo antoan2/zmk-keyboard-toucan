@@ -9,16 +9,6 @@ compatible = "zmk,combos";
 		require-prior-idle-ms = <DEFAULT_REQUIRE_IDLE>; \
 	};
 
-// Same as COMBO, without require-prior-idle-ms: for combos pressed right after
-// typing (the wl-kbptr clicks follow the hint letters immediately).
-#define COMBO_NOIDLE(NAME, BINDINGS, KEYPOS, LAYERS, TIMEOUT) \
-	combo_##NAME { \
-		bindings = <BINDINGS>; \
-		key-positions = <KEYPOS>; \
-		layers = <LAYERS>; \
-		timeout-ms = <TIMEOUT>; \
-	};
-
 #define DEFAULT_TIMEOUT 50
 #define DEFAULT_LEFT_TIMEOUT 15
 #define DEFAULT_REQUIRE_IDLE 150
@@ -180,19 +170,7 @@ COMBO(shift_enter, &kp LS(ENTER), COMBO_KEYS_SHIFT_ENTER, BASE_L, DEFAULT_LEFT_T
 COMBO(enter_ctrl, &kp LC(ENTER), COMBO_KEYS_ENTER_CTRL, BASE_L, DEFAULT_LEFT_TIMEOUT)
 #endif
 
-// Keyboard pointer (wl-kbptr): open on BASE_L, click or cancel on KBPTR_L.
+// Keyboard pointer (wl-kbptr): F16 opens it (Sway binding).
 #ifdef COMBO_KEYS_KBPTR
 COMBO(kbptr, &kbptr_start, COMBO_KEYS_KBPTR, BASE_L, DEFAULT_TIMEOUT)
-#endif
-
-#ifdef COMBO_KEYS_KBPTR_LCLICK
-COMBO_NOIDLE(kbptr_lclick, &kbptr_lclick, COMBO_KEYS_KBPTR_LCLICK, KBPTR_L, DEFAULT_LEFT_TIMEOUT)
-#endif
-
-#ifdef COMBO_KEYS_KBPTR_RCLICK
-COMBO_NOIDLE(kbptr_rclick, &kbptr_rclick, COMBO_KEYS_KBPTR_RCLICK, KBPTR_L, DEFAULT_LEFT_TIMEOUT)
-#endif
-
-#ifdef COMBO_KEYS_KBPTR_EXIT
-COMBO_NOIDLE(kbptr_exit, &kbptr_exit, COMBO_KEYS_KBPTR_EXIT, KBPTR_L, DEFAULT_TIMEOUT)
 #endif
