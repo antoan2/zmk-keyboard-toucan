@@ -16,7 +16,8 @@ BOARD_LAYOUTS = {
 }
 # The board has 6 columns per half, but this unit has no switches on the outer
 # columns. Their key positions are dropped from the drawing, and the remaining
-# positions are renumbered to match the 36-key layout above.
+# positions are renumbered to match the 36-key layout above. The 6 pedal keys
+# (firmware positions 42-47) follow as a seventh row.
 DROPPED_KEY_POSITIONS = {
     "toucan": {0, 11, 12, 23, 24, 35},
 }

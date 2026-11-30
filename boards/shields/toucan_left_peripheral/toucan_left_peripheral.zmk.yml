@@ -1,0 +1,9 @@
+file_format: "1"
+id: toucan_left_peripheral
+name: Toucan left (peripheral)
+type: shield
+url: https://github.com/beekeeb/zmk-keyboard-toucan2
+requires: [seeeduino_xiao_ble]
+features:
+  - keys
+  - display
