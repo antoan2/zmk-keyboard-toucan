@@ -194,7 +194,7 @@
 &trans        &hmrl LGUI A  &hmrl LALT S  &hmrl LCTRL D  &hmsl LSHIFT F  &kp G                       &kp H  &hmsr RSHIFT J  &hmrr RCTRL K  &hmrr LALT L  SPE_ENTRY    &trans
 &trans        &kp Z         &kp X         &kp C          &kp V           &kp B                       &kp N  &kp M           &kp COMMA      &kp DOT       &kp SLASH     &trans
                                         &kp F14     &thumb_sl NUM_L SPE_L &thumb_bs SYM_L 0       &space NAV_L SPACE  &kp ENTER  &kt SPACE
-            &kp A    &kp B   &kp F14    &kp C   &kp D   &kp E
+            &kp A    &kp B   &kp C      &kp D   &kp E   &kp F
             >;
         };
 

@@ -33,8 +33,8 @@ Positions 42-47 are the last row of every layer, from left to right:
 
 | Unit       | left       | center     | right      |
 |------------|------------|------------|------------|
-| left foot  | 42 `A`     | 43 `B`     | 44 `F14` (push to talk) |
-| right foot | 45 `C`     | 46 `D`     | 47 `E`     |
+| left foot  | 42 `A`     | 43 `B`     | 44 `C`     |
+| right foot | 45 `D`     | 46 `E`     | 47 `F`     |
 
 The letters are a first test mapping. Pedals are transparent on the other
 layers. Pedal presses trigger the hold of a pending home-row mod (they are in
