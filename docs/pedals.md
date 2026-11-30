@@ -95,12 +95,13 @@ outer = `&kp F14` (dictation push-to-talk). Every other pedal is `&trans`.
 
 - Nothing has run on hardware yet: the dongle, the pedals, and the left half as
   a peripheral are verified by local builds only.
-- The SuperMini battery divider is unverified: the pedal shield disables `vbatt`
-  and `CONFIG_ZMK_BATTERY_REPORTING`, so the Prospector shows no pedal battery.
+- Pedal battery: the `nice_nano_v2` board reads VDDH inside the chip, with no
+  divider. This assumes the SuperMini wires B+ to VDDH like the nice!nano v2.
+  If the Prospector bar shows 0 % or nonsense for a pedal unit, set
+  `CONFIG_ZMK_BATTERY_REPORTING=n` in `config/toucan_pedal.conf`.
 - Pedal current draw and wake-up from deep sleep (`CONFIG_ZMK_SLEEP`, 1 h) are
   unmeasured. The first press after deep sleep wakes the unit and may be lost.
 - `CONFIG_PROSPECTOR_USE_AMBIENT_LIGHT_SENSOR=n` follows Beekeeb's reference
   config. Set it to `y` if the unit has the sensor.
 - Five BLE links on one central (4 peripherals + host) add latency; the dongle
   uses USB to the host to keep one radio link fewer.
-- Pedal presses do not count as hold-trigger positions for the home-row mods.

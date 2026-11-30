@@ -16,8 +16,6 @@
     chosen {
         zmk,kscan = &pedal_kscan;
         zmk,matrix-transform = &pedal_transform;
-        // The SuperMini's battery sensing circuit is unverified (see bt-pedal).
-        /delete-property/ zmk,battery;
     };
 
     pedal_kscan: pedal_kscan {
@@ -43,7 +41,6 @@
     };
 };
 
-// The nice_nano_v2 target assumes the nice!nano VDDH battery topology.
-&vbatt {
-    status = "disabled";
-};
+// Battery: the nice_nano_v2 board reads VDDH inside the nRF52840
+// (zmk,battery-nrf-vddh), no divider. This assumes the SuperMini wires B+ to
+// VDDH like the nice!nano v2 (unverified on hardware: check the Prospector bar).

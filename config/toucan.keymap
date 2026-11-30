@@ -46,6 +46,9 @@
 #define THUMB_KEYS                                          \
             36 37 38                39 40 41
 
+// Pedals count as hold triggers: A held (Super) then a pedal must give Super.
+#define PEDAL_KEYS 42 43 44 45 46 47
+
 // Every layer ends with a 6-binding pedal row: left foot outer, middle, inner,
 // then right foot inner, middle, outer.
 #define PEDALS_TRANS &trans  &trans  &trans    &trans  &trans  &trans
