@@ -1,0 +1,8 @@
+file_format: "1"
+id: toucan_dongle
+name: Toucan dongle
+type: shield
+url: https://github.com/carrefinho/prospector
+requires: [seeeduino_xiao_ble]
+features:
+  - keys

@@ -19,10 +19,14 @@
 #
 ---
 include:
+  # Prospector dongle: ZMK central, USB to the host.
   - board: seeeduino_xiao_ble
-    shield: toucan_left rgbled_adapter nice_view_gem
-    snippet: studio-rpc-usb-uart
-    cmake-args: -DCONFIG_ZMK_STUDIO=y
+    shield: toucan_dongle prospector_adapter
+  # Keyboard halves: split peripherals of the dongle.
+  # The left half uses a local shield, toucan_left_peripheral: upstream's
+  # toucan_left forces the central role's Kconfig defaults (see its README).
+  - board: seeeduino_xiao_ble
+    shield: toucan_left_peripheral rgbled_adapter nice_view
   - board: seeeduino_xiao_ble
     shield: toucan_right rgbled_adapter
   - board: seeeduino_xiao_ble
