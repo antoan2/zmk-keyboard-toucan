@@ -297,6 +297,7 @@
         // &bt and &out run on the central.
         // &dongle_bootloader (H) and &dongle_reset (J) always run on the central,
         // i.e. the dongle, which has no keys of its own.
+        // Pedals, per unit: outer = reset, middle = bootloader of that pedal unit.
         sys_layer {
             display-name = "sys";
             bindings = <
@@ -304,7 +305,7 @@
 &trans  &kp LGUI        &kp LALT      &kp LCTRL     &kp LSHFT     &trans            &dongle_bootloader  &dongle_reset  &none  &none  &none  &trans
 &trans  &out OUT_BLE    &out OUT_USB  &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2      &none        &none       &none  &none  &none  &trans
                         &trans  &trans  &trans                 &trans  &trans  &trans
-            PEDALS_TRANS
+            &sys_reset  &bootloader  &none    &none  &bootloader  &sys_reset
             >;
         };
     };

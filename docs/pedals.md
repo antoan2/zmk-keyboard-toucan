@@ -40,6 +40,11 @@ The letters are a first test mapping. Pedals are transparent on the other
 layers. Pedal presses trigger the hold of a pending home-row mod (they are in
 `hold-trigger-key-positions`), like a key of the other hand.
 
+On SYS (hold both inner thumbs), the pedals reboot their own unit: middle
+pedal = bootloader (UF2 drive appears), outer pedal = reset. The inner pedals do
+nothing there. This needs the unit to run its pedal firmware and be connected to
+the dongle; otherwise use the double reset (`RST` to `GND` twice).
+
 The pedal units use the dongle's matrix map
 (`boards/shields/toucan_dongle/toucan_matrix.h`). The right unit shifts its
 columns by 3 (`col-offset`).
