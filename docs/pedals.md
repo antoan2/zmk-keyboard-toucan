@@ -86,10 +86,39 @@ draws them left to right.
   `boards/shields/toucan_pedal/toucan_pedal.keymap` (unused on a peripheral) and
   `config/toucan_pedal.conf`.
 
-## Keymap
+## Keymap (branch `pedals-layers`)
 
-On `pedals-base`, the keymap is unchanged; the only pedal binding is left foot
-outer = `&kp F14` (dictation push-to-talk). Every other pedal is `&trans`.
+Home-row mods stay on the base. The pedals mirror the thumb holds.
+
+| Pedal  | Left foot                          | Right foot                     |
+|--------|------------------------------------|--------------------------------|
+| outer  | `&kp F14` (dictation push-to-talk) | `&kp LGUI`                     |
+| middle | `&mo NUM_L`                        | `&mo TOUCH_L` (pointer clicks) |
+| inner  | `&mo SYM_L`                        | `&mo NAV_L`                    |
+
+- `TOUCH_L` is the trackpad layer (clicks on W/E/R, slow-cursor thumbs). Held
+  from the right-foot middle pedal, or raised by a finger on the trackpad, it
+  turns the right-foot inner pedal into `LCLK` and the outer pedal into `RCLK`.
+  Pedals are `&trans` on every other layer.
+- The left outer thumb keeps `&kp F14`; thumb hold-taps are unchanged.
+
+## Pedal combos (branch `pedals-combos`)
+
+On top of the `pedals-layers` bindings. Combos are active on `BASE_L` and
+`TOUCH_L`, with an 80 ms timeout and no `require-prior-idle-ms`.
+
+| Pedals pressed together               | Positions | Output                      |
+|---------------------------------------|-----------|-----------------------------|
+| left outer + right outer              | 42 + 47   | hold `Ctrl+Shift` (`&kp LC(LSHIFT)`) |
+| left middle + right middle            | 43 + 46   | toggle `TOUCH_L` (pointer clicks stay on the right foot) |
+
+- A pedal that belongs to a combo waits up to 80 ms (or its release) before it
+  acts alone: F14, NUM, TOUCH and GUI start slightly later.
+- No pedal + home-row-key combo: any key in a combo is held back until the
+  combo timeout, so every A/S/D/F/J/K/L tap would lag while typing. The
+  home-row keys are also hold-taps; the two mechanisms fight.
+- `TOUCH_L` toggled on is dropped by the next trackpad lift (the touch
+  processor's `&mo TOUCH_L` release deactivates the layer).
 
 ## Open risks
 
@@ -105,3 +134,5 @@ outer = `&kp F14` (dictation push-to-talk). Every other pedal is `&trans`.
   config. Set it to `y` if the unit has the sensor.
 - Five BLE links on one central (4 peripherals + host) add latency; the dongle
   uses USB to the host to keep one radio link fewer.
+- `&mo TOUCH_L` is not reference-counted: lifting the finger from the trackpad
+  drops `TOUCH_L` even while the right-foot middle pedal is still held.

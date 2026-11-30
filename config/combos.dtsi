@@ -9,6 +9,17 @@ compatible = "zmk,combos";
 		require-prior-idle-ms = <DEFAULT_REQUIRE_IDLE>; \
 	};
 
+// Pedal combos: feet press less together than fingers (longer timeout), and
+// pedals are pressed right after typing (no require-prior-idle-ms).
+#define COMBO_PEDAL(NAME, BINDINGS, KEYPOS, LAYERS) \
+	combo_##NAME { \
+		bindings = <BINDINGS>; \
+		key-positions = <KEYPOS>; \
+		layers = <LAYERS>; \
+		timeout-ms = <PEDAL_TIMEOUT>; \
+	};
+
+#define PEDAL_TIMEOUT 80
 #define DEFAULT_TIMEOUT 50
 #define DEFAULT_LEFT_TIMEOUT 15
 #define DEFAULT_REQUIRE_IDLE 150
@@ -173,4 +184,13 @@ COMBO(enter_ctrl, &kp LC(ENTER), COMBO_KEYS_ENTER_CTRL, BASE_L, DEFAULT_LEFT_TIM
 // Keyboard pointer (wl-kbptr): F16 opens it (Sway binding).
 #ifdef COMBO_KEYS_KBPTR
 COMBO(kbptr, &kbptr_start, COMBO_KEYS_KBPTR, BASE_L, DEFAULT_TIMEOUT)
+#endif
+
+// Pedals. Both layers: TOUCH_L must be able to toggle itself off.
+#ifdef COMBO_KEYS_PEDAL_CTRL_SHIFT
+COMBO_PEDAL(pedal_ctrl_shift, &kp LC(LSHIFT), COMBO_KEYS_PEDAL_CTRL_SHIFT, BASE_L TOUCH_L)
+#endif
+
+#ifdef COMBO_KEYS_PEDAL_TOUCH
+COMBO_PEDAL(pedal_touch, &tog TOUCH_L, COMBO_KEYS_PEDAL_TOUCH, BASE_L TOUCH_L)
 #endif

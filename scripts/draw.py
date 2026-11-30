@@ -80,6 +80,10 @@ COMBOS_BY_DISPLAY_LAYER = {
     "Combos/Pointer": [
         "KBPTR",
     ],
+    "Combos/Pedals": [
+        "Ctrl+Shift",
+        "TOUCH ↔",
+    ],
 }
 
 
