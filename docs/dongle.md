@@ -13,8 +13,8 @@ halves are BLE split peripherals of it.
 Prospector module: `carrefinho/prospector-zmk-module`, branch `main` (targets
 ZMK v0.3). Do not use `feat/new-status-screens`: it needs ZMK main.
 
-The keymap already has 48 positions: 42 keyboard keys and a pedal row (42-47),
-transparent on every layer until pedal units exist. `toucan_matrix.h` holds the
+The keymap has 48 positions: 42 keyboard keys and a pedal row (42-47), see
+[pedals.md](pedals.md). `toucan_matrix.h` holds the
 matrix map.
 
 ## Flash order

@@ -1,0 +1,11 @@
+file_format: "1"
+id: toucan_pedal
+name: Toucan pedal unit
+type: shield
+url: https://github.com/rittme/bt-pedal
+requires: [nice_nano_v2]
+features:
+  - keys
+siblings:
+  - toucan_pedal_left
+  - toucan_pedal_right

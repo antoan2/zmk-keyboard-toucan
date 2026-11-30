@@ -1,0 +1,23 @@
+if SHIELD_TOUCAN_PEDAL_LEFT
+
+config ZMK_KEYBOARD_NAME
+    default "Toucan pedal L"
+
+endif
+
+if SHIELD_TOUCAN_PEDAL_RIGHT
+
+config ZMK_KEYBOARD_NAME
+    default "Toucan pedal R"
+
+endif
+
+if SHIELD_TOUCAN_PEDAL_LEFT || SHIELD_TOUCAN_PEDAL_RIGHT
+
+config ZMK_SPLIT
+    default y
+
+config ZMK_SPLIT_ROLE_CENTRAL
+    default n
+
+endif
