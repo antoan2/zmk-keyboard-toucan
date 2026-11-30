@@ -24,7 +24,7 @@
 // expressed as a layer that a listener child node watches for.
 #define PREC_L 6
 #define ULTRA_L 7
-// System layer: hold NUM (thumb 37) and NAV (thumb 39) together.
+// System layer: hold SYM (thumb 38) and NAV (thumb 39), the two inner thumbs.
 #define SYS_L 8
 
 // Keyboard keys positions
@@ -177,7 +177,7 @@
     conditional_layers {
         compatible = "zmk,conditional-layers";
         sys_tri_layer {
-            if-layers = <NUM_L NAV_L>;
+            if-layers = <SYM_L NAV_L>;
             then-layer = <SYS_L>;
         };
     };
@@ -287,16 +287,19 @@
             >;
         };
 
-        // Reached by holding NUM and NAV (conditional layer above).
+        // Reached by holding SYM and NAV, the two inner thumbs (conditional layer
+        // above). Both layers keep thumbs 38 and 39 transparent, so either order works.
         // Left hand: the former NUM system keys, at the same positions.
         // &bootloader and &sys_reset run on the half where the key is pressed:
         // T/R act on the left half, the mirrored Y/U on the right one.
         // &bt and &out run on the central.
+        // &dongle_bootloader (H) and &dongle_reset (J) always run on the central,
+        // i.e. the dongle, which has no keys of its own.
         sys_layer {
             display-name = "sys";
             bindings = <
 &trans  &bt BT_CLR_ALL  &bt BT_CLR    &out OUT_TOG  &sys_reset    &bootloader       &bootloader  &sys_reset  &none  &none  &none  &trans
-&trans  &kp LGUI        &kp LALT      &kp LCTRL     &kp LSHFT     &trans            &none        &none       &none  &none  &none  &trans
+&trans  &kp LGUI        &kp LALT      &kp LCTRL     &kp LSHFT     &trans            &dongle_bootloader  &dongle_reset  &none  &none  &none  &trans
 &trans  &out OUT_BLE    &out OUT_USB  &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2      &none        &none       &none  &none  &none  &trans
                         &trans  &trans  &trans                 &trans  &trans  &trans
             PEDALS_TRANS
