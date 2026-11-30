@@ -103,3 +103,5 @@ ht_num_fn: hold_tap_num_fn {
 #define HT_7_F7 HT_NUM_FN(NUMBER_7, F7)
 #define HT_8_F8 HT_NUM_FN(NUMBER_8, F8)
 #define HT_9_F9 HT_NUM_FN(NUMBER_9, F9)
+#define HT_STAR_F10 HT_NUM_FN(ASTRK, F10)
+#define HT_SLASH_F11 HT_NUM_FN(FSLH, F11)

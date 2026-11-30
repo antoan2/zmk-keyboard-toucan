@@ -30,6 +30,9 @@ parse_config:
     HT_7_F7: {t: '7', h: F7}
     HT_8_F8: {t: '8', h: F8}
     HT_9_F9: {t: '9', h: F9}
+    HT_STAR_F10: {t: '*', h: F10}
+    HT_SLASH_F11: {t: /, h: F11}
+    '&hmsl LSHIFT DOT': {t: ., h: Shift}
     ACC_E_AIGU: {t: é, h: É}
     ACC_E_GRAVE: {t: è, h: È}
     ACC_E_HAT: {t: ê, h: Ê}
