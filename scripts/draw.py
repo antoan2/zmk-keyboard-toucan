@@ -21,6 +21,20 @@ BOARD_LAYOUTS = {
 DROPPED_KEY_POSITIONS = {
     "toucan": {0, 11, 12, 23, 24, 35},
 }
+# Keys held to reach each layer, by firmware key position, labelled with the
+# layer they hold. keymap-drawer only detects some of them on its own: it misses
+# the NUM and SYM thumbs (custom hold-taps whose tap is not &kp) and the second
+# key of a conditional layer such as SYS.
+HELD_KEYS = {
+    "toucan": {
+        "nav": {39: "NAV"},
+        "sym": {38: "SYM"},
+        "num": {37: "NUM"},
+        "sys": {38: "SYM", 39: "NAV"},
+        "prec": {37: "PREC"},
+        "ultra": {36: "ULTRA"},
+    },
+}
 # Opinionated combo display layout:
 # - key = virtual layer name
 # - value = list of combo labels (the combo "k" value in generated YAML)
@@ -162,12 +176,25 @@ def drop_key_positions(data: dict, dropped: set[int]) -> None:
         combo["p"] = [p - sum(d < p for d in dropped) for p in combo["p"] if p not in dropped]
 
 
+def mark_held_keys(data: dict, held: dict[str, dict[int, str]]) -> None:
+    layers = data.get("layers") or {}
+    for name, keys in held.items():
+        rows = layers.get(name)
+        if not rows:
+            continue
+        flat = [key for row in rows for key in row] if isinstance(rows[0], list) else rows
+        for pos, label in keys.items():
+            flat[pos] = {"t": label, "type": "held"}
+        layers[name] = flat
+
+
 def transform_yaml(
     yaml_path: Path,
     yaml_module,
     combo_lookup: dict[str, str],
     layout: dict[str, str] | None = None,
     dropped: set[int] | None = None,
+    held: dict[str, dict[int, str]] | None = None,
 ) -> None:
     data = yaml_module.safe_load(yaml_path.read_text(encoding="utf-8")) or {}
     combos = data.get("combos", []) or []
@@ -176,6 +203,10 @@ def transform_yaml(
 
     if layout:
         data["layout"] = layout
+
+    # Firmware positions: mark held keys before dropping the unused columns.
+    if held:
+        mark_held_keys(data, held)
 
     if dropped:
         drop_key_positions(data, dropped)
@@ -255,7 +286,12 @@ def draw_one(
     yaml_file.write_text(parsed or "", encoding="utf-8")
 
     transform_yaml(
-        yaml_file, yaml_module, combo_lookup, layout, DROPPED_KEY_POSITIONS.get(board)
+        yaml_file,
+        yaml_module,
+        combo_lookup,
+        layout,
+        DROPPED_KEY_POSITIONS.get(board),
+        HELD_KEYS.get(board),
     )
 
     drawn = run(

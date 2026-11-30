@@ -200,3 +200,8 @@ parse_config:
   draw_config:
     separate_combo_diagrams: true
     combo_diagrams_scale: 2
+draw_config:
+  # Held layer keys: the default pale pink is hard to tell from a plain key.
+  svg_extra_style: |
+    rect.held, rect.combo.held { fill: #e8604c; stroke: #a83224; }
+    text.held { fill: #ffffff; font-weight: bold; }
