@@ -50,17 +50,12 @@ layers:
   - ENTER
   - t: ␣
     h: toggle
+  - A
+  - B
   - Push to talk
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
+  - C
+  - D
+  - E
   nav:
   - t: ▽
     type: trans
