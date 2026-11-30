@@ -110,7 +110,8 @@ layers:
     type: trans
   - t: ▽
     type: trans
-  - type: held
+  - t: NAV
+    type: held
   - t: ▽
     type: trans
   - t: ▽
@@ -166,8 +167,8 @@ layers:
     type: trans
   - t: ▽
     type: trans
-  - t: ▽
-    type: trans
+  - t: SYM
+    type: held
   - t: ▽
     type: trans
   - t: ▽
@@ -231,8 +232,8 @@ layers:
   - F12
   - t: ▽
     type: trans
-  - t: ▽
-    type: trans
+  - t: NUM
+    type: held
   - t: ▽
     type: trans
   - '0'
@@ -471,7 +472,8 @@ layers:
     type: trans
   - t: ▽
     type: trans
-  - type: held
+  - t: PREC
+    type: held
   - t: ▽
     type: trans
   - t: ▽
@@ -553,7 +555,8 @@ layers:
     type: trans
   - t: ▽
     type: trans
-  - type: held
+  - t: ULTRA
+    type: held
   - t: ▽
     type: trans
   - t: ▽
@@ -615,9 +618,10 @@ layers:
     type: trans
   - t: ▽
     type: trans
-  - t: ▽
-    type: trans
-  - type: held
+  - t: SYM
+    type: held
+  - t: NAV
+    type: held
   - t: ▽
     type: trans
   - t: ▽
