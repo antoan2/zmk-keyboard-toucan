@@ -31,13 +31,20 @@ press) with the case closed.
 
 Positions 42-47 are the last row of every layer, from left to right:
 
-| Unit       | left       | center     | right      |
-|------------|------------|------------|------------|
-| left foot  | 42 `A`     | 43 `B`     | 44 `C`     |
-| right foot | 45 `D`     | 46 `E`     | 47 `F`     |
+| Unit       | left                        | center                  | right                      |
+|------------|-----------------------------|-------------------------|----------------------------|
+| left foot  | 42 mouse mode, toggle       | 43 push to talk (`F14`) | 44 mouse mode, while held  |
+| right foot | 45 `D`                      | 46 `E`                  | 47 `F`                     |
 
-The letters are a first test mapping. Pedals are transparent on the other
-layers. Pedal presses trigger the hold of a pending home-row mod (they are in
+- 42 `&tog M_TOG`: press to enter the TOGGLE mouse mode, press again to leave.
+- 43 `&kp F14`: hold to talk. Hyprland starts dictation on press and stops it
+  on release.
+- 44 `&mo M_HOLD`: the HOLD mouse mode is active while the pedal is down.
+- 45-47 are test letters.
+
+See [mouse.md](mouse.md) for both mouse modes. Pedals are transparent on the
+other layers, so the three left pedals do the same thing everywhere except on
+SYS. Pedal presses trigger the hold of a pending home-row mod (they are in
 `hold-trigger-key-positions`), like a key of the other hand.
 
 On SYS (hold both inner thumbs), the pedals reboot their own unit: middle

@@ -7,6 +7,7 @@
 - **Keymap**: [config/toucan.keymap](config/toucan.keymap)
 - **Prospector dongle**: [docs/dongle.md](docs/dongle.md) (flash and pairing order, screens, risks)
 - **Foot pedals**: [docs/pedals.md](docs/pedals.md) (wiring, mapping, flash and pairing)
+- **Mouse modes**: [docs/mouse.md](docs/mouse.md) (keys, tuning, PC client `client/`, config page)
 - **General configs**: [config/toucan_left.conf](config/toucan_left.conf) and [config/toucan_right.conf](config/toucan_right.conf)
 - **Swipe, zoom and touch-layer bindings**: the `&swipe_button_mapper`, `&zip_zoom_mapper` and `&is_touching_processor` overrides in [config/toucan.keymap](config/toucan.keymap)
 - **Trackpad settings**: the `&tps43_trackpad` override in [config/toucan_right.keymap](config/toucan_right.keymap), on top of upstream's node in [boards/shields/toucan/toucan_right.overlay](boards/shields/toucan/toucan_right.overlay)
