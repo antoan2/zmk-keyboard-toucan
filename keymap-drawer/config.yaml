@@ -21,6 +21,7 @@ parse_config:
     '&kp LS(RGUI)': ⇧+Gui
     '&caps_word': CAPS
     '&tog NAV_L': NAV ↔
+    '&tog NOMAD_L': NOMAD ↔
     HT_1_F1: {t: '1', h: F1}
     HT_2_F2: {t: '2', h: F2}
     HT_3_F3: {t: '3', h: F3}

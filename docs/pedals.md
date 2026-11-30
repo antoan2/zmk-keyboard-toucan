@@ -86,10 +86,30 @@ draws them left to right.
   `boards/shields/toucan_pedal/toucan_pedal.keymap` (unused on a peripheral) and
   `config/toucan_pedal.conf`.
 
-## Keymap
+## Keymap (branch `pedals-mods`)
 
-On `pedals-base`, the keymap is unchanged; the only pedal binding is left foot
-outer = `&kp F14` (dictation push-to-talk). Every other pedal is `&trans`.
+The feet hold the modifiers, so the default base has plain letters.
+
+| Pedal       | Left foot            | Right foot      |
+|-------------|----------------------|-----------------|
+| outer       | `&kp F14` (dictation push-to-talk) | `&kp LALT` |
+| middle      | `&mo SYM_L`          | `&kp LSHIFT`    |
+| inner       | `&mo NAV_L`          | `&kp LCTRL`     |
+
+- Left outer thumb: `&kp LGUI` (was `&kp F14`, now on the left outer pedal).
+- `TOUCH_L` (raised while a finger rests on the trackpad): the right-foot pedals
+  click, inner `LCLK`, middle `RCLK`, outer `MCLK`. Pedals are `&trans` on every
+  other layer.
+- Nomad mode, for the laptop without pedals: the `qp` combo (positions 1 + 10)
+  toggles `NOMAD_L`, the former base with home-row mods on A S D F / J K L and
+  `F14` back on the left outer thumb. `NOMAD_L` is layer 1, right above
+  `BASE_L`, so held layers (`NAV_L`, `SYM_L`...) still win over it. All combos
+  list `BASE_L NOMAD_L` (`TYPING_LAYERS`): ZMK matches a combo against the
+  highest active layer only.
+- Layer indices: `BASE_L 0`, `NOMAD_L 1`, `NAV_L 2`, `SYM_L 3`, `NUM_L 4`,
+  `SPE_L 5`, `TOUCH_L 6`, `PREC_L 7`, `ULTRA_L 8`. Everything refers to them by
+  name (input processors, combos), so the shift is transparent.
+- Thumb hold-taps are unchanged.
 
 ## Open risks
 

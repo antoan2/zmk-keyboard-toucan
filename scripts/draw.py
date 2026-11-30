@@ -79,6 +79,7 @@ COMBOS_BY_DISPLAY_LAYER = {
     # wl-kbptr: "rt" taps F16 to open it.
     "Combos/Pointer": [
         "KBPTR",
+        "NOMAD ↔",
     ],
 }
 
