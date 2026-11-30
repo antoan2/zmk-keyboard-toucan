@@ -197,10 +197,9 @@ parse_config:
     combo_vim_save: {draw_separate: true}
     combo_vim_save_quit: {draw_separate: true}
 
-  draw_config:
-    separate_combo_diagrams: true
-    combo_diagrams_scale: 2
 draw_config:
+  # Keep separate_combo_diagrams off: it empties the grouped combo layers that
+  # scripts/draw.py builds (Combos/Symbols, Combos/Edit, Combos/Pointer).
   # Held layer keys: the default pale pink is hard to tell from a plain key.
   svg_extra_style: |
     rect.held, rect.combo.held { fill: #e8604c; stroke: #a83224; }
