@@ -1,11 +1,12 @@
 parse_config:
   raw_binding_map:
     '&vim_save': :w
-    '&kp F14': Dictate
+    '&kp F14': Push to talk
+    '&bootloader': Boot
+    '&sys_reset': Reset
+    '&dongle_bootloader': Dongle Boot
+    '&dongle_reset': Dongle Reset
     '&kbptr_start': KBPTR
-    '&kbptr_lclick': LClick↩BASE
-    '&kbptr_rclick': RClick↩BASE
-    '&kbptr_exit': Esc↩BASE
     '&vim_save_quit': :wq
     SPE_ENTRY: SPE
     '&thumb_sl NUM_L SPE_L': {t: SPE, h: NUM}
@@ -33,6 +34,9 @@ parse_config:
     HT_7_F7: {t: '7', h: F7}
     HT_8_F8: {t: '8', h: F8}
     HT_9_F9: {t: '9', h: F9}
+    HT_STAR_F10: {t: '*', h: F10}
+    HT_SLASH_F11: {t: /, h: F11}
+    '&hmsl LSHIFT DOT': {t: ., h: Shift}
     ACC_E_AIGU: {t: é, h: É}
     ACC_E_GRAVE: {t: è, h: È}
     ACC_E_HAT: {t: ê, h: Ê}
@@ -193,6 +197,10 @@ parse_config:
     combo_vim_save: {draw_separate: true}
     combo_vim_save_quit: {draw_separate: true}
 
-  draw_config:
-    separate_combo_diagrams: true
-    combo_diagrams_scale: 2
+draw_config:
+  # Keep separate_combo_diagrams off: it empties the grouped combo layers that
+  # scripts/draw.py builds (Combos/Symbols, Combos/Edit, Combos/Pointer).
+  # Held layer keys: the default pale pink is hard to tell from a plain key.
+  svg_extra_style: |
+    rect.held, rect.combo.held { fill: #e8604c; stroke: #a83224; }
+    text.held { fill: #ffffff; font-weight: bold; }

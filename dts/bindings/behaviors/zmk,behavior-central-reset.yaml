@@ -1,0 +1,14 @@
+description: |
+  Reset or bootloader behavior that always runs on the split central (the
+  dongle), wherever the key was pressed. ZMK's own &sys_reset and &bootloader
+  run on the half that sent the key press, so they cannot reach a dongle.
+
+compatible: "zmk,behavior-central-reset"
+
+include: zero_param.yaml
+
+properties:
+  type:
+    type: int
+    default: 0
+    description: Value passed to sys_reboot(). RST_UF2 enters the UF2 bootloader.

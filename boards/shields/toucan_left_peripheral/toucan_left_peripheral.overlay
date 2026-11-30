@@ -1,0 +1,15 @@
+// Left half as a split peripheral of the Prospector dongle.
+//
+// Reuses upstream's left overlay unchanged (matrix, nice!view SPI), then turns
+// off the trackpad input chain: upstream enables it for a central left half,
+// and on a peripheral an input-split without a `device` fails a BUILD_ASSERT.
+// The trackpad is on the right half; the dongle listens to it.
+#include "../toucan/toucan_left.overlay"
+
+&trackpad_listener {
+    status = "disabled";
+};
+
+&trackpad_split {
+    status = "disabled";
+};
