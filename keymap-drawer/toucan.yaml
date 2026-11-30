@@ -52,10 +52,10 @@ layers:
     h: toggle
   - A
   - B
-  - Push to talk
   - C
   - D
   - E
+  - F
   nav:
   - t: ▽
     type: trans
