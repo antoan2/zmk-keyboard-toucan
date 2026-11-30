@@ -577,36 +577,35 @@ layers:
   - t: ▽
     type: trans
   sys:
-  - Boot
-  - Reset
-  - BT CLR
-  - ''
   - BT CLR ALL
-  - ''
-  - ''
-  - ''
+  - BT CLR
+  - OUT TOG
   - Reset
   - Boot
+  - Boot
+  - Reset
+  - ''
+  - ''
+  - ''
+  - Gui
+  - Alt
+  - Ctrl
+  - Shift
+  - t: ▽
+    type: trans
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - OUT BLE
+  - OUT USB
   - t: BT
     h: '0'
   - t: BT
     h: '1'
   - t: BT
     h: '2'
-  - t: BT
-    h: '3'
-  - t: BT
-    h: '4'
-  - ''
-  - ''
-  - ''
-  - ''
-  - ''
-  - OUT USB
-  - OUT BLE
-  - OUT TOG
-  - ''
-  - ''
   - ''
   - ''
   - ''
