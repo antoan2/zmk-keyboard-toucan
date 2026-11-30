@@ -19,9 +19,22 @@
 #
 ---
 include:
+  # Prospector dongle: ZMK central, USB to the host.
   - board: seeeduino_xiao_ble
-    shield: toucan_left rgbled_adapter nice_view_gem
+    shield: toucan_dongle prospector_adapter
+  # Keyboard halves: split peripherals of the dongle.
+  # The left half uses a local shield, toucan_left_peripheral: upstream's
+  # toucan_left forces the central role's Kconfig defaults (see its README).
+  - board: seeeduino_xiao_ble
+    shield: toucan_left_peripheral rgbled_adapter nice_view
   - board: seeeduino_xiao_ble
     shield: toucan_right rgbled_adapter
+  # Pedal units (nRF52840 SuperMini = nice_nano_v2): split peripherals.
+  - board: nice_nano_v2
+    shield: toucan_pedal_left
+  - board: nice_nano_v2
+    shield: toucan_pedal_right
   - board: seeeduino_xiao_ble
+    shield: settings_reset
+  - board: nice_nano_v2
     shield: settings_reset

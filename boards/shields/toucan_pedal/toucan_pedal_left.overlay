@@ -1,0 +1,2 @@
+// Left-foot unit: left/center/right pedals = outer/middle/inner = positions 42/43/44.
+#include "toucan_pedal.dtsi"

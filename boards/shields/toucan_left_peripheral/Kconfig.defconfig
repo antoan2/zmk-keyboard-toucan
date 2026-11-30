@@ -1,0 +1,23 @@
+# Same defaults as upstream's toucan_left, minus the central role and the
+# central battery options. Upstream's Kconfig.defconfig gives
+# ZMK_SPLIT_BLE_CENTRAL_BATTERY_LEVEL_FETCHING/PROXY a `default y` outside
+# `if ZMK_SPLIT_ROLE_CENTRAL`: a .conf cannot turn them off, and the proxy
+# fails to compile on a peripheral.
+if SHIELD_TOUCAN_LEFT_PERIPHERAL
+
+config ZMK_KEYBOARD_NAME
+    default "Toucan"
+
+config SPI
+    default y
+
+config ZMK_SPLIT
+    default y
+
+config ZMK_POINTING
+    default y
+
+config RGBLED_WIDGET_BATTERY_LEVEL_HIGH
+    default 40
+
+endif

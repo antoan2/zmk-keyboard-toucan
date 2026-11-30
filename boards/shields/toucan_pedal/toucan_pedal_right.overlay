@@ -1,0 +1,6 @@
+// Right-foot unit: left/center/right pedals = inner/middle/outer = positions 45/46/47.
+#include "toucan_pedal.dtsi"
+
+&pedal_transform {
+    col-offset = <3>;
+};

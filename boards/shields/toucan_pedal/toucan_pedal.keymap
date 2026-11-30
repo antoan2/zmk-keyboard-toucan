@@ -1,0 +1,13 @@
+// Unused: a split peripheral only reports key positions. The bindings of the
+// pedals live in config/toucan.keymap, which runs on the dongle (central).
+#include <behaviors.dtsi>
+
+/ {
+    keymap {
+        compatible = "zmk,keymap";
+
+        default_layer {
+            bindings = <&none &none &none>;
+        };
+    };
+};

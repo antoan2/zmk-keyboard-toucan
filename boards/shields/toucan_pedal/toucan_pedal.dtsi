@@ -1,0 +1,49 @@
+// Pedal unit: a PCsensor FS2020U1 with mechanical microswitches, wired to an
+// nRF52840 SuperMini (built as nice_nano_v2). Wiring follows rittme/bt-pedal:
+// each switch sits between its GPIO and GND, internal pull-up, active low.
+//
+//   physical pedal   GPIO    kscan column
+//   left             P0.31   0
+//   center           P0.29   1
+//   right            P0.02   2
+//
+// Both units are wired the same way. The overlays only shift the columns so
+// the keys land on the right key positions of the dongle's matrix.
+#include <dt-bindings/gpio/gpio.h>
+#include "../toucan_dongle/toucan_matrix.h"
+
+/ {
+    chosen {
+        zmk,kscan = &pedal_kscan;
+        zmk,matrix-transform = &pedal_transform;
+        // The SuperMini's battery sensing circuit is unverified (see bt-pedal).
+        /delete-property/ zmk,battery;
+    };
+
+    pedal_kscan: pedal_kscan {
+        compatible = "zmk,kscan-gpio-direct";
+        wakeup-source;
+        debounce-press-ms = <5>;
+        debounce-release-ms = <5>;
+        input-gpios
+            = <&gpio0 31 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>
+            , <&gpio0 29 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>
+            , <&gpio0 2 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>
+            ;
+    };
+
+    // Same map as the dongle. The direct kscan reports row 0, columns 0-2;
+    // row-offset moves it to the pedal row (row 4), col-offset picks the foot.
+    pedal_transform: pedal_transform {
+        compatible = "zmk,matrix-transform";
+        rows = <TOUCAN_MATRIX_ROWS>;
+        columns = <TOUCAN_MATRIX_COLUMNS>;
+        row-offset = <4>;
+        map = <TOUCAN_MATRIX_MAP>;
+    };
+};
+
+// The nice_nano_v2 target assumes the nice!nano VDDH battery topology.
+&vbatt {
+    status = "disabled";
+};
