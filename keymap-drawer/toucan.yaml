@@ -67,8 +67,7 @@ layers:
   - HOME
   - ↑
   - END
-  - t: ▽
-    type: trans
+  - PSCRN
   - t: ▽
     type: trans
   - PLAY PAUSE
