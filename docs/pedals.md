@@ -44,24 +44,47 @@ The pedal units use the dongle's matrix map
 (`boards/shields/toucan_dongle/toucan_matrix.h`). The right unit shifts its
 columns by 3 (`col-offset`).
 
-## Flash and pairing
+## Flash, test and pairing
 
-1. On each pedal unit, with the battery and USB-C connected: double-reset
-   (`RST` to `GND` twice), flash `settings_reset`, double-reset again, flash
-   `toucan_pedal_left` or `toucan_pedal_right`.
-2. Flash the dongle with this branch's `toucan_dongle prospector_adapter`
-   (4 peripherals instead of 2).
-3. Power the left-foot unit, then the right-foot unit. The Prospector battery
-   bar orders peripherals by pairing order.
+Flash order matters only once: the dongle stores each peripheral's address in
+a numbered slot, in the order they first connect, and keeps it until a
+`settings_reset`. The halves already hold slots 0 and 1.
+
+1. Flash the dongle with this branch's `toucan_dongle prospector_adapter`
+   (4 peripherals instead of 2). Wait for both halves to reconnect.
+2. Left-foot unit alone on USB, right-foot unit unpowered, no battery yet:
+   double-reset (`RST` to `GND` twice), flash `settings_reset`, double-reset
+   again, flash `toucan_pedal_left`. It pairs as soon as it boots: slot 2.
+3. Test it before soldering the switches: touch `031`, `029` or `002` to `GND`
+   with tweezers. Never connect `B+`, `RAW` or `VCC` to `GND`.
+4. Same for the right-foot unit with `toucan_pedal_right`: slot 3.
+5. Solder the switches with USB unplugged, test again on USB.
+6. Solder the battery last, USB unplugged. Check its polarity first.
 
 If the halves no longer connect: `settings_reset` on every board, then pair
 left half, right half, left-foot unit, right-foot unit.
 
+## Screen
+
+The Prospector shows the battery levels in a 2x2 grid, in slot order:
+
+```
+left half %     right half %
+left half bar   right half bar
+left pedal bar  right pedal bar
+left pedal %    right pedal %
+```
+
+The layout comes from our fork of the Prospector module
+(`antoan2/prospector-zmk-module`, branch `toucan-battery-grid`, see
+`config/west.yml`).
+
 ## Risks
 
 - Not run on hardware yet; verified by local builds only.
-- Keeping the halves' bonds when the dongle goes from 2 to 4 peripherals is
-  unverified.
+- Keeping the halves' slots when the dongle goes from 2 to 4 peripherals is
+  unverified (flashing should not erase the settings partition).
+- The 2x2 screen layout is unverified on the display.
 - Battery: the `nice_nano_v2` board reads VDDH inside the chip. This assumes
   the SuperMini wires `B+` to VDDH like the nice!nano v2. If the Prospector bar
   shows 0 % or nonsense, set `CONFIG_ZMK_BATTERY_REPORTING=n` in
