@@ -199,7 +199,7 @@
         nav_layer {
             display-name = "nav";
             bindings = <
-&trans  &trans          &kp HOME        &kp UP          &kp END           &trans                 &trans  &kp K_PLAY_PAUSE   &kp K_MUTE      &trans        &trans        &trans
+&trans  &trans          &kp HOME        &kp UP          &kp END           &kp PSCRN              &trans  &kp K_PLAY_PAUSE   &kp K_MUTE      &trans        &trans        &trans
 &trans  &trans          &kp LEFT        &kp DOWN        &kp RIGHT         &trans                 &trans  &kp RSHIFT         &kp RCTRL       &kp LALT      &kp RGUI      &trans
 &trans  &trans          &trans          &kp PAGE_UP     &kp PAGE_DOWN     &trans                 &trans  &kp K_VOL_DN       &kp K_VOL_UP    &trans        &kp LS(RGUI)  &trans
                                         &trans  &trans  &trans            &trans  &trans  &trans
