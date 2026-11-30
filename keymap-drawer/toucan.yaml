@@ -13,22 +13,15 @@ layers:
   - I
   - O
   - P
-  - t: A
-    h: Gui
-  - t: S
-    h: Alt
-  - t: D
-    h: Ctrl
-  - t: F
-    h: Shift
+  - A
+  - S
+  - D
+  - F
   - G
   - H
-  - t: J
-    h: Shift
-  - t: K
-    h: Ctrl
-  - t: L
-    h: Alt
+  - J
+  - K
+  - L
   - SPE
   - Z
   - X
@@ -40,7 +33,7 @@ layers:
   - ','
   - .
   - /
-  - Dictate
+  - Gui
   - t: SPE
     h: NUM
   - t: ⌫ ⇧⌦
@@ -50,6 +43,96 @@ layers:
   - ENTER
   - t: ␣
     h: toggle
+  - Dictate
+  - sym
+  - nav
+  - Ctrl
+  - LSHIFT
+  - Alt
+  nomad:
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: A
+    h: Gui
+  - t: S
+    h: Alt
+  - t: D
+    h: Ctrl
+  - t: F
+    h: Shift
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: J
+    h: Shift
+  - t: K
+    h: Ctrl
+  - t: L
+    h: Alt
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - Dictate
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
   nav:
   - t: ▽
     type: trans
@@ -105,6 +188,18 @@ layers:
     type: trans
   - t: ▽
     type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
   sym:
   - '~'
   - '@'
@@ -144,6 +239,17 @@ layers:
     type: trans
   - t: ▽
     type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - type: held
   - t: ▽
     type: trans
   - t: ▽
@@ -205,6 +311,18 @@ layers:
   - '0'
   - ','
   - .
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
   special:
   - éé
   - t: é
@@ -257,6 +375,18 @@ layers:
   - dead "
   - t: œ
     h: Œ
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
   - t: ▽
     type: trans
   - t: ▽
@@ -339,6 +469,15 @@ layers:
     type: trans
   - t: ▽
     type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - LClick
+  - RClick
+  - MClick
   prec:
   - t: ▽
     type: trans
@@ -403,6 +542,18 @@ layers:
   - t: ▽
     type: trans
   - type: held
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
   - t: ▽
     type: trans
   - t: ▽
@@ -483,67 +634,6 @@ layers:
     type: trans
   - t: ▽
     type: trans
-  kbptr:
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
   - t: ▽
     type: trans
   - t: ▽
@@ -557,6 +647,12 @@ layers:
   - t: ▽
     type: trans
   Combos/Symbols:
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
   - ''
   - ''
   - ''
@@ -630,7 +726,19 @@ layers:
   - ''
   - ''
   - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
   Combos/Pointer:
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
   - ''
   - ''
   - ''
@@ -909,21 +1017,8 @@ combos:
   l:
   - Combos/Pointer
 - p:
-  - 11
-  - 12
-  k: LClick↩BASE
-  l:
-  - Combos/Pointer
-- p:
-  - 12
-  - 13
-  k: RClick↩BASE
-  l:
-  - Combos/Pointer
-- p:
-  - 1
-  - 2
-  - 3
-  k: Esc↩BASE
+  - 0
+  - 9
+  k: NOMAD ↔
   l:
   - Combos/Pointer
