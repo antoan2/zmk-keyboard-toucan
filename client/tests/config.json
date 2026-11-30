@@ -1,0 +1,11 @@
+{
+  "default_profile": "grid",
+  "monitor_order": ["TALL"],
+  "profiles": {
+    "grid": {},
+    "wide": {"grid": {"cols": 4, "rows": 3}, "exclude_reserved": false},
+    "refine": {"mode": "refine", "exclude_reserved": false},
+    "window": {"area": "window"},
+    "tuned": {"margin": 100, "offset": {"x": 5, "y": -5}, "exclude_reserved": false, "marker": {"type": "notify", "ms": 300}}
+  }
+}

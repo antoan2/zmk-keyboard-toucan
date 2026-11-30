@@ -1,0 +1,5 @@
+[
+  {"id": 0, "name": "LEFT", "width": 1920, "height": 1080, "x": 0, "y": 0, "scale": 1.0, "transform": 0, "reserved": [0, 30, 0, 0], "focused": true, "disabled": false},
+  {"id": 1, "name": "HIDPI", "width": 3840, "height": 2160, "x": 1920, "y": 0, "scale": 2.0, "transform": 0, "reserved": [0, 0, 0, 0], "focused": false, "disabled": false},
+  {"id": 2, "name": "TALL", "width": 1920, "height": 1200, "x": 3840, "y": 0, "scale": 1.0, "transform": 1, "reserved": [0, 0, 0, 0], "focused": false, "disabled": false}
+]
