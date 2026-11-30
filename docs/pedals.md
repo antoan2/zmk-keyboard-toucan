@@ -94,5 +94,5 @@ The layout comes from our fork of the Prospector module
   the SuperMini wires `B+` to VDDH like the nice!nano v2. If the Prospector bar
   shows 0 % or nonsense, set `CONFIG_ZMK_BATTERY_REPORTING=n` in
   `config/toucan_pedal.conf`.
-- Deep sleep after 1 h (`CONFIG_ZMK_SLEEP`): the first press wakes the unit and
-  may be lost.
+- Deep sleep is off (`CONFIG_ZMK_SLEEP=n`): a unit did not wake from it on a
+  pedal press. The battery drains faster; re-enable once wake-up is verified.
