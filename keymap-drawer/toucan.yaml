@@ -593,8 +593,8 @@ layers:
   - Shift
   - t: ▽
     type: trans
-  - ''
-  - ''
+  - Dongle Boot
+  - Dongle Reset
   - ''
   - ''
   - ''
