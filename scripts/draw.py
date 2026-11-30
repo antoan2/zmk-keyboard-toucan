@@ -33,6 +33,12 @@ HELD_KEYS = {
         "sys": {38: "SYM", 39: "NAV"},
         "prec": {37: "PREC"},
         "ultra": {36: "ULTRA"},
+        # Mouse modes: "mouse" is toggled (pedal 42), "hold" is held (pedal 44).
+        "mouse tele": {37: "TELE"},
+        "mouse slow": {36: "SLOW"},
+        "hold": {44: "HOLD"},
+        "hold tele": {37: "TELE", 44: "HOLD"},
+        "hold slow": {36: "SLOW", 44: "HOLD"},
     },
 }
 # Opinionated combo display layout:

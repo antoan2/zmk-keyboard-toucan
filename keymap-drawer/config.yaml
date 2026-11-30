@@ -60,6 +60,56 @@ parse_config:
     '&sym_bracket_pair': '[]'
     '&sym_arrow': '->'
 
+    # Mouse modes (config/mouse_tog*.dtsi, config/mouse_hold*.dtsi)
+    '&tog M_TOG': {t: Mouse, h: toggle}
+    '&mo M_HOLD': {t: Mouse, h: hold}
+    '&mo M_TOG_TELE': {t: Teleport, h: hold}
+    '&mo M_TOG_PREC': {t: Slow, h: hold}
+    '&mo M_HOLD_TELE': {t: Teleport, h: hold}
+    '&mo M_HOLD_PREC': {t: Slow, h: hold}
+    TOG_UP: 🖱↑
+    TOG_DOWN: 🖱↓
+    TOG_LEFT: 🖱←
+    TOG_RIGHT: 🖱→
+    TOG_WHEEL_UP: Wheel ↑
+    TOG_WHEEL_DOWN: Wheel ↓
+    HOLD_UP: 🖱↑
+    HOLD_DOWN: 🖱↓
+    HOLD_LEFT: 🖱←
+    HOLD_RIGHT: 🖱→
+    HOLD_WHEEL_UP: Wheel ↑
+    HOLD_WHEEL_DOWN: Wheel ↓
+    '&kp TOG_HYPER(F1)': {t: 'Screen 1', s: 'Hyper F1'}
+    '&kp HOLD_HYPER(Q)': {t: 'Screen 1', s: 'Hyper Q'}
+    '&kp TOG_HYPER(N1)': {t: '↖', s: 'Hyper 1'}
+    '&kp HOLD_HYPER(W)': {t: '↖', s: 'Hyper W'}
+    '&kp TOG_HYPER(N2)': {t: '↑', s: 'Hyper 2'}
+    '&kp HOLD_HYPER(E)': {t: '↑', s: 'Hyper E'}
+    '&kp TOG_HYPER(N3)': {t: '↗', s: 'Hyper 3'}
+    '&kp HOLD_HYPER(R)': {t: '↗', s: 'Hyper R'}
+    '&kp TOG_HYPER(F4)': {t: '4·1', s: 'Hyper F4'}
+    '&kp HOLD_HYPER(T)': {t: '4·1', s: 'Hyper T'}
+    '&kp TOG_HYPER(F2)': {t: 'Screen 2', s: 'Hyper F2'}
+    '&kp HOLD_HYPER(A)': {t: 'Screen 2', s: 'Hyper A'}
+    '&kp TOG_HYPER(N4)': {t: '←', s: 'Hyper 4'}
+    '&kp HOLD_HYPER(S)': {t: '←', s: 'Hyper S'}
+    '&kp TOG_HYPER(N5)': {t: '●', s: 'Hyper 5'}
+    '&kp HOLD_HYPER(D)': {t: '●', s: 'Hyper D'}
+    '&kp TOG_HYPER(N6)': {t: '→', s: 'Hyper 6'}
+    '&kp HOLD_HYPER(F)': {t: '→', s: 'Hyper F'}
+    '&kp TOG_HYPER(F5)': {t: '4·2', s: 'Hyper F5'}
+    '&kp HOLD_HYPER(G)': {t: '4·2', s: 'Hyper G'}
+    '&kp TOG_HYPER(F3)': {t: 'Screen 3', s: 'Hyper F3'}
+    '&kp HOLD_HYPER(Z)': {t: 'Screen 3', s: 'Hyper Z'}
+    '&kp TOG_HYPER(N7)': {t: '↙', s: 'Hyper 7'}
+    '&kp HOLD_HYPER(X)': {t: '↙', s: 'Hyper X'}
+    '&kp TOG_HYPER(N8)': {t: '↓', s: 'Hyper 8'}
+    '&kp HOLD_HYPER(C)': {t: '↓', s: 'Hyper C'}
+    '&kp TOG_HYPER(N9)': {t: '↘', s: 'Hyper 9'}
+    '&kp HOLD_HYPER(V)': {t: '↘', s: 'Hyper V'}
+    '&kp TOG_HYPER(F6)': {t: '4·3', s: 'Hyper F6'}
+    '&kp HOLD_HYPER(B)': {t: '4·3', s: 'Hyper B'}
+
     '&mkp LCLK': LClick
     '&mkp RCLK': RClick
     '&mkp MCLK': MClick

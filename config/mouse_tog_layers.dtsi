@@ -1,0 +1,46 @@
+// Layers of mouse mode TOG (see mouse_tog.dtsi and docs/mouse.md).
+// Included inside the keymap node of toucan.keymap, after sys_layer.
+
+        // Left hand is &none, never &trans: a transparent key would fall back
+        // to the home-row mods and letters. Left thumbs are hard-coded: with a
+        // finger on the trackpad TOUCH_L is active below, and a transparent
+        // thumb would land on its speed keys.
+        // E S D F move, T/G wheel, J K L click. Right thumbs: Ctrl and Shift
+        // for Ctrl-click and Shift-click.
+        tog_layer {
+            display-name = "mouse";
+            bindings = <
+&none  &none  &none       TOG_UP    &none        TOG_WHEEL_UP        &trans  &trans     &trans     &trans     &trans  &trans
+&none  &none  TOG_LEFT   TOG_DOWN  TOG_RIGHT   TOG_WHEEL_DOWN      &trans  &mkp LCLK  &mkp MCLK  &mkp RCLK  &trans  &trans
+&none  &none  &none       &none      &none        &none               &trans  &trans     &trans     &trans     &trans  &trans
+                        &mo M_TOG_PREC  &mo M_TOG_TELE  &tog M_TOG                 &trans  &kp LCTRL  &kp LSHFT
+            &tog M_TOG  &kp F14  &trans    &trans  &trans  &trans
+            >;
+        };
+
+        // Held with thumb 37. Q A Z: screens 1 2 3. W E R T / S D F G /
+        // X C V B: grid cells, column then row (T G B = optional 4th column).
+        // Thumbs, clicks and pedals fall through to tog_layer.
+        tog_tele_layer {
+            display-name = "mouse tele";
+            bindings = <
+&none  &kp TOG_HYPER(F1)  &kp TOG_HYPER(N1)  &kp TOG_HYPER(N2)  &kp TOG_HYPER(N3)  &kp TOG_HYPER(F4)      &trans  &trans  &trans  &trans  &trans  &trans
+&none  &kp TOG_HYPER(F2)  &kp TOG_HYPER(N4)  &kp TOG_HYPER(N5)  &kp TOG_HYPER(N6)  &kp TOG_HYPER(F5)      &trans  &trans  &trans  &trans  &trans  &trans
+&none  &kp TOG_HYPER(F3)  &kp TOG_HYPER(N7)  &kp TOG_HYPER(N8)  &kp TOG_HYPER(N9)  &kp TOG_HYPER(F6)      &trans  &trans  &trans  &trans  &trans  &trans
+                        &trans  &trans  &trans                 &trans  &trans  &trans
+            PEDALS_TRANS
+            >;
+        };
+
+        // Phantom layer, held with thumb 36: mmv_tog_listener slows the
+        // pointer while it is active.
+        tog_prec_layer {
+            display-name = "mouse slow";
+            bindings = <
+&trans  &trans  &trans  &trans  &trans  &trans                 &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans                 &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans                 &trans  &trans  &trans  &trans  &trans  &trans
+                        &trans  &trans  &trans                 &trans  &trans  &trans
+            PEDALS_TRANS
+            >;
+        };

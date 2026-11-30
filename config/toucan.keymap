@@ -26,6 +26,18 @@
 #define ULTRA_L 7
 // System layer: hold SYM (thumb 38) and NAV (thumb 39), the two inner thumbs.
 #define SYS_L 8
+// Mouse modes (docs/mouse.md): two isolated implementations, one file each.
+// The numbers must follow the node order: the mouse_*_layers.dtsi #includes
+// at the end of the keymap node add their layers after sys_layer. Each TELE
+// layer must stay above its mouse layer.
+// TOGGLE mode, pedal 42: config/mouse_tog.dtsi
+#define M_TOG 9
+#define M_TOG_TELE 10
+#define M_TOG_PREC 11
+// HOLD mode, pedal 44: config/mouse_hold.dtsi
+#define M_HOLD 12
+#define M_HOLD_TELE 13
+#define M_HOLD_PREC 14
 
 // Keyboard keys positions
 // 0  1  2  3  4  5               6  7  8  9  10 11
@@ -53,6 +65,10 @@
 // Every layer ends with a 6-binding pedal row: left foot outer, middle, inner,
 // then right foot inner, middle, outer.
 #define PEDALS_TRANS &trans  &trans  &trans    &trans  &trans  &trans
+
+// Mouse modes: tuning, behaviors and input listeners of each mode.
+#include "mouse_tog.dtsi"
+#include "mouse_hold.dtsi"
 
 // All local trackpad customisation lives here, never in boards/shields/toucan/,
 // which is upstream's file and must stay byte-identical so merges fast-forward.
@@ -194,7 +210,7 @@
 &trans        &hmrl LGUI A  &hmrl LALT S  &hmrl LCTRL D  &hmsl LSHIFT F  &kp G                       &kp H  &hmsr RSHIFT J  &hmrr RCTRL K  &hmrr LALT L  SPE_ENTRY    &trans
 &trans        &kp Z         &kp X         &kp C          &kp V           &kp B                       &kp N  &kp M           &kp COMMA      &kp DOT       &kp SLASH     &trans
                                         &kp F14     &thumb_sl NUM_L SPE_L &thumb_bs SYM_L 0       &space NAV_L SPACE  &kp ENTER  &kt SPACE
-            &kp A    &kp B   &kp C      &kp D   &kp E   &kp F
+            &tog M_TOG  &kp F14  &mo M_HOLD      &kp D   &kp E   &kp F
             >;
         };
 
@@ -308,5 +324,10 @@
             &sys_reset  &bootloader  &none    &none  &bootloader  &sys_reset
             >;
         };
+
+        // Mouse mode layers. Keep this order in sync with the M_TOG* and
+        // M_HOLD* numbers at the top of this file.
+        #include "mouse_tog_layers.dtsi"
+        #include "mouse_hold_layers.dtsi"
     };
 };
