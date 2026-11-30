@@ -50,6 +50,12 @@ layers:
   - ENTER
   - t: ␣
     h: toggle
+  - Dictate
+  - num
+  - sym
+  - nav
+  - touch
+  - Gui
   nav:
   - t: ▽
     type: trans
@@ -105,6 +111,18 @@ layers:
     type: trans
   - t: ▽
     type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
   sym:
   - '~'
   - '@'
@@ -146,6 +164,17 @@ layers:
     type: trans
   - t: ▽
     type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - type: held
   - t: ▽
     type: trans
   - t: ▽
@@ -205,6 +234,17 @@ layers:
   - '0'
   - ','
   - .
+  - t: ▽
+    type: trans
+  - type: held
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
   special:
   - éé
   - t: é
@@ -257,6 +297,18 @@ layers:
   - dead "
   - t: œ
     h: Œ
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
   - t: ▽
     type: trans
   - t: ▽
@@ -339,6 +391,15 @@ layers:
     type: trans
   - t: ▽
     type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - LClick
+  - type: held
+  - RClick
   prec:
   - t: ▽
     type: trans
@@ -409,6 +470,17 @@ layers:
     type: trans
   - t: ▽
     type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - type: held
   - t: ▽
     type: trans
   ultra:
@@ -483,7 +555,6 @@ layers:
     type: trans
   - t: ▽
     type: trans
-  kbptr:
   - t: ▽
     type: trans
   - t: ▽
@@ -492,71 +563,16 @@ layers:
     type: trans
   - t: ▽
     type: trans
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
+  - type: held
   - t: ▽
     type: trans
   Combos/Symbols:
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
   - ''
   - ''
   - ''
@@ -630,7 +646,19 @@ layers:
   - ''
   - ''
   - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
   Combos/Pointer:
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
   - ''
   - ''
   - ''
@@ -906,24 +934,5 @@ combos:
   - 3
   - 4
   k: KBPTR
-  l:
-  - Combos/Pointer
-- p:
-  - 11
-  - 12
-  k: LClick↩BASE
-  l:
-  - Combos/Pointer
-- p:
-  - 12
-  - 13
-  k: RClick↩BASE
-  l:
-  - Combos/Pointer
-- p:
-  - 1
-  - 2
-  - 3
-  k: Esc↩BASE
   l:
   - Combos/Pointer
