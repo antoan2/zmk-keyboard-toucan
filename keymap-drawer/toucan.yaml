@@ -40,7 +40,7 @@ layers:
   - ','
   - .
   - /
-  - Dictate
+  - Push to talk
   - t: SPE
     h: NUM
   - t: ⌫ ⇧⌦
@@ -153,11 +153,11 @@ layers:
   - t: ▽
     type: trans
   num:
-  - BT CLR ALL
-  - BT CLR
-  - OUT TOG
-  - '&sys_reset'
-  - '&bootloader'
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
   - +
   - t: '7'
     h: F7
@@ -165,13 +165,14 @@ layers:
     h: F8
   - t: '9'
     h: F9
-  - F10
+  - t: '*'
+    h: F10
   - Gui
   - Alt
   - Ctrl
-  - Shift
-  - t: ▽
-    type: trans
+  - t: .
+    h: Shift
+  - ':'
   - '='
   - t: '4'
     h: F4
@@ -179,15 +180,13 @@ layers:
     h: F5
   - t: '6'
     h: F6
-  - F11
-  - OUT BLE
-  - OUT USB
-  - t: BT
-    h: '0'
-  - t: BT
-    h: '1'
-  - t: BT
-    h: '2'
+  - t: /
+    h: F11
+  - ''
+  - ''
+  - ''
+  - /
+  - ''
   - '-'
   - t: '1'
     h: F1
@@ -483,75 +482,49 @@ layers:
     type: trans
   - t: ▽
     type: trans
-  kbptr:
+  sys:
+  - Boot
+  - Reset
+  - BT CLR
+  - ''
+  - BT CLR ALL
+  - ''
+  - ''
+  - ''
+  - Reset
+  - Boot
+  - t: BT
+    h: '0'
+  - t: BT
+    h: '1'
+  - t: BT
+    h: '2'
+  - t: BT
+    h: '3'
+  - t: BT
+    h: '4'
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - OUT USB
+  - OUT BLE
+  - OUT TOG
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
   - t: ▽
     type: trans
   - t: ▽
     type: trans
   - t: ▽
     type: trans
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
+  - type: held
   - t: ▽
     type: trans
   - t: ▽
@@ -906,24 +879,5 @@ combos:
   - 3
   - 4
   k: KBPTR
-  l:
-  - Combos/Pointer
-- p:
-  - 11
-  - 12
-  k: LClick↩BASE
-  l:
-  - Combos/Pointer
-- p:
-  - 12
-  - 13
-  k: RClick↩BASE
-  l:
-  - Combos/Pointer
-- p:
-  - 1
-  - 2
-  - 3
-  k: Esc↩BASE
   l:
   - Combos/Pointer
