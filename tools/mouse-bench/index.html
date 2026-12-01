@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Mouse bench</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Mouse bench</h1>
+    <nav class="tabs" aria-label="Sections">
+      <button type="button" class="tab" data-view="exercises">Exercises</button>
+      <button type="button" class="tab" data-view="results">Results</button>
+      <button type="button" class="tab" data-view="compare">Compare</button>
+      <button type="button" class="tab" data-view="help">Help</button>
+    </nav>
+    <div class="top-actions">
+      <button type="button" class="btn ghost" id="theme-toggle">Theme: auto</button>
+      <button type="button" class="btn ghost" id="fullscreen-toggle">Fullscreen</button>
+    </div>
+  </header>
+
+  <main id="view" tabindex="-1"></main>
+
+  <section id="run" hidden aria-label="Exercise">
+    <div class="hud">
+      <div class="hud-title">
+        <strong id="hud-name"></strong>
+        <span id="hud-progress" class="pill"></span>
+      </div>
+      <div class="hud-text" aria-live="polite">
+        <div id="hud-instructions"></div>
+        <div id="hud-hint"></div>
+      </div>
+      <div class="hud-actions">
+        <button type="button" class="btn ghost" id="hud-skip" title="Escape">Skip trial (Esc)</button>
+        <button type="button" class="btn ghost" id="hud-restart">Restart level</button>
+        <button type="button" class="btn ghost" id="hud-quit" title="Shift+Escape">Quit</button>
+      </div>
+    </div>
+    <div id="stage" class="stage"></div>
+  </section>
+
+  <script src="js/core.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/exercises/click.js"></script>
+  <script src="js/exercises/buttons.js"></script>
+  <script src="js/exercises/drag.js"></script>
+  <script src="js/exercises/select.js"></script>
+  <script src="js/exercises/scroll.js"></script>
+  <script src="js/exercises/hover.js"></script>
+  <script src="js/exercises/resize.js"></script>
+  <script src="js/exercises/hold.js"></script>
+  <script src="js/exercises/mixed.js"></script>
+  <script src="js/exercises/span.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
