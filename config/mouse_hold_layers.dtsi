@@ -7,8 +7,8 @@
         // thumb would land on its speed keys.
         // E S D F move, T/G wheel, J K L click. Right thumbs: Ctrl and Shift
         // for Ctrl-click and Shift-click. No exit key: release the pedal.
-        // Pedals stay transparent: 42 still toggles the other mode, 43 is
-        // push to talk, 44 is the held &mo itself.
+        // Pedals stay transparent: 47 still toggles the other mode, 44 is
+        // push to talk, 45 is the held &mo itself.
         hold_layer {
             display-name = "hold";
             bindings = <

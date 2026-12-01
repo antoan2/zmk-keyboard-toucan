@@ -1,5 +1,5 @@
 /*
- * Mouse mode TOGGLE: left pedal 42 switches it on, 42 again (or thumb 38)
+ * Mouse mode TOGGLE: right pedal 47 (f) switches it on, 47 again (or thumb 38)
  * switches it off. See docs/mouse.md.
  *
  * Self-contained on purpose: own behaviors, listeners, layers and tuning.
@@ -11,7 +11,7 @@
  *   - mouse_tog_layers.dtsi: the three layers, included inside the keymap
  *     node of toucan.keymap (keymap-drawer only reads layers from there).
  * Outside these files the mode needs only the M_TOG* layer numbers and the
- * two #includes in toucan.keymap, and `&tog M_TOG` on pedal 42 of base_layer.
+ * two #includes in toucan.keymap, and `&tog M_TOG` on pedal 47 of base_layer.
  */
 
 /* ---- Tuning knobs (client/config-ui generates this block) ---- */

@@ -1,5 +1,5 @@
 /*
- * Mouse mode HOLD: active only while left pedal 44 is held. See docs/mouse.md.
+ * Mouse mode HOLD: active only while right pedal 45 (d) is held. See docs/mouse.md.
  *
  * Self-contained on purpose: own behaviors, listeners, layers and tuning.
  * It shares nothing with mouse_tog.dtsi; the duplication is intended, so
@@ -10,7 +10,7 @@
  *   - mouse_hold_layers.dtsi: the three layers, included inside the keymap
  *     node of toucan.keymap (keymap-drawer only reads layers from there).
  * Outside these files the mode needs only the M_HOLD* layer numbers and the
- * two #includes in toucan.keymap, and `&mo M_HOLD` on pedal 44 of base_layer.
+ * two #includes in toucan.keymap, and `&mo M_HOLD` on pedal 45 of base_layer.
  */
 
 /* ---- Tuning knobs (client/config-ui generates this block) ---- */

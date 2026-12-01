@@ -14,7 +14,7 @@
 &none  &none  TOG_LEFT   TOG_DOWN  TOG_RIGHT   TOG_WHEEL_DOWN      &trans  &mkp LCLK  &mkp MCLK  &mkp RCLK  &trans  &trans
 &none  &none  &none       &none      &none        &none               &trans  &trans     &trans     &trans     &trans  &trans
                         &mo M_TOG_PREC  &mo M_TOG_TELE  &tog M_TOG                 &trans  &kp LCTRL  &kp LSHFT
-            &tog M_TOG  &kp F14  &trans    &trans  &trans  &trans
+            &trans  &trans  &kp F14    &trans  &trans  &tog M_TOG
             >;
         };
 

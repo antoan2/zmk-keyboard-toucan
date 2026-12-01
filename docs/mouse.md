@@ -5,13 +5,13 @@ hold or toggle. Two modes exist side by side so they can be compared. Each one
 is a separate implementation: own layers, own behaviors, own tuning. Remove
 either one without touching the other.
 
-| Pedal (left unit)  | Binding       | Effect                                   |
+| Pedal              | Binding       | Effect                                   |
 |--------------------|---------------|------------------------------------------|
-| 42 left            | `&tog M_TOG`  | TOGGLE mode: on, press again for off     |
-| 43 center          | `&kp F14`     | push to talk: hold to talk               |
-| 44 right           | `&mo M_HOLD`  | HOLD mode: on while the pedal is held    |
+| 47 (f, right outer) | `&tog M_TOG` | TOGGLE mode: on, press again for off     |
+| 44 (c, left inner)  | `&kp F14`    | push to talk: hold to talk               |
+| 45 (d, right inner) | `&mo M_HOLD` | HOLD mode: on while the pedal is held    |
 
-The right pedal unit (45-47) stays `D` `E` `F`.
+Pedals 43 (b) and 46 (e) hold the NUM and NAV layers; 42 (a) types `A`.
 
 ## Keys, both modes
 
@@ -29,7 +29,7 @@ The right pedal unit (45-47) stays `D` `E` `F`.
 - The other left-hand keys do nothing (`&none`), so no letter or home-row mod
   fires by accident. Combos are limited to the base layer: they are off in both
   modes, so `S D F` pressed together do not send Tab or Enter.
-- Push to talk (pedal 43) works on every layer except SYS, where the pedals
+- Push to talk (pedal 44) works on every layer except SYS, where the pedals
   reboot their unit.
 
 ### Teleport layer (thumb 37 held)
@@ -43,18 +43,18 @@ The right pedal unit (45-47) stays `D` `E` `F`.
 The keyboard only sends a shortcut; the PC script `zone` moves the cursor.
 `J K L` still click while thumb 37 is held.
 
-## TOGGLE mode (pedal 42)
+## TOGGLE mode (pedal 47)
 
 - Files: `config/mouse_tog.dtsi` (tuning, behaviors `&mmv_tog` `&msc_tog`,
   input listeners), `config/mouse_tog_layers.dtsi` (layers).
 - Layers: `M_TOG` 9 "mouse", `M_TOG_TELE` 10 "mouse tele", `M_TOG_PREC` 11
   "mouse slow". The Prospector shows the name.
-- Exit: pedal 42 again, or thumb 38.
+- Exit: pedal 47 again, or thumb 38.
 - Teleport keys send Hyper + `F1` `F2` `F3` (screens), `1`-`9` (3x3 cells, left
   to right then top to bottom), `F4` `F5` `F6` (4th column). PC profile: `tog`.
-- Pedal 44 held while this mode is on: HOLD mode takes over until release.
+- Pedal 45 held while this mode is on: HOLD mode takes over until release.
 
-## HOLD mode (pedal 44)
+## HOLD mode (pedal 45)
 
 - Files: `config/mouse_hold.dtsi` (tuning, behaviors `&mmv_hold` `&msc_hold`,
   input listeners), `config/mouse_hold_layers.dtsi` (layers).
@@ -90,7 +90,7 @@ rebuild and flash the dongle only.
 For TOGGLE (HOLD is symmetric):
 
 1. `config/toucan.keymap`: delete the `M_TOG*` defines, both
-   `mouse_tog*.dtsi` includes, and replace `&tog M_TOG` on pedal 42.
+   `mouse_tog*.dtsi` includes, and replace `&tog M_TOG` on pedal 47.
 2. Renumber the remaining mode's layers so they follow `SYS_L` (9, 10, 11).
 3. Delete `config/mouse_tog.dtsi` and `config/mouse_tog_layers.dtsi`.
 4. Optional: remove the `TOG_*` labels in `keymap-drawer/config.yaml` and the
