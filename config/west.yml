@@ -31,6 +31,6 @@ manifest:
     # grid (halves on top, pedals below).
     - name: prospector-zmk-module
       remote: antoan2
-      revision: toucan-battery-grid
+      revision: toucan-display-extras
   self:
     path: config
