@@ -6,22 +6,52 @@
     "tog": {
       "mode": "grid",
       "area": "cursor-monitor",
-      "grid": { "cols": 3, "rows": 3 },
-      "refine": { "cols": 3, "rows": 3, "levels": 2, "timeout_ms": 1500 },
+      "grid": {
+        "cols": 3,
+        "rows": 3
+      },
+      "refine": {
+        "cols": 3,
+        "rows": 3,
+        "levels": 2,
+        "timeout_ms": 1500
+      },
       "exclude_reserved": true,
       "margin": 0,
-      "offset": { "x": 0, "y": 0 },
-      "marker": { "type": "none", "ms": 500, "px": 14 }
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "marker": {
+        "type": "none",
+        "ms": 500,
+        "px": 14
+      }
     },
     "hold": {
-      "mode": "refine",
+      "mode": "grid",
       "area": "cursor-monitor",
-      "grid": { "cols": 3, "rows": 3 },
-      "refine": { "cols": 3, "rows": 3, "levels": 2, "timeout_ms": 1500 },
+      "grid": {
+        "cols": 3,
+        "rows": 3
+      },
+      "refine": {
+        "cols": 3,
+        "rows": 3,
+        "levels": 2,
+        "timeout_ms": 1500
+      },
       "exclude_reserved": true,
       "margin": 0,
-      "offset": { "x": 0, "y": 0 },
-      "marker": { "type": "none", "ms": 500, "px": 14 }
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "marker": {
+        "type": "none",
+        "ms": 500,
+        "px": 14
+      }
     }
   }
 }
