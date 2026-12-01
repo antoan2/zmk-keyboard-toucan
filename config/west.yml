@@ -12,6 +12,8 @@ manifest:
       url-base: https://github.com/carrefinho
     - name: antoan2
       url-base: https://github.com/antoan2
+    - name: urob
+      url-base: https://github.com/urob
   projects:
     - name: zmk
       remote: zmkfirmware
@@ -33,5 +35,9 @@ manifest:
     - name: prospector-zmk-module
       remote: antoan2
       revision: toucan-display-extras
+    # Auto-layer behavior for the num word (docs/num-word.md). Same tag as ZMK.
+    - name: zmk-auto-layer
+      remote: urob
+      revision: v0.3
   self:
     path: config
