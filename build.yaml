@@ -29,6 +29,13 @@ include:
     snippet: zmk-usb-logging
     cmake-args: -DCONFIG_ZMK_LOG_LEVEL_DBG=y
     artifact-name: toucan_dongle_logging
+  # Maintenance: logging dongle that deletes the left pedal unit's bond at
+  # boot (src/unpair_once.c), after a settings_reset of that unit only.
+  - board: seeeduino_xiao_ble
+    shield: toucan_dongle prospector_adapter
+    snippet: zmk-usb-logging
+    cmake-args: -DCONFIG_ZMK_LOG_LEVEL_DBG=y -DTOUCAN_UNPAIR_ADDR=D6:28:03:D0:2C:7F
+    artifact-name: toucan_dongle_unpair_left_pedal
   # Keyboard halves: split peripherals of the dongle.
   # The left half uses a local shield, toucan_left_peripheral: upstream's
   # toucan_left forces the central role's Kconfig defaults (see its README).
