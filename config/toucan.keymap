@@ -32,7 +32,7 @@
 // 12 13 14 15 16 17             18 19 20 21 22 23
 // 24 25 26 27 28 29             30 31 32 33 34 35
 //             36 37 38        39 40 41
-// Pedal positions (dongle builds only, reserved until pedal units exist):
+// Pedal positions (dongle builds only, see docs/pedals.md):
 //   left foot  42 outer  43 middle  44 inner
 //   right foot 45 inner  46 middle  47 outer
 #define LEFT_HAND_KEYS                                      \
@@ -47,6 +47,8 @@
 
 #define THUMB_KEYS                                          \
             36 37 38                39 40 41
+
+#define PEDAL_KEYS 42 43 44 45 46 47
 
 // Every layer ends with a 6-binding pedal row: left foot outer, middle, inner,
 // then right foot inner, middle, outer.
@@ -192,7 +194,7 @@
 &trans        &hmrl LGUI A  &hmrl LALT S  &hmrl LCTRL D  &hmsl LSHIFT F  &kp G                       &kp H  &hmsr RSHIFT J  &hmrr RCTRL K  &hmrr LALT L  SPE_ENTRY    &trans
 &trans        &kp Z         &kp X         &kp C          &kp V           &kp B                       &kp N  &kp M           &kp COMMA      &kp DOT       &kp SLASH     &trans
                                         &kp F14     &thumb_sl NUM_L SPE_L &thumb_bs SYM_L 0       &space NAV_L SPACE  &kp ENTER  &kt SPACE
-            &kp F14  &trans  &trans    &trans  &trans  &trans
+            &kp A    &kp B   &kp C      &kp D   &kp E   &kp F
             >;
         };
 
@@ -295,6 +297,7 @@
         // &bt and &out run on the central.
         // &dongle_bootloader (H) and &dongle_reset (J) always run on the central,
         // i.e. the dongle, which has no keys of its own.
+        // Pedals, per unit: outer = reset, middle = bootloader of that pedal unit.
         sys_layer {
             display-name = "sys";
             bindings = <
@@ -302,7 +305,7 @@
 &trans  &kp LGUI        &kp LALT      &kp LCTRL     &kp LSHFT     &trans            &dongle_bootloader  &dongle_reset  &none  &none  &none  &trans
 &trans  &out OUT_BLE    &out OUT_USB  &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2      &none        &none       &none  &none  &none  &trans
                         &trans  &trans  &trans                 &trans  &trans  &trans
-            PEDALS_TRANS
+            &sys_reset  &bootloader  &none    &none  &bootloader  &sys_reset
             >;
         };
     };

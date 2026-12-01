@@ -1,0 +1,5 @@
+config SHIELD_TOUCAN_PEDAL_LEFT
+    def_bool $(shields_list_contains,toucan_pedal_left)
+
+config SHIELD_TOUCAN_PEDAL_RIGHT
+    def_bool $(shields_list_contains,toucan_pedal_right)

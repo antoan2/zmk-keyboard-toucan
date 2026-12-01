@@ -22,6 +22,13 @@ include:
   # Prospector dongle: ZMK central, USB to the host.
   - board: seeeduino_xiao_ble
     shield: toucan_dongle prospector_adapter
+  # Same dongle with debug logs on a USB serial port (/dev/ttyACM*), for
+  # debugging only: flash it, read the port, then go back to the plain build.
+  - board: seeeduino_xiao_ble
+    shield: toucan_dongle prospector_adapter
+    snippet: zmk-usb-logging
+    cmake-args: -DCONFIG_ZMK_LOG_LEVEL_DBG=y
+    artifact-name: toucan_dongle_logging
   # Keyboard halves: split peripherals of the dongle.
   # The left half uses a local shield, toucan_left_peripheral: upstream's
   # toucan_left forces the central role's Kconfig defaults (see its README).
@@ -29,5 +36,12 @@ include:
     shield: toucan_left_peripheral rgbled_adapter nice_view
   - board: seeeduino_xiao_ble
     shield: toucan_right rgbled_adapter
+  # Pedal units (nRF52840 SuperMini = nice_nano_v2): split peripherals.
+  - board: nice_nano_v2
+    shield: toucan_pedal_left
+  - board: nice_nano_v2
+    shield: toucan_pedal_right
   - board: seeeduino_xiao_ble
+    shield: settings_reset
+  - board: nice_nano_v2
     shield: settings_reset

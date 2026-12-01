@@ -10,6 +10,8 @@ manifest:
       url-base: https://github.com/beekeeb
     - name: carrefinho
       url-base: https://github.com/carrefinho
+    - name: antoan2
+      url-base: https://github.com/antoan2
   projects:
     - name: zmk
       remote: zmkfirmware
@@ -24,10 +26,11 @@ manifest:
     - name: zmk-input-zoom
       remote: beekeeb
       revision: main
-    # Prospector dongle screen. Branch main targets ZMK v0.3 (Zephyr 3.5);
-    # feat/new-status-screens needs ZMK main (Zephyr 4.1).
+    # Prospector dongle screen: carrefinho's main (targets ZMK v0.3) plus one
+    # commit on our fork, branch toucan-battery-grid: battery levels in a 2x2
+    # grid (halves on top, pedals below).
     - name: prospector-zmk-module
-      remote: carrefinho
-      revision: main
+      remote: antoan2
+      revision: toucan-battery-grid
   self:
     path: config

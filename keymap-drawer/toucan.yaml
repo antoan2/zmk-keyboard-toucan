@@ -50,17 +50,12 @@ layers:
   - ENTER
   - t: ␣
     h: toggle
-  - Push to talk
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
+  - A
+  - B
+  - C
+  - D
+  - E
+  - F
   nav:
   - t: ▽
     type: trans
@@ -626,18 +621,12 @@ layers:
     type: trans
   - t: ▽
     type: trans
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
+  - Reset
+  - Boot
+  - ''
+  - ''
+  - Boot
+  - Reset
   Combos/Symbols:
   - ''
   - ''
