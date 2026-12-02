@@ -63,21 +63,38 @@ parse_config:
     '&tog M_TOG': {t: Mouse, h: toggle}
     '&mo M_HOLD': {t: Mouse, h: hold}
     '&mo M_TOG_TELE': {t: Teleport, h: hold}
-    '&mo M_TOG_FAST': {t: Fast, h: hold}
+    '&mo M_TOG_PREC': {t: Precision, h: hold}
+    '&mo M_WIN': {t: Window grid, h: hold}
     '&mo M_HOLD_TELE': {t: Teleport, h: hold}
-    '&mo M_HOLD_FAST': {t: Fast, h: hold}
+    '&mo M_HOLD_PREC': {t: Precision, h: hold}
     TOG_UP: 🖱↑
     TOG_DOWN: 🖱↓
     TOG_LEFT: 🖱←
     TOG_RIGHT: 🖱→
     TOG_WHEEL_UP: Wheel ↑
     TOG_WHEEL_DOWN: Wheel ↓
+    TOG_WHEEL_LEFT: Wheel ←
+    TOG_WHEEL_RIGHT: Wheel →
     HOLD_UP: 🖱↑
     HOLD_DOWN: 🖱↓
     HOLD_LEFT: 🖱←
     HOLD_RIGHT: 🖱→
     HOLD_WHEEL_UP: Wheel ↑
     HOLD_WHEEL_DOWN: Wheel ↓
+    HOLD_WHEEL_LEFT: Wheel ←
+    HOLD_WHEEL_RIGHT: Wheel →
+    '&kp WIN_HYPER(F1)': {t: "■···\n····\n····"}
+    '&kp WIN_HYPER(F2)': {t: "·■··\n····\n····"}
+    '&kp WIN_HYPER(F3)': {t: "··■·\n····\n····"}
+    '&kp WIN_HYPER(F4)': {t: "···■\n····\n····"}
+    '&kp WIN_HYPER(F5)': {t: "····\n■···\n····"}
+    '&kp WIN_HYPER(F6)': {t: "····\n·■··\n····"}
+    '&kp WIN_HYPER(F7)': {t: "····\n··■·\n····"}
+    '&kp WIN_HYPER(F8)': {t: "····\n···■\n····"}
+    '&kp WIN_HYPER(F9)': {t: "····\n····\n■···"}
+    '&kp WIN_HYPER(F10)': {t: "····\n····\n·■··"}
+    '&kp WIN_HYPER(F11)': {t: "····\n····\n··■·"}
+    '&kp WIN_HYPER(F12)': {t: "····\n····\n···■"}
     '&kp TOG_HYPER(U)': {t: 'Screen 1', s: 'Hyper U'}
     '&kp HOLD_HYPER(Q)': {t: 'Screen 1', s: 'Hyper Q'}
     '&kp TOG_HYPER(N1)': {t: "■···\n····\n····"}

@@ -5,24 +5,23 @@
         // to the home-row mods and letters. Left thumbs are hard-coded: with a
         // finger on the trackpad TOUCH_L is active below, and a transparent
         // thumb would land on its speed keys.
-        // E S D F move, W/R wheel up/down, J K L click. Z X C V: Super Alt Ctrl Shift
-        // (same order as NUM), for modifier-clicks and Super+drag. Thumb 39 or
-        // left pedal 43 held: fast pointer (precision is the default). Thumb
-        // 37 or left pedal 44 held: teleport.
-        // Right thumbs 40 41: Ctrl and Shift. Thumbs 36 and 38 do nothing (no
-        // push to talk in mouse mode).
+        // E S D F move, W/R wheel up/down, A/G wheel left/right. Z X C V:
+        // Super Alt Ctrl Shift (same order as NUM). Left thumbs 36 37 38:
+        // right, left (hold to drag), middle click; J K L click too. Right
+        // thumbs fall through (Space, Enter). Pedals: 42 window grid, 43
+        // teleport (screens + screen grid), 44 precision. Fast by default.
         tog_layer {
             display-name = "mouse";
             bindings = <
 &none  &none  TOG_WHEEL_UP  TOG_UP  TOG_WHEEL_DOWN  &none      &trans  &trans     &trans     &trans     &trans  &trans
-&none  &none  TOG_LEFT   TOG_DOWN  TOG_RIGHT   &none                &trans  &mkp LCLK  &mkp MCLK  &mkp RCLK  &trans  &trans
+&none  TOG_WHEEL_LEFT  TOG_LEFT   TOG_DOWN  TOG_RIGHT   TOG_WHEEL_RIGHT                &trans  &mkp LCLK  &mkp MCLK  &mkp RCLK  &trans  &trans
 &none  &kp LGUI  &kp LALT  &kp LCTRL  &kp LSHFT  &none               &trans  &trans     &trans     &trans     &trans  &trans
-                        &none  &mo M_TOG_TELE  &none                 &mo M_TOG_FAST  &kp LCTRL  &kp LSHFT
-            &trans  &mo M_TOG_FAST  &mo M_TOG_TELE    &trans  &trans  &tog M_TOG
+                        &mkp RCLK  &mkp LCLK  &mkp MCLK                 &trans  &trans  &trans
+            &mo M_WIN  &mo M_TOG_TELE  &mo M_TOG_PREC    &trans  &trans  &tog M_TOG
             >;
         };
 
-        // Held with thumb 37 or left pedal 44. Q A Z: screens 1 2 3.
+        // Held with left pedal 43. Q A Z: screens 1 2 3.
         // W E R T / S D F G / X C V B: 4x3 grid cells, column then row.
         // Thumbs, clicks and pedals fall through to tog_layer.
         tog_tele_layer {
@@ -36,10 +35,10 @@
             >;
         };
 
-        // Phantom layer, held with thumb 39: mmv_tog_listener drops the
-        // precision divider while it is active (full speed).
-        tog_fast_layer {
-            display-name = "mouse fast";
+        // Phantom layer, held with left pedal 44: mmv_tog_listener divides the
+        // speed while it is active (precision).
+        tog_prec_layer {
+            display-name = "mouse prec";
             bindings = <
 &trans  &trans  &trans  &trans  &trans  &trans                 &trans  &trans  &trans  &trans  &trans  &trans
 &trans  &trans  &trans  &trans  &trans  &trans                 &trans  &trans  &trans  &trans  &trans  &trans

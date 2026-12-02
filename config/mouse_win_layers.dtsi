@@ -1,0 +1,18 @@
+// Window grid teleport layer, shared by both mouse modes (see docs/mouse.md).
+// Held with left pedal 42. W E R T / S D F G / X C V B: 4x3 grid on the
+// active window, column then row. Sends Hyper + F1..F12, bound by Hyprland to
+// client/zone.sh (profile "win"). Thumbs, clicks and pedals fall through.
+// Included inside the keymap node of toucan.keymap, after the mouse layers.
+
+#define WIN_HYPER(k) LS(LC(LA(LG(k))))
+
+        win_layer {
+            display-name = "mouse win";
+            bindings = <
+&none  &none  &kp WIN_HYPER(F1)  &kp WIN_HYPER(F2)   &kp WIN_HYPER(F3)   &kp WIN_HYPER(F4)     &trans  &trans  &trans  &trans  &trans  &trans
+&none  &none  &kp WIN_HYPER(F5)  &kp WIN_HYPER(F6)   &kp WIN_HYPER(F7)   &kp WIN_HYPER(F8)     &trans  &trans  &trans  &trans  &trans  &trans
+&none  &none  &kp WIN_HYPER(F9)  &kp WIN_HYPER(F10)  &kp WIN_HYPER(F11)  &kp WIN_HYPER(F12)    &trans  &trans  &trans  &trans  &trans  &trans
+                        &trans  &trans  &trans                 &trans  &trans  &trans
+            PEDALS_TRANS
+            >;
+        };

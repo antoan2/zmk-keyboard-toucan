@@ -45,8 +45,8 @@ Positions 42-47 are the last row of every layer, from left to right:
 - 44 `&kp ENTER`: push to talk (43) then Enter, with the same foot.
 - 45 `&mo NAV_L`: the layer is active while the pedal is down.
 - 46 `&mo M_HOLD`: the HOLD mouse mode is active while the pedal is down.
-- In both mouse modes, the left pedals change: 43 holds fast pointer speed,
-  44 holds the teleport layer (no push to talk in mouse mode).
+- In both mouse modes, the left pedals hold layers: 42 window grid, 43
+  teleport, 44 precision (no `A`, push to talk or Enter there).
 - 47 `&tog M_TOG`: press to enter the TOGGLE mouse mode, press again to leave.
 - SYS layer (hold both inner thumbs, SYM + NAV): inner pedals (44, 45) put
   their unit in bootloader mode, middle pedals (43, 46) reset it. Same order

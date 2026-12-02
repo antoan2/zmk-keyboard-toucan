@@ -32,14 +32,15 @@ HELD_KEYS = {
         "num": {37: "NUM"},
         "sys": {38: "SYM", 39: "NAV"},
         # Mouse modes: "mouse" is toggled (pedal 47), "hold" is held (pedal 46).
-        "mouse tele": {37: "TELE", 44: "TELE"},
+        "mouse tele": {43: "TELE"},
         "hold": {46: "HOLD"},
-        "hold tele": {37: "TELE", 44: "TELE", 46: "HOLD"},
+        "hold tele": {43: "TELE", 46: "HOLD"},
+        "mouse win": {42: "WIN"},
     },
 }
 # Layers left out of the drawing: trackpad speed layers and the phantom
-# "fast" layers of the mouse modes. They hold no key worth reading.
-HIDDEN_LAYERS = {"touch", "prec", "ultra", "mouse fast", "hold fast"}
+# "prec" layers of the mouse modes. They hold no key worth reading.
+HIDDEN_LAYERS = {"touch", "prec", "ultra", "mouse prec", "hold prec"}
 # Separately drawn combos shown first, in this order (the rest keep theirs).
 FIRST_COMBOS = ["CAPS", "NUM WORD"]
 # Opinionated combo display layout:

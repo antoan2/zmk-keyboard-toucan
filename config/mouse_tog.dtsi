@@ -15,10 +15,10 @@
  */
 
 /* ---- Tuning knobs (client/config-ui generates this block) ---- */
-#define TOG_MOVE 3000            // pointer top speed while thumb 39 is held (fast)
+#define TOG_MOVE 2400            // pointer top speed (default: fast; teleport does long trips)
 #define TOG_TIME_TO_MAX_MS 400   // ramp-up time to top speed
 #define TOG_ACCEL_EXP 2          // 0 = constant speed, 1 = linear ramp, 2 = slow start
-#define TOG_PREC_DIV 6           // speed divider by default (precision); thumb 39 lifts it
+#define TOG_PREC_DIV 6           // speed divider while left pedal 44 is held (precision)
 #define TOG_SCRL 10              // wheel speed
 /* -------------------------------------------------------------- */
 
@@ -29,6 +29,8 @@
 #define TOG_RIGHT &mmv_tog MOVE_X(TOG_MOVE)
 #define TOG_WHEEL_UP &msc_tog MOVE_Y(TOG_SCRL)
 #define TOG_WHEEL_DOWN &msc_tog MOVE_Y(-TOG_SCRL)
+#define TOG_WHEEL_LEFT &msc_tog MOVE_X(-TOG_SCRL)
+#define TOG_WHEEL_RIGHT &msc_tog MOVE_X(TOG_SCRL)
 
 // Hyper = Ctrl+Alt+Shift+Super in one HID report, bound by Hyprland to
 // client/zone.sh (profile "tog").
@@ -59,12 +61,10 @@
         compatible = "zmk,input-listener";
         device = <&mmv_tog>;
 
-        // Precision by default; thumb 39 (M_TOG_FAST) restores full speed.
-        input-processors = <&zip_xy_scaler 1 TOG_PREC_DIV>;
-
-        fast {
-            layers = <M_TOG_FAST>;
-            input-processors = <&zip_xy_scaler 1 1>;
+        // Fast by default; left pedal 44 (M_TOG_PREC) divides the speed.
+        prec {
+            layers = <M_TOG_PREC>;
+            input-processors = <&zip_xy_scaler 1 TOG_PREC_DIV>;
         };
     };
 

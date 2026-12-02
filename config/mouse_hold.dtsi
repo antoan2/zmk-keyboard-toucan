@@ -14,10 +14,10 @@
  */
 
 /* ---- Tuning knobs (client/config-ui generates this block) ---- */
-#define HOLD_MOVE 3000            // pointer top speed while thumb 39 is held (fast)
+#define HOLD_MOVE 2400            // pointer top speed (default: fast; teleport does long trips)
 #define HOLD_TIME_TO_MAX_MS 400   // ramp-up time to top speed
 #define HOLD_ACCEL_EXP 2          // 0 = constant speed, 1 = linear ramp, 2 = slow start
-#define HOLD_PREC_DIV 6           // speed divider by default (precision); thumb 39 lifts it
+#define HOLD_PREC_DIV 6           // speed divider while left pedal 44 is held (precision)
 #define HOLD_SCRL 10              // wheel speed
 /* -------------------------------------------------------------- */
 
@@ -28,6 +28,8 @@
 #define HOLD_RIGHT &mmv_hold MOVE_X(HOLD_MOVE)
 #define HOLD_WHEEL_UP &msc_hold MOVE_Y(HOLD_SCRL)
 #define HOLD_WHEEL_DOWN &msc_hold MOVE_Y(-HOLD_SCRL)
+#define HOLD_WHEEL_LEFT &msc_hold MOVE_X(-HOLD_SCRL)
+#define HOLD_WHEEL_RIGHT &msc_hold MOVE_X(HOLD_SCRL)
 
 // Hyper = Ctrl+Alt+Shift+Super in one HID report, bound by Hyprland to
 // client/zone.sh (profile "hold"). This mode sends Hyper + the letter of the
@@ -59,12 +61,10 @@
         compatible = "zmk,input-listener";
         device = <&mmv_hold>;
 
-        // Precision by default; thumb 39 (M_HOLD_FAST) restores full speed.
-        input-processors = <&zip_xy_scaler 1 HOLD_PREC_DIV>;
-
-        fast {
-            layers = <M_HOLD_FAST>;
-            input-processors = <&zip_xy_scaler 1 1>;
+        // Fast by default; left pedal 44 (M_HOLD_PREC) divides the speed.
+        prec {
+            layers = <M_HOLD_PREC>;
+            input-processors = <&zip_xy_scaler 1 HOLD_PREC_DIV>;
         };
     };
 

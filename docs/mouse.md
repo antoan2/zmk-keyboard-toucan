@@ -1,9 +1,9 @@
 # Mouse modes
 
-The left hand drives the pointer, the right hand only clicks, the feet only
-hold or toggle. Two modes exist side by side so they can be compared. Each one
-is a separate implementation: own layers, own behaviors, own tuning. Remove
-either one without touching the other.
+The left hand drives and clicks, the feet hold layers, the right hand is free.
+Two modes exist side by side so they can be compared. Each one is a separate
+implementation: own layers, own behaviors, own tuning. Remove either one
+without touching the other. Only the window grid layer is shared.
 
 | Pedal              | Binding       | Effect                                   |
 |--------------------|---------------|------------------------------------------|
@@ -16,45 +16,51 @@ types Enter, 45 (d) holds the NAV layer.
 ## Keys, both modes
 
 ```
- Q  -      W  wheel↑ E  up     R  wheel↓  T  -           |  right hand unchanged,
- A  -      S  left   D  down   F  right   G  -           |  except J K L =
- Z  Super  X  Alt    C  Ctrl   V  Shift   B  -           |  left, middle, right click
-           36 -      37 teleport   38 -                  |  39 fast  40 Ctrl  41 Shift
- Left pedals: 42 -   43 fast       44 teleport
+ Q  -       W  wheel↑  E  up     R  wheel↓  T  -        |  right hand unchanged,
+ A  wheel←  S  left    D  down   F  right   G  wheel→   |  except J K L = left,
+ Z  Super   X  Alt     C  Ctrl   V  Shift   B  -        |  middle, right click
+           36 right click  37 left click  38 middle     |  39 40 41: Space, Enter
+ Left pedals: 42 window grid   43 teleport   44 precision
 ```
 
-- The pointer moves in precision by default (top speed / `*_PREC_DIV`). Hold
-  thumb 39 (right inner) or left pedal 43 (middle) for full speed; release it
-  to go back to precision.
-- Z X C V hold Super, Alt, Ctrl, Shift (same order as NUM): modifier-clicks,
-  Super + drag moves a window in Hyprland.
-- Hold thumb 37 or left pedal 44 (inner) for the teleport layer (see below).
-- Drag: hold `J`, move with `E S D F`.
-- Ctrl-click and Shift-click: right thumbs 40 and 41.
+- The pointer is fast by default (`*_MOVE`). Hold left pedal 44 (inner) for
+  precision (speed / `*_PREC_DIV`).
+- Clicks: left thumbs 36 (right), 37 (left), 38 (middle). Drag: hold thumb
+  37, move with `E S D F` or teleport, release.
+- Z X C V hold Super, Alt, Ctrl, Shift (same order as NUM): Ctrl-click =
+  hold `C`, thumb 37. Super + drag moves a window in Hyprland.
+- Hold left pedal 43 (middle) for the teleport layer, 42 (outer) for the
+  window grid (see below).
+- The right thumbs fall through to the base layer (Space, Enter).
 - The other left-hand keys do nothing (`&none`), so no letter or home-row mod
   fires by accident. Combos are limited to the base layer: they are off in both
   modes, so `S D F` pressed together do not send Tab or Enter.
-- No push to talk in the mouse modes: pedal 43 is fast there.
+- No push to talk and no `A` in the mouse modes: pedals 42-44 hold layers.
 
-### Teleport layer (thumb 37 or left pedal 44 held)
+### Teleport layer (left pedal 43 held)
 
 ```
- Q  screen 1   W E R T   row 1 of the 4x3 grid
+ Q  screen 1   W E R T   row 1 of the 4x3 grid on the screen
  A  screen 2   S D F G   row 2
  Z  screen 3   X C V B   row 3
 ```
 
+### Window grid layer (left pedal 42 held, both modes)
+
+`W E R T / S D F G / X C V B`: the same 4x3 grid on the active window. It
+sends Hyper + `F1`-`F12`, PC profile `win` (`area: window`).
+
 The keyboard only sends a shortcut; the PC script `zone` moves the cursor.
-`J K L` still click while thumb 37 is held.
+Thumbs and `J K L` still click while a teleport pedal is held.
 
 ## TOGGLE mode (pedal 47)
 
 - Files: `config/mouse_tog.dtsi` (tuning, behaviors `&mmv_tog` `&msc_tog`,
   input listeners), `config/mouse_tog_layers.dtsi` (layers).
-- Layers: `M_TOG` 9 "mouse", `M_TOG_TELE` 10 "mouse tele", `M_TOG_FAST` 11
-  "mouse fast". The Prospector shows the name.
+- Layers: `M_TOG` 9 "mouse", `M_TOG_TELE` 10 "mouse tele", `M_TOG_PREC` 11
+  "mouse prec". The Prospector shows the name.
 - Exit: pedal 47 again (no thumb exit).
-- Teleport keys send Hyper + `U` `I` `O` (screens), `1`-`9` (3x3 cells, left
+- Teleport keys send Hyper + `U` `I` `O` (screens), `1`-`9` (first 3 columns, left
   to right then top to bottom), `J` `K` `L` (4th column). These codes are
   invisible to the user: the fingers press the same keys as in HOLD mode.
   PC profile: `tog`.
@@ -64,8 +70,8 @@ The keyboard only sends a shortcut; the PC script `zone` moves the cursor.
 
 - Files: `config/mouse_hold.dtsi` (tuning, behaviors `&mmv_hold` `&msc_hold`,
   input listeners), `config/mouse_hold_layers.dtsi` (layers).
-- Layers: `M_HOLD` 12 "hold", `M_HOLD_TELE` 13 "hold tele", `M_HOLD_FAST` 14
-  "hold fast".
+- Layers: `M_HOLD` 12 "hold", `M_HOLD_TELE` 13 "hold tele", `M_HOLD_PREC` 14
+  "hold prec"; shared `M_WIN` 15 "mouse win".
 - Exit: release the pedal.
 - Teleport keys send Hyper + their own letter (`Q` `A` `Z` screens, `W E R T`,
   `S D F G`, `X C V B` cells). PC profile: `hold`.
@@ -81,10 +87,10 @@ shown; `HOLD_` values work the same way.
 
 | Knob                  | Default | Effect                                              |
 |-----------------------|---------|-----------------------------------------------------|
-| `TOG_MOVE`            | 3000    | top speed (thumb 39 held), counts per second        |
+| `TOG_MOVE`            | 2400    | top speed (default, fast), counts per second        |
 | `TOG_TIME_TO_MAX_MS`  | 400     | time to reach top speed                             |
 | `TOG_ACCEL_EXP`       | 2       | 0 constant speed, 1 linear ramp, 2 slower start     |
-| `TOG_PREC_DIV`        | 6       | speed divider by default (precision)                |
+| `TOG_PREC_DIV`        | 6       | speed divider while pedal 44 is held (precision)    |
 | `TOG_SCRL`            | 10      | wheel speed                                         |
 
 Speed follows ZMK's formula: `top speed x (time / time to max) ^ exponent`.
@@ -190,8 +196,9 @@ compares the printed commands. It never calls `hyprctl`.
 
 ## Risks
 
-- Both modes, teleport and `zone` run on hardware since 2026-12-01. The fast /
-  precision split and the Z X C V modifiers are not tested yet.
-- Pointer speeds (`3000` fast, `500` precision) are first guesses; tune on the device.
+- Both modes, teleport and `zone` run on hardware since 2026-12-01. The
+  left-thumb clicks, horizontal wheel and window grid (2026-12-02) are not
+  tested yet.
+- Pointer speeds (`2400` fast, `400` precision) are first guesses; tune on the device.
 - `wiggle` moves the cursor for about `marker.ms`: a click during that time
   lands up to `marker.px` off target.

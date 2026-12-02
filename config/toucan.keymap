@@ -34,11 +34,13 @@
 // TOGGLE mode, pedal 47 (f): config/mouse_tog.dtsi
 #define M_TOG 9
 #define M_TOG_TELE 10
-#define M_TOG_FAST 11
+#define M_TOG_PREC 11
 // HOLD mode, pedal 46 (e): config/mouse_hold.dtsi
 #define M_HOLD 12
 #define M_HOLD_TELE 13
-#define M_HOLD_FAST 14
+#define M_HOLD_PREC 14
+// Window grid teleport, both modes, left pedal 42: config/mouse_win_layers.dtsi
+#define M_WIN 15
 
 // Keyboard keys positions
 // 0  1  2  3  4  5               6  7  8  9  10 11
@@ -330,7 +332,7 @@
         // i.e. the dongle, which has no keys of its own.
         // &split_repair (K) lets the dongle re-pair a unit that lost its keys,
         // for 30 s (after a settings_reset of that unit only).
-        // Pedals, per unit: outer = reset, middle = bootloader of that pedal unit.
+        // Pedals, per unit: middle = reset, inner = bootloader of that pedal unit.
         sys_layer {
             display-name = "sys";
             bindings = <
@@ -346,5 +348,6 @@
         // M_HOLD* numbers at the top of this file.
         #include "mouse_tog_layers.dtsi"
         #include "mouse_hold_layers.dtsi"
+        #include "mouse_win_layers.dtsi"
     };
 };
