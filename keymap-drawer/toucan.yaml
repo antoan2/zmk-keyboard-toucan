@@ -429,9 +429,9 @@ layers:
   - Shift
   - t: ▽
     type: trans
-  - t: Teleport
-    h: hold
   - t: Fast
+    h: hold
+  - t: Teleport
     h: hold
   - t: ▽
     type: trans
@@ -550,10 +550,10 @@ layers:
     type: trans
   - t: ▽
     type: trans
-  - t: TELE
-    type: held
   - t: ▽
     type: trans
+  - t: TELE
+    type: held
   - t: ▽
     type: trans
   - t: ▽
@@ -613,9 +613,9 @@ layers:
   - Shift
   - t: ▽
     type: trans
-  - t: Teleport
-    h: hold
   - t: Fast
+    h: hold
+  - t: Teleport
     h: hold
   - t: ▽
     type: trans
@@ -734,10 +734,10 @@ layers:
     type: trans
   - t: ▽
     type: trans
-  - t: TELE
-    type: held
   - t: ▽
     type: trans
+  - t: TELE
+    type: held
   - t: ▽
     type: trans
   - t: HOLD
