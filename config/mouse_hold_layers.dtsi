@@ -10,8 +10,9 @@
         // left pedal 44 held: fast pointer (precision is the default). Thumb
         // 37 or left pedal 43 held: teleport.
         // Right thumbs 40 41: Ctrl and Shift. Thumbs 36 and 38 do nothing (no
-        // push to talk in mouse mode). No exit key: release the pedal. Other pedals stay transparent: 47 still
-        // toggles the other mode, 45 is the held &mo itself.
+        // push to talk in mouse mode). No exit key: release the pedal. Other
+        // pedals stay transparent: 47 still toggles the other mode, 45 is the
+        // held &mo itself.
         hold_layer {
             display-name = "hold";
             bindings = <
