@@ -5,6 +5,7 @@
  */
 
 #include <behaviors.dtsi>
+#include <behaviors/num_word.dtsi>
 #include <input/processors.dtsi>
 #include <dt-bindings/zmk/input_transform.h>
 #include <dt-bindings/zmk/bt.h>
@@ -65,6 +66,19 @@
 // Every layer ends with a 6-binding pedal row: left foot outer, middle, inner,
 // then right foot inner, middle, outer.
 #define PEDALS_TRANS &trans  &trans  &trans    &trans  &trans  &trans
+
+// Num word (docs/num-word.md, module urob/zmk-auto-layer): NUM_L stays on while
+// the keys typed are in this list, and turns off on the first other key.
+// - Digits: ignore-numbers (inherited from num_word.dtsi) matches them by HID
+//   usage, whatever the modifiers, so `*` (Shift+8) continues too.
+// - A list entry matches when its modifiers are a subset of the active ones:
+//   COLON is LS(SEMI), so `&kp COLON` matches and a bare `;` does not.
+// - ignore-modifiers: the home-row mods of NUM_L (and a mis-timed Shift on the
+//   `.` hold-tap) do not end the word.
+&num_word {
+    continue-list = <BACKSPACE DELETE DOT COLON FSLH MINUS COMMA PLUS EQUAL>;
+    ignore-modifiers;
+};
 
 // Mouse modes: tuning, behaviors and input listeners of each mode.
 #include "mouse_tog.dtsi"
@@ -181,6 +195,9 @@
         #define COMBO_KEYS_SYM_LT 30 31 // "nm" -> "<"
         #define COMBO_KEYS_SYM_GT 31 32 // "m," -> ">"
         #define COMBO_KEYS_SYM_ARROW 32 33 // ",." -> "->"
+
+        // Num word: D + K (both middle fingers), like F + J for caps word.
+        #define COMBO_KEYS_NUM_WORD 15 20 // "dk"
 
         #include "combos.dtsi"
     };

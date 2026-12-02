@@ -169,3 +169,9 @@ COMBO(shift_enter, &kp LS(ENTER), COMBO_KEYS_SHIFT_ENTER, BASE_L, DEFAULT_LEFT_T
 #ifdef COMBO_KEYS_ENTER_CTRL
 COMBO(enter_ctrl, &kp LC(ENTER), COMBO_KEYS_ENTER_CTRL, BASE_L, DEFAULT_LEFT_TIMEOUT)
 #endif
+
+// Num word (docs/num-word.md): toggles NUM_L as an auto-layer. Also active on
+// NUM_L so that the same combo turns it off.
+#ifdef COMBO_KEYS_NUM_WORD
+COMBO(num_word, &num_word NUM_L, COMBO_KEYS_NUM_WORD, BASE_L NUM_L, DEFAULT_TIMEOUT)
+#endif
