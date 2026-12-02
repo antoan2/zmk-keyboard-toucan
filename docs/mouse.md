@@ -19,7 +19,7 @@ Pedal 43 (b) types Enter, 46 (e) holds the NAV layer, 42 (a) types `A`.
  Q  -      W  wheel↑ E  up     R  wheel↓  T  -           |  right hand unchanged,
  A  -      S  left   D  down   F  right   G  -           |  except J K L =
  Z  Super  X  Alt    C  Ctrl   V  Shift   B  -           |  left, middle, right click
-           36 PTT    37 teleport   38 -                  |  39 fast  40 Ctrl  41 Shift
+           36 -      37 teleport   38 -                  |  39 fast  40 Ctrl  41 Shift
  Left pedals: 42 -   43 teleport   44 fast
 ```
 
@@ -34,8 +34,7 @@ Pedal 43 (b) types Enter, 46 (e) holds the NAV layer, 42 (a) types `A`.
 - The other left-hand keys do nothing (`&none`), so no letter or home-row mod
   fires by accident. Combos are limited to the base layer: they are off in both
   modes, so `S D F` pressed together do not send Tab or Enter.
-- Push to talk: thumb 36 in both mouse modes (pedal 44 is fast there); pedal
-  44 elsewhere, except on SYS, where the pedals reboot their unit.
+- No push to talk in the mouse modes: pedal 44 is fast there.
 
 ### Teleport layer (thumb 37 or left pedal 43 held)
 

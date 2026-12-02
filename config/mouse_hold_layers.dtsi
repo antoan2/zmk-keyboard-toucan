@@ -8,9 +8,9 @@
         // E S D F move, W/R wheel up/down, J K L click. Z X C V: Super Alt Ctrl Shift
         // (same order as NUM), for modifier-clicks and Super+drag. Thumb 39 or
         // left pedal 44 held: fast pointer (precision is the default). Thumb
-        // 37 or left pedal 43 held: teleport. Thumb 36: push to talk (F14).
-        // Right thumbs 40 41: Ctrl and Shift. Thumb 38 does nothing. No exit
-        // key: release the pedal. Other pedals stay transparent: 47 still
+        // 37 or left pedal 43 held: teleport.
+        // Right thumbs 40 41: Ctrl and Shift. Thumbs 36 and 38 do nothing (no
+        // push to talk in mouse mode). No exit key: release the pedal. Other pedals stay transparent: 47 still
         // toggles the other mode, 45 is the held &mo itself.
         hold_layer {
             display-name = "hold";
@@ -18,7 +18,7 @@
 &none  &none  HOLD_WHEEL_UP  HOLD_UP  HOLD_WHEEL_DOWN  &none      &trans  &trans     &trans     &trans     &trans  &trans
 &none  &none  HOLD_LEFT   HOLD_DOWN  HOLD_RIGHT   &none                &trans  &mkp LCLK  &mkp MCLK  &mkp RCLK  &trans  &trans
 &none  &kp LGUI  &kp LALT  &kp LCTRL  &kp LSHFT  &none               &trans  &trans     &trans     &trans     &trans  &trans
-                        &kp F14  &mo M_HOLD_TELE  &none                       &mo M_HOLD_FAST  &kp LCTRL  &kp LSHFT
+                        &none  &mo M_HOLD_TELE  &none                       &mo M_HOLD_FAST  &kp LCTRL  &kp LSHFT
             &trans  &mo M_HOLD_TELE  &mo M_HOLD_FAST    &trans  &trans  &trans
             >;
         };
