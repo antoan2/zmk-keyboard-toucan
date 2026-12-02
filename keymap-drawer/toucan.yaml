@@ -419,7 +419,7 @@ layers:
     type: trans
   - t: ▽
     type: trans
-  - ''
+  - Push to talk
   - t: Teleport
     h: hold
   - ''
@@ -429,9 +429,10 @@ layers:
   - Shift
   - t: ▽
     type: trans
-  - t: ▽
-    type: trans
-  - Push to talk
+  - t: Teleport
+    h: hold
+  - t: Fast
+    h: hold
   - t: ▽
     type: trans
   - t: ▽
@@ -441,14 +442,26 @@ layers:
   mouse tele:
   - t: Screen 1
     s: Hyper U
-  - t: ↖
-    s: Hyper 1
-  - t: ↑
-    s: Hyper 2
-  - t: ↗
-    s: Hyper 3
-  - t: Col 4 · 1
-    s: Hyper J
+  - '■···
+
+    ····
+
+    ····'
+  - '·■··
+
+    ····
+
+    ····'
+  - '··■·
+
+    ····
+
+    ····'
+  - '···■
+
+    ····
+
+    ····'
   - t: ▽
     type: trans
   - t: ▽
@@ -461,14 +474,26 @@ layers:
     type: trans
   - t: Screen 2
     s: Hyper I
-  - t: ←
-    s: Hyper 4
-  - t: ●
-    s: Hyper 5
-  - t: →
-    s: Hyper 6
-  - t: Col 4 · 2
-    s: Hyper K
+  - '····
+
+    ■···
+
+    ····'
+  - '····
+
+    ·■··
+
+    ····'
+  - '····
+
+    ··■·
+
+    ····'
+  - '····
+
+    ···■
+
+    ····'
   - t: ▽
     type: trans
   - t: ▽
@@ -481,14 +506,26 @@ layers:
     type: trans
   - t: Screen 3
     s: Hyper O
-  - t: ↙
-    s: Hyper 7
-  - t: ↓
-    s: Hyper 8
-  - t: ↘
-    s: Hyper 9
-  - t: Col 4 · 3
-    s: Hyper L
+  - '····
+
+    ····
+
+    ■···'
+  - '····
+
+    ····
+
+    ·■··'
+  - '····
+
+    ····
+
+    ··■·'
+  - '····
+
+    ····
+
+    ···■'
   - t: ▽
     type: trans
   - t: ▽
@@ -513,8 +550,8 @@ layers:
     type: trans
   - t: ▽
     type: trans
-  - t: ▽
-    type: trans
+  - t: TELE
+    type: held
   - t: ▽
     type: trans
   - t: ▽
@@ -566,7 +603,7 @@ layers:
     type: trans
   - t: ▽
     type: trans
-  - ''
+  - Push to talk
   - t: Teleport
     h: hold
   - ''
@@ -576,10 +613,10 @@ layers:
   - Shift
   - t: ▽
     type: trans
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
+  - t: Teleport
+    h: hold
+  - t: Fast
+    h: hold
   - t: HOLD
     type: held
   - t: ▽
@@ -589,14 +626,26 @@ layers:
   hold tele:
   - t: Screen 1
     s: Hyper Q
-  - t: ↖
-    s: Hyper W
-  - t: ↑
-    s: Hyper E
-  - t: ↗
-    s: Hyper R
-  - t: Col 4 · 1
-    s: Hyper T
+  - '■···
+
+    ····
+
+    ····'
+  - '·■··
+
+    ····
+
+    ····'
+  - '··■·
+
+    ····
+
+    ····'
+  - '···■
+
+    ····
+
+    ····'
   - t: ▽
     type: trans
   - t: ▽
@@ -609,14 +658,26 @@ layers:
     type: trans
   - t: Screen 2
     s: Hyper A
-  - t: ←
-    s: Hyper S
-  - t: ●
-    s: Hyper D
-  - t: →
-    s: Hyper F
-  - t: Col 4 · 2
-    s: Hyper G
+  - '····
+
+    ■···
+
+    ····'
+  - '····
+
+    ·■··
+
+    ····'
+  - '····
+
+    ··■·
+
+    ····'
+  - '····
+
+    ···■
+
+    ····'
   - t: ▽
     type: trans
   - t: ▽
@@ -629,14 +690,26 @@ layers:
     type: trans
   - t: Screen 3
     s: Hyper Z
-  - t: ↙
-    s: Hyper X
-  - t: ↓
-    s: Hyper C
-  - t: ↘
-    s: Hyper V
-  - t: Col 4 · 3
-    s: Hyper B
+  - '····
+
+    ····
+
+    ■···'
+  - '····
+
+    ····
+
+    ·■··'
+  - '····
+
+    ····
+
+    ··■·'
+  - '····
+
+    ····
+
+    ···■'
   - t: ▽
     type: trans
   - t: ▽
@@ -661,8 +734,8 @@ layers:
     type: trans
   - t: ▽
     type: trans
-  - t: ▽
-    type: trans
+  - t: TELE
+    type: held
   - t: ▽
     type: trans
   - t: HOLD
