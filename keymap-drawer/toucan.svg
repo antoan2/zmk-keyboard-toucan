@@ -1350,9 +1350,6 @@ text.held { fill: #ffffff; font-weight: bold; }
 </g>
 <g transform="translate(182, 225)" class="key keypos-30">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key"/>
-<text x="0" y="0" class="key tap">
-<tspan x="0" dy="-1.2em">Push</tspan><tspan x="0" dy="1.2em">to</tspan><tspan x="0" dy="1.2em">talk</tspan>
-</text>
 </g>
 <g transform="translate(251, 232) rotate(5.0)" class="key keypos-31">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key"/>
@@ -1738,9 +1735,6 @@ text.held { fill: #ffffff; font-weight: bold; }
 </g>
 <g transform="translate(182, 225)" class="key keypos-30">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key"/>
-<text x="0" y="0" class="key tap">
-<tspan x="0" dy="-1.2em">Push</tspan><tspan x="0" dy="1.2em">to</tspan><tspan x="0" dy="1.2em">talk</tspan>
-</text>
 </g>
 <g transform="translate(251, 232) rotate(5.0)" class="key keypos-31">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key"/>

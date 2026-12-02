@@ -419,7 +419,7 @@ layers:
     type: trans
   - t: ▽
     type: trans
-  - Push to talk
+  - ''
   - t: Teleport
     h: hold
   - ''
@@ -603,7 +603,7 @@ layers:
     type: trans
   - t: ▽
     type: trans
-  - Push to talk
+  - ''
   - t: Teleport
     h: hold
   - ''
