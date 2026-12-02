@@ -5,8 +5,10 @@
         // to the home-row mods and letters. Left thumbs are hard-coded: with a
         // finger on the trackpad TOUCH_L is active below, and a transparent
         // thumb would land on its speed keys.
-        // E S D F move, T/G wheel, J K L click. Right thumbs: Ctrl and Shift
-        // for Ctrl-click and Shift-click. No exit key: release the pedal.
+        // E S D F move, T/G wheel, J K L click. Z X C V: Super Alt Ctrl Shift
+        // (same order as NUM), for modifier-clicks and Super+drag. Thumb 39
+        // held: fast pointer (precision is the default). Right thumbs 40 41:
+        // Ctrl and Shift. Thumbs 36 and 38 do nothing. No exit key: release the pedal.
         // Pedals stay transparent: 47 still toggles the other mode, 44 is
         // push to talk, 45 is the held &mo itself.
         hold_layer {
@@ -14,8 +16,8 @@
             bindings = <
 &none  &none  &none       HOLD_UP    &none        HOLD_WHEEL_UP        &trans  &trans     &trans     &trans     &trans  &trans
 &none  &none  HOLD_LEFT   HOLD_DOWN  HOLD_RIGHT   HOLD_WHEEL_DOWN      &trans  &mkp LCLK  &mkp MCLK  &mkp RCLK  &trans  &trans
-&none  &none  &none       &none      &none        &none               &trans  &trans     &trans     &trans     &trans  &trans
-                        &mo M_HOLD_PREC  &mo M_HOLD_TELE  &none                       &trans  &kp LCTRL  &kp LSHFT
+&none  &kp LGUI  &kp LALT  &kp LCTRL  &kp LSHFT  &none               &trans  &trans     &trans     &trans     &trans  &trans
+                        &none  &mo M_HOLD_TELE  &none                       &mo M_HOLD_FAST  &kp LCTRL  &kp LSHFT
             PEDALS_TRANS
             >;
         };
@@ -34,10 +36,10 @@
             >;
         };
 
-        // Phantom layer, held with thumb 36: mmv_hold_listener slows the
-        // pointer while it is active.
-        hold_prec_layer {
-            display-name = "hold slow";
+        // Phantom layer, held with thumb 39: mmv_hold_listener drops the
+        // precision divider while it is active (full speed).
+        hold_fast_layer {
+            display-name = "hold fast";
             bindings = <
 &trans  &trans  &trans  &trans  &trans  &trans                 &trans  &trans  &trans  &trans  &trans  &trans
 &trans  &trans  &trans  &trans  &trans  &trans                 &trans  &trans  &trans  &trans  &trans  &trans

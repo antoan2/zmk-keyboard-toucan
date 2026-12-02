@@ -11,18 +11,21 @@ either one without touching the other.
 | 44 (c, left inner)  | `&kp F14`    | push to talk: hold to talk               |
 | 45 (d, right inner) | `&mo M_HOLD` | HOLD mode: on while the pedal is held    |
 
-Pedals 43 (b) and 46 (e) hold the NUM and NAV layers; 42 (a) types `A`.
+Pedal 43 (b) types Enter, 46 (e) holds the NAV layer, 42 (a) types `A`.
 
 ## Keys, both modes
 
 ```
- Q  -     W  -      E  up     R  -       T  wheel up    |  right hand unchanged,
- A  -     S  left   D  down   F  right   G  wheel down  |  except J K L =
- Z  -     X  -      C  -      V  -       B  -           |  left, middle, right click
-          36 slow   37 teleport   38 (see mode)         |  39 unchanged  40 Ctrl  41 Shift
+ Q  -      W  -      E  up     R  -       T  wheel up    |  right hand unchanged,
+ A  -      S  left   D  down   F  right   G  wheel down  |  except J K L =
+ Z  Super  X  Alt    C  Ctrl   V  Shift   B  -           |  left, middle, right click
+           36 -      37 teleport   38 -                  |  39 fast  40 Ctrl  41 Shift
 ```
 
-- Hold thumb 36 to slow the pointer (divider `*_PREC_DIV`).
+- The pointer moves in precision by default (top speed / `*_PREC_DIV`). Hold
+  thumb 39 (right inner) for full speed; release it to go back to precision.
+- Z X C V hold Super, Alt, Ctrl, Shift (same order as NUM): modifier-clicks,
+  Super + drag moves a window in Hyprland.
 - Hold thumb 37 for the teleport layer (see below).
 - Drag: hold `J`, move with `E S D F`.
 - Ctrl-click and Shift-click: right thumbs 40 and 41.
@@ -47,20 +50,22 @@ The keyboard only sends a shortcut; the PC script `zone` moves the cursor.
 
 - Files: `config/mouse_tog.dtsi` (tuning, behaviors `&mmv_tog` `&msc_tog`,
   input listeners), `config/mouse_tog_layers.dtsi` (layers).
-- Layers: `M_TOG` 9 "mouse", `M_TOG_TELE` 10 "mouse tele", `M_TOG_PREC` 11
-  "mouse slow". The Prospector shows the name.
-- Exit: pedal 47 again, or thumb 38.
-- Teleport keys send Hyper + `F1` `F2` `F3` (screens), `1`-`9` (3x3 cells, left
-  to right then top to bottom), `F4` `F5` `F6` (4th column). PC profile: `tog`.
+- Layers: `M_TOG` 9 "mouse", `M_TOG_TELE` 10 "mouse tele", `M_TOG_FAST` 11
+  "mouse fast". The Prospector shows the name.
+- Exit: pedal 47 again (no thumb exit).
+- Teleport keys send Hyper + `U` `I` `O` (screens), `1`-`9` (3x3 cells, left
+  to right then top to bottom), `J` `K` `L` (4th column). These codes are
+  invisible to the user: the fingers press the same keys as in HOLD mode.
+  PC profile: `tog`.
 - Pedal 45 held while this mode is on: HOLD mode takes over until release.
 
 ## HOLD mode (pedal 45)
 
 - Files: `config/mouse_hold.dtsi` (tuning, behaviors `&mmv_hold` `&msc_hold`,
   input listeners), `config/mouse_hold_layers.dtsi` (layers).
-- Layers: `M_HOLD` 12 "hold", `M_HOLD_TELE` 13 "hold tele", `M_HOLD_PREC` 14
-  "hold slow".
-- Exit: release the pedal. Thumb 38 does nothing.
+- Layers: `M_HOLD` 12 "hold", `M_HOLD_TELE` 13 "hold tele", `M_HOLD_FAST` 14
+  "hold fast".
+- Exit: release the pedal.
 - Teleport keys send Hyper + their own letter (`Q` `A` `Z` screens, `W E R T`,
   `S D F G`, `X C V B` cells). PC profile: `hold`.
 
@@ -75,10 +80,10 @@ shown; `HOLD_` values work the same way.
 
 | Knob                  | Default | Effect                                              |
 |-----------------------|---------|-----------------------------------------------------|
-| `TOG_MOVE`            | 1200    | top speed, counts per second                        |
-| `TOG_TIME_TO_MAX_MS`  | 300     | time to reach top speed                             |
-| `TOG_ACCEL_EXP`       | 1       | 0 constant speed, 1 linear ramp, 2 slower start     |
-| `TOG_PREC_DIV`        | 4       | speed divider while thumb 36 is held                |
+| `TOG_MOVE`            | 3000    | top speed (thumb 39 held), counts per second        |
+| `TOG_TIME_TO_MAX_MS`  | 400     | time to reach top speed                             |
+| `TOG_ACCEL_EXP`       | 2       | 0 constant speed, 1 linear ramp, 2 slower start     |
+| `TOG_PREC_DIV`        | 6       | speed divider by default (precision)                |
 | `TOG_SCRL`            | 10      | wheel speed                                         |
 
 Speed follows ZMK's formula: `top speed x (time / time to max) ^ exponent`.
@@ -185,13 +190,8 @@ compares the printed commands. It never calls `hyprctl`.
 
 ## Risks
 
-- Not run on hardware. Verified: firmware builds, keymap drawing, dry runs of
-  the script, Hyprland accepts the bind file (`Hyprland --verify-config`).
-- Hyper + `F1`-`F6` (TOGGLE mode): Ctrl+Alt+F-key alone switches the virtual
-  terminal. With Shift also held, xkb resolves the key to the plain F-key
-  (`types/pc`, type `CTRL+ALT`), so no switch is expected. Check `F1` first; if
-  the screen switches to a console, come back with Ctrl+Alt+F1 or F2 and move
-  this mode to letters like HOLD mode.
-- Pointer speed values are ZMK defaults doubled (`1200`); tune on the device.
+- Both modes, teleport and `zone` run on hardware since 2026-12-01. The fast /
+  precision split and the Z X C V modifiers are not tested yet.
+- Pointer speeds (`3000` fast, `500` precision) are first guesses; tune on the device.
 - `wiggle` moves the cursor for about `marker.ms`: a click during that time
   lands up to `marker.px` off target.

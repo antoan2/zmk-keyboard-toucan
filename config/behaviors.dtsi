@@ -119,6 +119,14 @@ dongle_reset: dngl_rst {
 	display-name = "Dongle reset";
 };
 
+// Opens a 30 s window in which the dongle re-pairs a peripheral that lost its
+// keys (src/split_repair.c). Closed the rest of the time, for security.
+split_repair: split_repair {
+	compatible = "zmk,behavior-split-repair";
+	#binding-cells = <0>;
+	display-name = "Re-pair";
+};
+
 dongle_bootloader: dngl_bl {
 	compatible = "zmk,behavior-central-reset";
 	#binding-cells = <0>;

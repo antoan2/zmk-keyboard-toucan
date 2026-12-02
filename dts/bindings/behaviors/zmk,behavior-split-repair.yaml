@@ -1,0 +1,9 @@
+description: |
+  Opens a 30 s window on the split central (the dongle) during which it may
+  delete its bond with a peripheral that reports "key missing", so that unit
+  can pair again. Outside the window the dongle refuses: a device that spoofs
+  a peripheral's public address cannot make it forget the real bond.
+
+compatible: "zmk,behavior-split-repair"
+
+include: zero_param.yaml

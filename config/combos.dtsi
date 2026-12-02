@@ -169,8 +169,3 @@ COMBO(shift_enter, &kp LS(ENTER), COMBO_KEYS_SHIFT_ENTER, BASE_L, DEFAULT_LEFT_T
 #ifdef COMBO_KEYS_ENTER_CTRL
 COMBO(enter_ctrl, &kp LC(ENTER), COMBO_KEYS_ENTER_CTRL, BASE_L, DEFAULT_LEFT_TIMEOUT)
 #endif
-
-// Keyboard pointer (wl-kbptr): F16 opens it (Sway binding).
-#ifdef COMBO_KEYS_KBPTR
-COMBO(kbptr, &kbptr_start, COMBO_KEYS_KBPTR, BASE_L, DEFAULT_TIMEOUT)
-#endif

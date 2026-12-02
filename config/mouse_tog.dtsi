@@ -1,6 +1,6 @@
 /*
- * Mouse mode TOGGLE: right pedal 47 (f) switches it on, 47 again (or thumb 38)
- * switches it off. See docs/mouse.md.
+ * Mouse mode TOGGLE: right pedal 47 (f) switches it on, 47 again switches
+ * it off (no thumb exit). See docs/mouse.md.
  *
  * Self-contained on purpose: own behaviors, listeners, layers and tuning.
  * It shares nothing with mouse_hold.dtsi; the duplication is intended, so
@@ -15,10 +15,10 @@
  */
 
 /* ---- Tuning knobs (client/config-ui generates this block) ---- */
-#define TOG_MOVE 1200            // pointer top speed
-#define TOG_TIME_TO_MAX_MS 300   // ramp-up time to top speed
-#define TOG_ACCEL_EXP 1          // 0 = constant speed, 1 = linear ramp, 2 = slow start
-#define TOG_PREC_DIV 4           // speed divider while thumb 36 is held
+#define TOG_MOVE 3000            // pointer top speed while thumb 39 is held (fast)
+#define TOG_TIME_TO_MAX_MS 400   // ramp-up time to top speed
+#define TOG_ACCEL_EXP 2          // 0 = constant speed, 1 = linear ramp, 2 = slow start
+#define TOG_PREC_DIV 6           // speed divider by default (precision); thumb 39 lifts it
 #define TOG_SCRL 10              // wheel speed
 /* -------------------------------------------------------------- */
 
@@ -59,9 +59,12 @@
         compatible = "zmk,input-listener";
         device = <&mmv_tog>;
 
-        precision {
-            layers = <M_TOG_PREC>;
-            input-processors = <&zip_xy_scaler 1 TOG_PREC_DIV>;
+        // Precision by default; thumb 39 (M_TOG_FAST) restores full speed.
+        input-processors = <&zip_xy_scaler 1 TOG_PREC_DIV>;
+
+        fast {
+            layers = <M_TOG_FAST>;
+            input-processors = <&zip_xy_scaler 1 1>;
         };
     };
 

@@ -6,7 +6,7 @@ parse_config:
     '&sys_reset': Reset
     '&dongle_bootloader': Dongle Boot
     '&dongle_reset': Dongle Reset
-    '&kbptr_start': KBPTR
+    '&split_repair': Re-pair 30s
     '&vim_save_quit': :wq
     SPE_ENTRY: SPE
     '&thumb_sl NUM_L SPE_L': {t: SPE, h: NUM}
@@ -64,9 +64,9 @@ parse_config:
     '&tog M_TOG': {t: Mouse, h: toggle}
     '&mo M_HOLD': {t: Mouse, h: hold}
     '&mo M_TOG_TELE': {t: Teleport, h: hold}
-    '&mo M_TOG_PREC': {t: Slow, h: hold}
+    '&mo M_TOG_FAST': {t: Fast, h: hold}
     '&mo M_HOLD_TELE': {t: Teleport, h: hold}
-    '&mo M_HOLD_PREC': {t: Slow, h: hold}
+    '&mo M_HOLD_FAST': {t: Fast, h: hold}
     TOG_UP: 🖱↑
     TOG_DOWN: 🖱↓
     TOG_LEFT: 🖱←
