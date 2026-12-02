@@ -5,7 +5,7 @@
         // to the home-row mods and letters. Left thumbs are hard-coded: with a
         // finger on the trackpad TOUCH_L is active below, and a transparent
         // thumb would land on its speed keys.
-        // E S D F move, T/G wheel, J K L click. Z X C V: Super Alt Ctrl Shift
+        // E S D F move, W/R wheel up/down, J K L click. Z X C V: Super Alt Ctrl Shift
         // (same order as NUM), for modifier-clicks and Super+drag. Thumb 39
         // held: fast pointer (precision is the default). Right thumbs 40 41:
         // Ctrl and Shift. Thumbs 36 and 38 do nothing. No exit key: release the pedal.
@@ -14,8 +14,8 @@
         hold_layer {
             display-name = "hold";
             bindings = <
-&none  &none  &none       HOLD_UP    &none        HOLD_WHEEL_UP        &trans  &trans     &trans     &trans     &trans  &trans
-&none  &none  HOLD_LEFT   HOLD_DOWN  HOLD_RIGHT   HOLD_WHEEL_DOWN      &trans  &mkp LCLK  &mkp MCLK  &mkp RCLK  &trans  &trans
+&none  &none  HOLD_WHEEL_UP  HOLD_UP  HOLD_WHEEL_DOWN  &none      &trans  &trans     &trans     &trans     &trans  &trans
+&none  &none  HOLD_LEFT   HOLD_DOWN  HOLD_RIGHT   &none                &trans  &mkp LCLK  &mkp MCLK  &mkp RCLK  &trans  &trans
 &none  &kp LGUI  &kp LALT  &kp LCTRL  &kp LSHFT  &none               &trans  &trans     &trans     &trans     &trans  &trans
                         &none  &mo M_HOLD_TELE  &none                       &mo M_HOLD_FAST  &kp LCTRL  &kp LSHFT
             PEDALS_TRANS

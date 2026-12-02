@@ -46,17 +46,18 @@ Positions 42-47 are the last row of every layer, from left to right:
   on release.
 - 45 `&mo M_HOLD`: the HOLD mouse mode is active while the pedal is down.
 - 47 `&tog M_TOG`: press to enter the TOGGLE mouse mode, press again to leave.
-- SYS layer (hold both inner thumbs, SYM + NAV): outer pedals (42, 47) reset
-  their unit, middle pedals (43, 46) put it in bootloader mode.
+- SYS layer (hold both inner thumbs, SYM + NAV): inner pedals (44, 45) put
+  their unit in bootloader mode, middle pedals (43, 46) reset it. Same order
+  as the halves: Boot innermost, Reset next to it.
 
 See [mouse.md](mouse.md) for both mouse modes. Pedals are transparent on the
 other layers, so the pedals do the same thing everywhere except on
 SYS. Pedal presses trigger the hold of a pending home-row mod (they are in
 `hold-trigger-key-positions`), like a key of the other hand.
 
-On SYS (hold both inner thumbs), the pedals reboot their own unit: middle
-pedal = bootloader (UF2 drive appears), outer pedal = reset. The inner pedals do
-nothing there. This needs the unit to run its pedal firmware and be connected to
+On SYS (hold both inner thumbs), the pedals reboot their own unit: inner
+pedal = bootloader (UF2 drive appears), middle pedal = reset. The outer pedals
+do nothing there. This needs the unit to run its pedal firmware and be connected to
 the dongle; otherwise use the double reset (`RST` to `GND` twice).
 
 The pedal units use the dongle's matrix map

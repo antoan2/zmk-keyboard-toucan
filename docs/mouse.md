@@ -16,8 +16,8 @@ Pedal 43 (b) types Enter, 46 (e) holds the NAV layer, 42 (a) types `A`.
 ## Keys, both modes
 
 ```
- Q  -      W  -      E  up     R  -       T  wheel up    |  right hand unchanged,
- A  -      S  left   D  down   F  right   G  wheel down  |  except J K L =
+ Q  -      W  wheel↑ E  up     R  wheel↓  T  -           |  right hand unchanged,
+ A  -      S  left   D  down   F  right   G  -           |  except J K L =
  Z  Super  X  Alt    C  Ctrl   V  Shift   B  -           |  left, middle, right click
            36 -      37 teleport   38 -                  |  39 fast  40 Ctrl  41 Shift
 ```
