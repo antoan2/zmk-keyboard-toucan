@@ -20,23 +20,23 @@ types Enter, 45 (d) holds the NAV layer.
  A  -      S  left   D  down   F  right   G  -           |  except J K L =
  Z  Super  X  Alt    C  Ctrl   V  Shift   B  -           |  left, middle, right click
            36 -      37 teleport   38 -                  |  39 fast  40 Ctrl  41 Shift
- Left pedals: 42 -   43 teleport   44 fast
+ Left pedals: 42 -   43 fast       44 teleport
 ```
 
 - The pointer moves in precision by default (top speed / `*_PREC_DIV`). Hold
-  thumb 39 (right inner) or left pedal 44 (inner) for full speed; release it
+  thumb 39 (right inner) or left pedal 43 (middle) for full speed; release it
   to go back to precision.
 - Z X C V hold Super, Alt, Ctrl, Shift (same order as NUM): modifier-clicks,
   Super + drag moves a window in Hyprland.
-- Hold thumb 37 or left pedal 43 (middle) for the teleport layer (see below).
+- Hold thumb 37 or left pedal 44 (inner) for the teleport layer (see below).
 - Drag: hold `J`, move with `E S D F`.
 - Ctrl-click and Shift-click: right thumbs 40 and 41.
 - The other left-hand keys do nothing (`&none`), so no letter or home-row mod
   fires by accident. Combos are limited to the base layer: they are off in both
   modes, so `S D F` pressed together do not send Tab or Enter.
-- No push to talk in the mouse modes: pedal 44 is fast there.
+- No push to talk in the mouse modes: pedal 43 is fast there.
 
-### Teleport layer (thumb 37 or left pedal 43 held)
+### Teleport layer (thumb 37 or left pedal 44 held)
 
 ```
  Q  screen 1   W E R T   row 1 of the 4x3 grid

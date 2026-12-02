@@ -7,8 +7,8 @@
         // thumb would land on its speed keys.
         // E S D F move, W/R wheel up/down, J K L click. Z X C V: Super Alt Ctrl Shift
         // (same order as NUM), for modifier-clicks and Super+drag. Thumb 39 or
-        // left pedal 44 held: fast pointer (precision is the default). Thumb
-        // 37 or left pedal 43 held: teleport.
+        // left pedal 43 held: fast pointer (precision is the default). Thumb
+        // 37 or left pedal 44 held: teleport.
         // Right thumbs 40 41: Ctrl and Shift. Thumbs 36 and 38 do nothing (no
         // push to talk in mouse mode). No exit key: release the pedal. Other
         // pedals stay transparent: 47 still toggles the other mode, 46 is the
@@ -20,11 +20,11 @@
 &none  &none  HOLD_LEFT   HOLD_DOWN  HOLD_RIGHT   &none                &trans  &mkp LCLK  &mkp MCLK  &mkp RCLK  &trans  &trans
 &none  &kp LGUI  &kp LALT  &kp LCTRL  &kp LSHFT  &none               &trans  &trans     &trans     &trans     &trans  &trans
                         &none  &mo M_HOLD_TELE  &none                       &mo M_HOLD_FAST  &kp LCTRL  &kp LSHFT
-            &trans  &mo M_HOLD_TELE  &mo M_HOLD_FAST    &trans  &trans  &trans
+            &trans  &mo M_HOLD_FAST  &mo M_HOLD_TELE    &trans  &trans  &trans
             >;
         };
 
-        // Held with thumb 37 or left pedal 43. Q A Z: screens 1 2 3.
+        // Held with thumb 37 or left pedal 44. Q A Z: screens 1 2 3.
         // W E R T / S D F G / X C V B: 4x3 grid cells, column then row.
         // Thumbs, clicks and pedals fall through to hold_layer.
         hold_tele_layer {

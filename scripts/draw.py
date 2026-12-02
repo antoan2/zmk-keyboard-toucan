@@ -32,9 +32,9 @@ HELD_KEYS = {
         "num": {37: "NUM"},
         "sys": {38: "SYM", 39: "NAV"},
         # Mouse modes: "mouse" is toggled (pedal 47), "hold" is held (pedal 46).
-        "mouse tele": {37: "TELE", 43: "TELE"},
+        "mouse tele": {37: "TELE", 44: "TELE"},
         "hold": {46: "HOLD"},
-        "hold tele": {37: "TELE", 43: "TELE", 46: "HOLD"},
+        "hold tele": {37: "TELE", 44: "TELE", 46: "HOLD"},
     },
 }
 # Layers left out of the drawing: trackpad speed layers and the phantom
