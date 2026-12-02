@@ -392,11 +392,11 @@ layers:
     type: trans
   - t: ▽
     type: trans
-  - ''
+  - Wheel ←
   - 🖱←
   - 🖱↓
   - 🖱→
-  - ''
+  - Wheel →
   - t: ▽
     type: trans
   - LClick
@@ -419,19 +419,20 @@ layers:
     type: trans
   - t: ▽
     type: trans
-  - ''
-  - t: Teleport
-    h: hold
-  - ''
-  - t: Fast
-    h: hold
-  - Ctrl
-  - Shift
+  - RClick
+  - LClick
+  - MClick
   - t: ▽
     type: trans
-  - t: Fast
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: Window grid
     h: hold
   - t: Teleport
+    h: hold
+  - t: Precision
     h: hold
   - t: ▽
     type: trans
@@ -538,8 +539,6 @@ layers:
     type: trans
   - t: ▽
     type: trans
-  - t: TELE
-    type: held
   - t: ▽
     type: trans
   - t: ▽
@@ -554,6 +553,8 @@ layers:
     type: trans
   - t: TELE
     type: held
+  - t: ▽
+    type: trans
   - t: ▽
     type: trans
   - t: ▽
@@ -576,11 +577,11 @@ layers:
     type: trans
   - t: ▽
     type: trans
-  - ''
+  - Wheel ←
   - 🖱←
   - 🖱↓
   - 🖱→
-  - ''
+  - Wheel →
   - t: ▽
     type: trans
   - LClick
@@ -603,19 +604,20 @@ layers:
     type: trans
   - t: ▽
     type: trans
-  - ''
-  - t: Teleport
-    h: hold
-  - ''
-  - t: Fast
-    h: hold
-  - Ctrl
-  - Shift
+  - RClick
+  - LClick
+  - MClick
   - t: ▽
     type: trans
-  - t: Fast
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: Window grid
     h: hold
   - t: Teleport
+    h: hold
+  - t: Precision
     h: hold
   - t: ▽
     type: trans
@@ -722,8 +724,6 @@ layers:
     type: trans
   - t: ▽
     type: trans
-  - t: TELE
-    type: held
   - t: ▽
     type: trans
   - t: ▽
@@ -738,10 +738,130 @@ layers:
     type: trans
   - t: TELE
     type: held
+  - t: ▽
+    type: trans
   - t: ▽
     type: trans
   - t: HOLD
     type: held
+  - t: ▽
+    type: trans
+  mouse win:
+  - ''
+  - '■···
+
+    ····
+
+    ····'
+  - '·■··
+
+    ····
+
+    ····'
+  - '··■·
+
+    ····
+
+    ····'
+  - '···■
+
+    ····
+
+    ····'
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - ''
+  - '····
+
+    ■···
+
+    ····'
+  - '····
+
+    ·■··
+
+    ····'
+  - '····
+
+    ··■·
+
+    ····'
+  - '····
+
+    ···■
+
+    ····'
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - ''
+  - '····
+
+    ····
+
+    ■···'
+  - '····
+
+    ····
+
+    ·■··'
+  - '····
+
+    ····
+
+    ··■·'
+  - '····
+
+    ····
+
+    ···■'
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: WIN
+    type: held
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
   - t: ▽
     type: trans
   Combos/Symbols:
