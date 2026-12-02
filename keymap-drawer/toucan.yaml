@@ -1412,4 +1412,5 @@ combos:
 - p:
   - 12
   - 17
-  k: '&num_word 3'
+  k: NUM WORD
+  draw_separate: true
