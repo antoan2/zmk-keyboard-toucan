@@ -50,14 +50,14 @@ layers:
   - ENTER
   - t: ␣
     h: toggle
-  - t: Mouse
-    h: toggle
+  - A
+  - ENTER
   - Push to talk
   - t: Mouse
     h: hold
-  - D
-  - E
-  - F
+  - nav
+  - t: Mouse
+    h: toggle
   nav:
   - t: ▽
     type: trans
@@ -595,7 +595,7 @@ layers:
     type: trans
   - Dongle Boot
   - Dongle Reset
-  - ''
+  - Re-pair 30s
   - ''
   - ''
   - OUT BLE
@@ -657,53 +657,49 @@ layers:
   - RClick
   - t: ▽
     type: trans
-  - ''
-  - ''
-  - ''
-  - ''
-  - ''
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
-  - t: Slow
-    h: hold
-  - t: Teleport
-    h: hold
-  - t: Mouse
-    h: toggle
-  - t: ▽
-    type: trans
+  - Gui
+  - Alt
   - Ctrl
   - Shift
-  - t: Mouse
-    h: toggle
+  - ''
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - ''
+  - t: Teleport
+    h: hold
+  - ''
+  - t: Fast
+    h: hold
+  - Ctrl
+  - Shift
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
   - Push to talk
   - t: ▽
     type: trans
   - t: ▽
     type: trans
-  - t: ▽
-    type: trans
-  - t: ▽
-    type: trans
+  - t: Mouse
+    h: toggle
   mouse tele:
-  - t: Screen 1
-    s: Hyper F1
+  - Hyper+U
   - t: ↖
     s: Hyper 1
   - t: ↑
     s: Hyper 2
   - t: ↗
     s: Hyper 3
-  - t: 4·1
-    s: Hyper F4
+  - Hyper+J
   - t: ▽
     type: trans
   - t: ▽
@@ -714,16 +710,14 @@ layers:
     type: trans
   - t: ▽
     type: trans
-  - t: Screen 2
-    s: Hyper F2
+  - Hyper+I
   - t: ←
     s: Hyper 4
   - t: ●
     s: Hyper 5
   - t: →
     s: Hyper 6
-  - t: 4·2
-    s: Hyper F5
+  - Hyper+K
   - t: ▽
     type: trans
   - t: ▽
@@ -734,16 +728,14 @@ layers:
     type: trans
   - t: ▽
     type: trans
-  - t: Screen 3
-    s: Hyper F3
+  - Hyper+O
   - t: ↙
     s: Hyper 7
   - t: ↓
     s: Hyper 8
   - t: ↘
     s: Hyper 9
-  - t: 4·3
-    s: Hyper F6
+  - Hyper+L
   - t: ▽
     type: trans
   - t: ▽
@@ -778,7 +770,7 @@ layers:
     type: trans
   - t: ▽
     type: trans
-  mouse slow:
+  mouse fast:
   - t: ▽
     type: trans
   - t: ▽
@@ -839,8 +831,8 @@ layers:
     type: trans
   - t: ▽
     type: trans
-  - t: SLOW
-    type: held
+  - t: ▽
+    type: trans
   - t: ▽
     type: trans
   - t: ▽
@@ -891,10 +883,10 @@ layers:
   - RClick
   - t: ▽
     type: trans
-  - ''
-  - ''
-  - ''
-  - ''
+  - Gui
+  - Alt
+  - Ctrl
+  - Shift
   - ''
   - t: ▽
     type: trans
@@ -906,13 +898,12 @@ layers:
     type: trans
   - t: ▽
     type: trans
-  - t: Slow
-    h: hold
+  - ''
   - t: Teleport
     h: hold
   - ''
-  - t: ▽
-    type: trans
+  - t: Fast
+    h: hold
   - Ctrl
   - Shift
   - t: ▽
@@ -1012,7 +1003,7 @@ layers:
     type: trans
   - t: ▽
     type: trans
-  hold slow:
+  hold fast:
   - t: ▽
     type: trans
   - t: ▽
@@ -1073,8 +1064,6 @@ layers:
     type: trans
   - t: ▽
     type: trans
-  - t: SLOW
-    type: held
   - t: ▽
     type: trans
   - t: ▽
@@ -1089,8 +1078,10 @@ layers:
     type: trans
   - t: ▽
     type: trans
-  - t: HOLD
-    type: held
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
   - t: ▽
     type: trans
   - t: ▽
@@ -1141,49 +1132,6 @@ layers:
   - ''
   - ''
   Combos/Edit:
-  - ''
-  - ''
-  - ''
-  - ''
-  - ''
-  - ''
-  - ''
-  - ''
-  - ''
-  - ''
-  - ''
-  - ''
-  - ''
-  - ''
-  - ''
-  - ''
-  - ''
-  - ''
-  - ''
-  - ''
-  - ''
-  - ''
-  - ''
-  - ''
-  - ''
-  - ''
-  - ''
-  - ''
-  - ''
-  - ''
-  - ''
-  - ''
-  - ''
-  - ''
-  - ''
-  - ''
-  - ''
-  - ''
-  - ''
-  - ''
-  - ''
-  - ''
-  Combos/Pointer:
   - ''
   - ''
   - ''
@@ -1461,9 +1409,3 @@ combos:
   a: top
   o: 0.01
   w: 50.0
-- p:
-  - 3
-  - 4
-  k: KBPTR
-  l:
-  - Combos/Pointer
