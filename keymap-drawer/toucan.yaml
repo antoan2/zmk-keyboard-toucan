@@ -370,18 +370,18 @@ layers:
     type: trans
   - t: ▽
     type: trans
+  - ''
   - Reset
   - Boot
-  - ''
-  - ''
   - Boot
   - Reset
+  - ''
   mouse:
   - ''
-  - ''
-  - 🖱↑
-  - ''
   - Wheel ↑
+  - 🖱↑
+  - Wheel ↓
+  - ''
   - t: ▽
     type: trans
   - t: ▽
@@ -396,7 +396,7 @@ layers:
   - 🖱←
   - 🖱↓
   - 🖱→
-  - Wheel ↓
+  - ''
   - t: ▽
     type: trans
   - LClick
@@ -525,10 +525,10 @@ layers:
     type: trans
   hold:
   - ''
-  - ''
-  - 🖱↑
-  - ''
   - Wheel ↑
+  - 🖱↑
+  - Wheel ↓
+  - ''
   - t: ▽
     type: trans
   - t: ▽
@@ -543,7 +543,7 @@ layers:
   - 🖱←
   - 🖱↓
   - 🖱→
-  - Wheel ↓
+  - ''
   - t: ▽
     type: trans
   - LClick
