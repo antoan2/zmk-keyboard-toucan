@@ -48,8 +48,7 @@ layers:
   - t: ␣
     h: nav
   - ENTER
-  - t: ␣
-    h: toggle
+  - ''
   - A
   - ENTER
   - Push to talk
@@ -693,14 +692,16 @@ layers:
   - t: Mouse
     h: toggle
   mouse tele:
-  - Hyper+U
+  - t: Screen 1
+    s: Hyper U
   - t: ↖
     s: Hyper 1
   - t: ↑
     s: Hyper 2
   - t: ↗
     s: Hyper 3
-  - Hyper+J
+  - t: Col 4 · 1
+    s: Hyper J
   - t: ▽
     type: trans
   - t: ▽
@@ -711,14 +712,16 @@ layers:
     type: trans
   - t: ▽
     type: trans
-  - Hyper+I
+  - t: Screen 2
+    s: Hyper I
   - t: ←
     s: Hyper 4
   - t: ●
     s: Hyper 5
   - t: →
     s: Hyper 6
-  - Hyper+K
+  - t: Col 4 · 2
+    s: Hyper K
   - t: ▽
     type: trans
   - t: ▽
@@ -729,14 +732,16 @@ layers:
     type: trans
   - t: ▽
     type: trans
-  - Hyper+O
+  - t: Screen 3
+    s: Hyper O
   - t: ↙
     s: Hyper 7
   - t: ↓
     s: Hyper 8
   - t: ↘
     s: Hyper 9
-  - Hyper+L
+  - t: Col 4 · 3
+    s: Hyper L
   - t: ▽
     type: trans
   - t: ▽
@@ -928,7 +933,7 @@ layers:
     s: Hyper E
   - t: ↗
     s: Hyper R
-  - t: 4·1
+  - t: Col 4 · 1
     s: Hyper T
   - t: ▽
     type: trans
@@ -948,7 +953,7 @@ layers:
     s: Hyper D
   - t: →
     s: Hyper F
-  - t: 4·2
+  - t: Col 4 · 2
     s: Hyper G
   - t: ▽
     type: trans
@@ -968,7 +973,7 @@ layers:
     s: Hyper C
   - t: ↘
     s: Hyper V
-  - t: 4·3
+  - t: Col 4 · 3
     s: Hyper B
   - t: ▽
     type: trans
