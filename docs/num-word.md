@@ -38,11 +38,14 @@ Any other key turns NUM off, then types itself: `F1` to `F12`, `F14` (thumb
 36, pedal 44), `A` (pedal 42), Enter (pedal 43). Space is not in the list.
 Pedal 43 is the natural end: type the number, press Enter with the foot.
 
-Limit of the current NUM layer: letters, Space, Enter, Escape and Tab cannot be
-typed while NUM is on. The right hand holds the digits, thumb 39 is `0`, thumb
-40 is `,`, and the free left-hand keys are `&none`. The base-layer combos
+Thumb 39 keeps Space (`&trans`), so Space ends the number and types the space:
+`12 apples`. Thumb 40 is `0`, thumb 41 is `,`; `.` stays on `F`.
+
+Limit of the current NUM layer: letters, Enter, Escape and Tab cannot be typed
+while NUM is on. The free left-hand keys are `&none`. The base-layer combos
 (Enter, Escape, Tab, Space) are off on NUM. So the usual way out is one of:
 
+- press Space (thumb 39);
 - press `D` + `K` again;
 - press pedal 43 (Enter);
 - hold thumb 37 (NUM) past the tap time, then release it.
