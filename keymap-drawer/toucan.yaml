@@ -51,11 +51,13 @@ layers:
   - t: ␣
     h: toggle
   - A
-  - B
-  - C
-  - D
-  - E
-  - F
+  - ENTER
+  - Push to talk
+  - t: Mouse
+    h: hold
+  - nav
+  - t: Mouse
+    h: toggle
   nav:
   - t: ▽
     type: trans
@@ -593,7 +595,7 @@ layers:
     type: trans
   - Dongle Boot
   - Dongle Reset
-  - ''
+  - Re-pair 30s
   - ''
   - ''
   - OUT BLE
@@ -627,6 +629,465 @@ layers:
   - ''
   - Boot
   - Reset
+  mouse:
+  - ''
+  - ''
+  - 🖱↑
+  - ''
+  - Wheel ↑
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - ''
+  - 🖱←
+  - 🖱↓
+  - 🖱→
+  - Wheel ↓
+  - t: ▽
+    type: trans
+  - LClick
+  - MClick
+  - RClick
+  - t: ▽
+    type: trans
+  - Gui
+  - Alt
+  - Ctrl
+  - Shift
+  - ''
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - ''
+  - t: Teleport
+    h: hold
+  - ''
+  - t: Fast
+    h: hold
+  - Ctrl
+  - Shift
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - Push to talk
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: Mouse
+    h: toggle
+  mouse tele:
+  - Hyper+U
+  - t: ↖
+    s: Hyper 1
+  - t: ↑
+    s: Hyper 2
+  - t: ↗
+    s: Hyper 3
+  - Hyper+J
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - Hyper+I
+  - t: ←
+    s: Hyper 4
+  - t: ●
+    s: Hyper 5
+  - t: →
+    s: Hyper 6
+  - Hyper+K
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - Hyper+O
+  - t: ↙
+    s: Hyper 7
+  - t: ↓
+    s: Hyper 8
+  - t: ↘
+    s: Hyper 9
+  - Hyper+L
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: TELE
+    type: held
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  mouse fast:
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  hold:
+  - ''
+  - ''
+  - 🖱↑
+  - ''
+  - Wheel ↑
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - ''
+  - 🖱←
+  - 🖱↓
+  - 🖱→
+  - Wheel ↓
+  - t: ▽
+    type: trans
+  - LClick
+  - MClick
+  - RClick
+  - t: ▽
+    type: trans
+  - Gui
+  - Alt
+  - Ctrl
+  - Shift
+  - ''
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - ''
+  - t: Teleport
+    h: hold
+  - ''
+  - t: Fast
+    h: hold
+  - Ctrl
+  - Shift
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: HOLD
+    type: held
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  hold tele:
+  - t: Screen 1
+    s: Hyper Q
+  - t: ↖
+    s: Hyper W
+  - t: ↑
+    s: Hyper E
+  - t: ↗
+    s: Hyper R
+  - t: 4·1
+    s: Hyper T
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: Screen 2
+    s: Hyper A
+  - t: ←
+    s: Hyper S
+  - t: ●
+    s: Hyper D
+  - t: →
+    s: Hyper F
+  - t: 4·2
+    s: Hyper G
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: Screen 3
+    s: Hyper Z
+  - t: ↙
+    s: Hyper X
+  - t: ↓
+    s: Hyper C
+  - t: ↘
+    s: Hyper V
+  - t: 4·3
+    s: Hyper B
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: TELE
+    type: held
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: HOLD
+    type: held
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  hold fast:
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
+  - t: ▽
+    type: trans
   Combos/Symbols:
   - ''
   - ''
@@ -671,49 +1132,6 @@ layers:
   - ''
   - ''
   Combos/Edit:
-  - ''
-  - ''
-  - ''
-  - ''
-  - ''
-  - ''
-  - ''
-  - ''
-  - ''
-  - ''
-  - ''
-  - ''
-  - ''
-  - ''
-  - ''
-  - ''
-  - ''
-  - ''
-  - ''
-  - ''
-  - ''
-  - ''
-  - ''
-  - ''
-  - ''
-  - ''
-  - ''
-  - ''
-  - ''
-  - ''
-  - ''
-  - ''
-  - ''
-  - ''
-  - ''
-  - ''
-  - ''
-  - ''
-  - ''
-  - ''
-  - ''
-  - ''
-  Combos/Pointer:
   - ''
   - ''
   - ''
@@ -991,9 +1409,3 @@ combos:
   a: top
   o: 0.01
   w: 50.0
-- p:
-  - 3
-  - 4
-  k: KBPTR
-  l:
-  - Combos/Pointer

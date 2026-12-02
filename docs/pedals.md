@@ -31,13 +31,27 @@ press) with the case closed.
 
 Positions 42-47 are the last row of every layer, from left to right:
 
-| Unit       | left       | center     | right      |
-|------------|------------|------------|------------|
-| left foot  | 42 `A`     | 43 `B`     | 44 `C`     |
-| right foot | 45 `D`     | 46 `E`     | 47 `F`     |
+| Unit       | left (outer)       | center                | right (inner)              |
+|------------|--------------------|-----------------------|----------------------------|
+| left foot  | 42 `A`             | 43 `Enter`            | 44 push to talk (`F14`)    |
 
-The letters are a first test mapping. Pedals are transparent on the other
-layers. Pedal presses trigger the hold of a pending home-row mod (they are in
+| Unit       | left (inner)                 | center             | right (outer)                |
+|------------|------------------------------|--------------------|------------------------------|
+| right foot | 45 mouse mode, while held    | 46 NAV layer, held | 47 mouse mode, toggle        |
+
+- 42 `&kp A`.
+- 43 `&kp ENTER`: push to talk (44) then Enter, without the hands.
+- 46 `&mo NAV_L`: the layer is active while the pedal is down.
+- 44 `&kp F14`: hold to talk. Hyprland starts dictation on press and stops it
+  on release.
+- 45 `&mo M_HOLD`: the HOLD mouse mode is active while the pedal is down.
+- 47 `&tog M_TOG`: press to enter the TOGGLE mouse mode, press again to leave.
+- SYS layer (hold both inner thumbs, SYM + NAV): outer pedals (42, 47) reset
+  their unit, middle pedals (43, 46) put it in bootloader mode.
+
+See [mouse.md](mouse.md) for both mouse modes. Pedals are transparent on the
+other layers, so the pedals do the same thing everywhere except on
+SYS. Pedal presses trigger the hold of a pending home-row mod (they are in
 `hold-trigger-key-positions`), like a key of the other hand.
 
 On SYS (hold both inner thumbs), the pedals reboot their own unit: middle
@@ -69,6 +83,12 @@ a numbered slot, in the order they first connect, and keeps it until a
 If the halves no longer connect: `settings_reset` on every board, then pair
 left half, right half, left-foot unit, right-foot unit.
 
+One unit lost its bond (for example after a `settings_reset` of that unit
+only): the dongle refuses it ("key missing"). Hold SYS and press `K`
+(`&split_repair`), then power the unit within 30 s: the dongle deletes its old
+bond and pairs again, in the same slot. The window keeps a nearby device that
+spoofs the unit's public address from replacing it.
+
 ## Screen
 
 The Prospector shows the battery levels in a 2x2 grid, in slot order:
@@ -81,12 +101,12 @@ left pedal %    right pedal %
 ```
 
 The layout comes from our fork of the Prospector module
-(`antoan2/prospector-zmk-module`, branch `toucan-battery-grid`, see
+(`antoan2/prospector-zmk-module`, branch `toucan-display-extras`, see
 `config/west.yml`).
 
 ## Risks
 
-- Not run on hardware yet; verified by local builds only.
+- Running on hardware since 2026-12-01: 4 peripherals, pedals, mouse modes.
 - Keeping the halves' slots when the dongle goes from 2 to 4 peripherals is
   unverified (flashing should not erase the settings partition).
 - The 2x2 screen layout is unverified on the display.
@@ -94,5 +114,7 @@ The layout comes from our fork of the Prospector module
   the SuperMini wires `B+` to VDDH like the nice!nano v2. If the Prospector bar
   shows 0 % or nonsense, set `CONFIG_ZMK_BATTERY_REPORTING=n` in
   `config/toucan_pedal.conf`.
-- Deep sleep is off (`CONFIG_ZMK_SLEEP=n`): a unit did not wake from it on a
-  pedal press. The battery drains faster; re-enable once wake-up is verified.
+- Deep sleep is on, after 15 min idle (`config/toucan_pedal.conf`). Wake-up
+  on a pedal press is not verified yet. The units use the internal RC clock
+  (`CONFIG_CLOCK_CONTROL_NRF_K32SRC_RC`): the SuperMini's 32 kHz crystal
+  caused link drops (reason 8).

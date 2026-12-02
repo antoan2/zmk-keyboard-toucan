@@ -265,10 +265,3 @@ special_oe_maj: special_oe_maj {
 	#binding-cells = <0>;
 	bindings = <&kp LS(RA(K))>;
 };
-
-// Keyboard pointer (wl-kbptr): F16 opens the hint overlay (Sway binding).
-kbptr_start: kbptr_start {
-	compatible = "zmk,behavior-macro";
-	#binding-cells = <0>;
-	bindings = <&macro_tap &kp F16>;
-};

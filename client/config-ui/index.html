@@ -1,0 +1,707 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zone config</title>
+<!--
+  Live configuration page for client/zone.sh and the ZMK mouse modes.
+  Static file: open it from disk. No server, no network request, no dependency.
+  Colours, radii and spacing: Padam Mobility Design System tokens (inlined).
+-->
+<style>
+:root {
+  --ink: #1D1A3F; --muted: #7D909B; --accent: #156FFB; --accent-hover: #0C5BD8;
+  --page: #FFFFFF; --subtle: #F5F8FF; --tint: #E9F0FB; --border: #D5E0F2;
+  --sun: #FCBC06; --danger: #E20C44; --ok: #3CD37C; --focus: #40C5EE;
+  --screen: #E6F2F6; --on-accent: #FFFFFF;
+  --font: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --r-sm: 6px; --r-md: 10px; --r-lg: 16px;
+  --shadow: 0 2px 12px rgba(1, 9, 43, 0.08);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ink: #FFFFFF; --muted: #9FB0BA; --page: #01092B; --subtle: #0B1438; --tint: #152150;
+    --border: #2A3668; --screen: #18235A; --shadow: none;
+  }
+}
+:root[data-theme="dark"] {
+  --ink: #FFFFFF; --muted: #9FB0BA; --page: #01092B; --subtle: #0B1438; --tint: #152150;
+  --border: #2A3668; --screen: #18235A; --shadow: none;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.5 var(--font); }
+main { max-width: 1180px; margin: 0 auto; padding: 24px 16px 64px; }
+h1 { font-size: 32px; line-height: 1.2; margin: 0 0 4px; letter-spacing: -0.02em; }
+h2 { font-size: 19px; margin: 0 0 12px; }
+p { margin: 0 0 12px; }
+.lead { color: var(--muted); max-width: 68ch; }
+.fr { color: var(--muted); font-size: 13px; font-weight: 400; }
+.layout { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 24px; margin-top: 24px; }
+@media (max-width: 860px) { .layout { grid-template-columns: minmax(0, 1fr); } }
+.card { background: var(--subtle); border: 1px solid var(--border); border-radius: var(--r-lg);
+  padding: 16px; margin-bottom: 16px; box-shadow: var(--shadow); }
+.tabs { display: flex; gap: 8px; margin-bottom: 16px; }
+.tab, button { font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; border-radius: 999px;
+  border: 1px solid var(--border); background: var(--page); color: var(--ink); padding: 6px 14px; }
+.tab[aria-selected="true"], button.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+button:hover { border-color: var(--accent); }
+button.primary:hover { background: var(--accent-hover); }
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, .tab:focus-visible {
+  outline: 2px solid var(--focus); outline-offset: 2px; }
+.presets { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+label { display: block; font-size: 14px; font-weight: 500; margin: 10px 0 4px; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.check { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 14px; }
+.check input { width: auto; }
+input, select, textarea { width: 100%; font: inherit; font-size: 14px; color: var(--ink); background: var(--page);
+  border: 1px solid var(--border); border-radius: var(--r-sm); padding: 6px 8px; }
+textarea { font-family: var(--mono); font-size: 12px; min-height: 110px; resize: vertical; }
+textarea.out { min-height: 200px; white-space: pre; overflow: auto; }
+.hint { font-size: 13px; color: var(--muted); margin: 6px 0 0; }
+.error { color: var(--danger); font-size: 13px; min-height: 18px; margin: 4px 0 0; }
+.preview { background: var(--page); border: 1px solid var(--border); border-radius: var(--r-md); padding: 8px; overflow: hidden; }
+svg { display: block; width: 100%; height: auto; }
+.mon { fill: var(--screen); stroke: var(--muted); stroke-width: 1; cursor: pointer; }
+.mon.current { stroke: var(--accent); stroke-width: 2; }
+.reserved { fill: var(--muted); opacity: 0.35; }
+.area { fill: var(--accent); fill-opacity: 0.06; stroke: var(--accent); stroke-dasharray: 4 3; }
+.cell { fill: transparent; stroke: var(--accent); stroke-width: 1; cursor: pointer; }
+.cell:hover { fill: var(--accent); fill-opacity: 0.15; }
+.sub { fill: var(--sun); fill-opacity: 0.18; stroke: var(--sun); stroke-width: 1; cursor: pointer; }
+.sub:hover { fill-opacity: 0.4; }
+.key { fill: var(--ink); font: 600 13px var(--font); text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.key.small { font-size: 9px; font-weight: 500; }
+.monname { fill: var(--muted); font: 500 11px var(--font); pointer-events: none; }
+.screenkey { fill: var(--accent); cursor: pointer; }
+.screenkey-t { fill: var(--on-accent); font: 600 11px var(--font); text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.target { fill: var(--danger); stroke: var(--page); stroke-width: 2; pointer-events: none; }
+.cmd { font-family: var(--mono); font-size: 13px; background: var(--tint); border-radius: var(--r-sm);
+  padding: 8px 10px; margin-top: 8px; overflow-x: auto; white-space: pre; min-height: 36px; }
+.outs { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.outs .card { margin: 0; }
+.actions { display: flex; gap: 8px; margin-top: 8px; align-items: center; flex-wrap: wrap; }
+.saved { font-size: 13px; color: var(--muted); }
+.curve { background: var(--page); border: 1px solid var(--border); border-radius: var(--r-sm); margin-top: 8px; }
+.curve path { fill: none; stroke: var(--accent); stroke-width: 2; }
+.curve path.slow { stroke: var(--sun); }
+.curve text { fill: var(--muted); font: 10px var(--font); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Zone config</h1>
+  <p class="lead">Tune the cursor teleport of the two Toucan mouse modes, check the grid on your screens, then export the
+    files. Nothing here touches your screen or keyboard. <span class="fr">Réglage de la téléportation du curseur, aperçu
+    en direct, export des fichiers.</span></p>
+
+  <div class="layout">
+    <section aria-label="Settings">
+      <div class="card">
+        <h2>Mode <span class="fr">profil</span></h2>
+        <div class="tabs" role="tablist">
+          <button class="tab" role="tab" data-profile="tog">Toggle · pedal 42</button>
+          <button class="tab" role="tab" data-profile="hold">Hold · pedal 44</button>
+        </div>
+        <p class="hint" id="profile-hint"></p>
+
+        <label>Presets <span class="fr">préréglages</span></label>
+        <div class="presets">
+          <button data-preset="grid3">3×3</button>
+          <button data-preset="grid4">4×3</button>
+          <button data-preset="refine">3×3 then 3×3</button>
+          <button data-preset="window">3×3 in window</button>
+        </div>
+
+        <div class="row">
+          <div><label for="mode">Behaviour <span class="fr">comportement</span></label>
+            <select id="mode" data-path="mode">
+              <option value="grid">grid — one press</option>
+              <option value="refine">refine — cell, then sub-cell</option>
+            </select></div>
+          <div><label for="area">Grid covers <span class="fr">zone</span></label>
+            <select id="area" data-path="area">
+              <option value="cursor-monitor">monitor under the cursor</option>
+              <option value="focused-monitor">focused monitor</option>
+              <option value="window">focused window</option>
+            </select></div>
+        </div>
+        <div class="row">
+          <div><label for="cols">Columns (1–4) <span class="fr">colonnes</span></label>
+            <input id="cols" type="number" min="1" max="4" data-path="grid.cols"></div>
+          <div><label for="rows">Rows (1–3) <span class="fr">lignes</span></label>
+            <input id="rows" type="number" min="1" max="3" data-path="grid.rows"></div>
+        </div>
+        <div id="refine-box">
+          <div class="row">
+            <div><label for="rcols">Sub-grid columns</label>
+              <input id="rcols" type="number" min="1" max="4" data-path="refine.cols"></div>
+            <div><label for="rrows">Sub-grid rows</label>
+              <input id="rrows" type="number" min="1" max="3" data-path="refine.rows"></div>
+          </div>
+          <div class="row">
+            <div><label for="levels">Levels <span class="fr">niveaux</span></label>
+              <input id="levels" type="number" min="2" max="4" data-path="refine.levels"></div>
+            <div><label for="timeout">Timeout (ms) <span class="fr">délai</span></label>
+              <input id="timeout" type="number" min="200" max="10000" step="100" data-path="refine.timeout_ms"></div>
+          </div>
+        </div>
+        <div class="row">
+          <div><label for="margin">Margin (px) <span class="fr">marge</span></label>
+            <input id="margin" type="number" min="0" max="500" data-path="margin"></div>
+          <div><label for="marker">Marker <span class="fr">repère visuel</span></label>
+            <select id="marker" data-path="marker.type">
+              <option value="none">none</option>
+              <option value="wiggle">wiggle — cursor draws a square</option>
+              <option value="notify">notify — Hyprland notification</option>
+            </select></div>
+        </div>
+        <div class="row">
+          <div><label for="offx">Offset X (px)</label><input id="offx" type="number" data-path="offset.x"></div>
+          <div><label for="offy">Offset Y (px)</label><input id="offy" type="number" data-path="offset.y"></div>
+        </div>
+        <div class="row">
+          <div><label for="mms">Marker time (ms)</label>
+            <input id="mms" type="number" min="100" max="3000" step="50" data-path="marker.ms"></div>
+          <div><label for="mpx">Wiggle size (px)</label>
+            <input id="mpx" type="number" min="2" max="100" data-path="marker.px"></div>
+        </div>
+        <label class="check"><input id="reserved" type="checkbox" data-path="exclude_reserved">
+          Keep the grid off the bars <span class="fr">exclure les barres</span></label>
+      </div>
+
+      <div class="card">
+        <h2>Monitors <span class="fr">écrans</span></h2>
+        <label for="monitors">Paste the output of <code>hyprctl monitors -j</code></label>
+        <textarea id="monitors" spellcheck="false"></textarea>
+        <p class="error" id="monitors-error"></p>
+        <label for="order">Screen order, by name <span class="fr">ordre des écrans 1, 2, 3</span></label>
+        <input id="order" type="text" placeholder="empty = left to right, e.g. DP-3, DP-4, eDP-1">
+        <p class="hint">Screen 1, 2, 3 are the keys Q, A, Z of the teleport layer.</p>
+      </div>
+
+      <div class="card">
+        <h2>Pointer speed <span class="fr">vitesse (firmware)</span></h2>
+        <p class="hint">Values of the selected mode. They go into the keyboard firmware, not the PC config.</p>
+        <div class="row">
+          <div><label for="z-move">Top speed</label><input id="z-move" type="number" min="100" max="6000" step="50" data-zmk="move"></div>
+          <div><label for="z-ttm">Time to top speed (ms)</label><input id="z-ttm" type="number" min="0" max="3000" step="50" data-zmk="ttm"></div>
+        </div>
+        <div class="row">
+          <div><label for="z-exp">Acceleration exponent</label>
+            <select id="z-exp" data-zmk="exp">
+              <option value="0">0 — constant speed</option>
+              <option value="1">1 — linear ramp</option>
+              <option value="2">2 — slow start</option>
+              <option value="3">3 — slower start</option>
+            </select></div>
+          <div><label for="z-prec">Slow key divider</label><input id="z-prec" type="number" min="2" max="20" data-zmk="prec"></div>
+        </div>
+        <div class="row">
+          <div><label for="z-scrl">Wheel speed</label><input id="z-scrl" type="number" min="1" max="100" data-zmk="scrl"></div>
+          <div></div>
+        </div>
+        <svg class="curve" id="curve" viewBox="0 0 320 110" role="img" aria-label="Speed over time"></svg>
+        <p class="hint" id="curve-hint"></p>
+      </div>
+    </section>
+
+    <section aria-label="Preview and export">
+      <div class="card">
+        <h2>Preview <span class="fr">aperçu</span></h2>
+        <p class="hint">Click a monitor to put the cursor on it. Click a cell or a screen badge to simulate the key.
+          Labels show the key under the left hand.</p>
+        <div class="preview"><svg id="preview" role="img" aria-label="Monitor layout with the teleport grid"></svg></div>
+        <div class="cmd" id="cmd">Click a cell.</div>
+        <div class="actions"><button id="reset-sim">Reset simulation</button><span class="saved" id="sim-note"></span></div>
+      </div>
+
+      <div class="outs">
+        <div class="card">
+          <h2>1. Client config <span class="fr">config.json</span></h2>
+          <textarea class="out" id="out-config" readonly spellcheck="false"></textarea>
+          <div class="actions">
+            <button class="primary" data-download="out-config" data-name="config.json">Download</button>
+            <button data-copy="out-config">Copy</button>
+            <button id="import-btn">Import…</button>
+            <input id="import-file" type="file" accept="application/json,.json" hidden>
+            <span class="saved" id="note-out-config"></span>
+          </div>
+          <p class="hint">Save as <code>~/.config/zone/config.json</code>. The script reads it on every key press.</p>
+        </div>
+        <div class="card">
+          <h2>2. Hyprland binds</h2>
+          <div class="row">
+            <div><label for="bind-style">Bind keys by</label>
+              <select id="bind-style"><option value="code">keycode (any layout)</option><option value="sym">key name</option></select></div>
+            <div><label for="zone-path">Script path</label><input id="zone-path" type="text" value="~/.local/bin/zone"></div>
+          </div>
+          <textarea class="out" id="out-binds" readonly spellcheck="false"></textarea>
+          <div class="actions">
+            <button class="primary" data-download="out-binds" data-name="zone-binds.conf">Download</button>
+            <button data-copy="out-binds">Copy</button><span class="saved" id="note-out-binds"></span>
+          </div>
+          <p class="hint">Save as <code>~/.config/zone/zone-binds.conf</code> and add
+            <code>source = ~/.config/zone/zone-binds.conf</code> to <code>hyprland.conf</code>.</p>
+        </div>
+        <div class="card">
+          <h2>3. ZMK tuning</h2>
+          <textarea class="out" id="out-zmk" readonly spellcheck="false"></textarea>
+          <div class="actions"><button data-copy="out-zmk">Copy</button><span class="saved" id="note-out-zmk"></span></div>
+          <p class="hint">Replace the tuning block at the top of <code>config/mouse_tog.dtsi</code> and
+            <code>config/mouse_hold.dtsi</code>, then rebuild and flash the dongle.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script>
+"use strict";
+
+// ---- Data ------------------------------------------------------------------
+const PROFILE_DEFAULTS = {
+  mode: "grid", area: "cursor-monitor",
+  grid: { cols: 3, rows: 3 },
+  refine: { cols: 3, rows: 3, levels: 2, timeout_ms: 1500 },
+  exclude_reserved: true, margin: 0, offset: { x: 0, y: 0 },
+  marker: { type: "none", ms: 500, px: 14 },
+};
+const ZMK_DEFAULTS = { move: 1200, ttm: 300, exp: 1, prec: 4, scrl: 10 };
+const PRESETS = {
+  grid3: { mode: "grid", area: "cursor-monitor", grid: { cols: 3, rows: 3 } },
+  grid4: { mode: "grid", area: "cursor-monitor", grid: { cols: 4, rows: 3 } },
+  refine: { mode: "refine", area: "cursor-monitor", grid: { cols: 3, rows: 3 },
+            refine: { cols: 3, rows: 3, levels: 2, timeout_ms: 1500 } },
+  window: { mode: "grid", area: "window", grid: { cols: 3, rows: 3 } },
+};
+// What each firmware mode sends: Hyper + these keys. `phys` is the key under
+// the finger. Column 0 = screens; columns 1-4 = grid columns.
+const KEYS = {
+  tog: {
+    title: "TOGGLE mode (pedal 47): Hyper + U I O screens, 1-9 cells, J K L 4th column",
+    hint: "Toggle mode: pedal 47 switches the mouse layer on and off. Teleport keys send Hyper + U I O, J K L and 1–9.",
+    rows: [["U", "1", "2", "3", "J"], ["I", "4", "5", "6", "K"], ["O", "7", "8", "9", "L"]],
+  },
+  hold: {
+    title: "HOLD mode (pedal 44): Hyper + the letter under the finger",
+    hint: "Hold mode: the mouse layer is active while pedal 44 is held. Teleport keys send Hyper + their own letter.",
+    rows: [["Q", "W", "E", "R", "T"], ["A", "S", "D", "F", "G"], ["Z", "X", "C", "V", "B"]],
+  },
+};
+const PHYS = [["Q", "W", "E", "R", "T"], ["A", "S", "D", "F", "G"], ["Z", "X", "C", "V", "B"]];
+// xkb keycodes (evdev + 8), for layout-independent Hyprland binds.
+const KEYCODE = { "1": 10, "2": 11, "3": 12, "4": 13, "5": 14, "6": 15, "7": 16, "8": 17, "9": 18,
+  U: 30, I: 31, O: 32, J: 44, K: 45, L: 46,
+  Q: 24, W: 25, E: 26, R: 27, T: 28, A: 38, S: 39, D: 40, F: 41, G: 42, Z: 52, X: 53, C: 54, V: 55, B: 56 };
+const SAMPLE_MONITORS = [
+  { name: "eDP-1", width: 1920, height: 1080, x: 0, y: 600, scale: 1, transform: 0, reserved: [0, 34, 0, 0], focused: true },
+  { name: "DP-3", width: 1920, height: 1080, x: 1920, y: 0, scale: 1, transform: 0, reserved: [0, 34, 0, 0], focused: false },
+  { name: "DP-4", width: 1920, height: 1080, x: 3840, y: 0, scale: 1, transform: 0, reserved: [0, 34, 0, 0], focused: false },
+];
+const STORE_KEY = "zone-config-ui-v1";
+
+const clone = (o) => JSON.parse(JSON.stringify(o));
+function merge(base, over) {
+  const out = clone(base);
+  for (const k of Object.keys(over || {})) {
+    if (over[k] && typeof over[k] === "object" && !Array.isArray(over[k]) && out[k] && typeof out[k] === "object") {
+      out[k] = merge(out[k], over[k]);
+    } else {
+      out[k] = over[k];
+    }
+  }
+  return out;
+}
+
+const state = {
+  profile: "tog",
+  cfg: {
+    version: 1, default_profile: "tog", monitor_order: [],
+    profiles: { tog: clone(PROFILE_DEFAULTS), hold: merge(PROFILE_DEFAULTS, { mode: "refine" }) },
+    zmk_tuning: { tog: clone(ZMK_DEFAULTS), hold: clone(ZMK_DEFAULTS) },
+  },
+  monitors: SAMPLE_MONITORS,
+  monitorsText: JSON.stringify(SAMPLE_MONITORS, null, 1),
+  cursorMonitor: null,   // name of the monitor that holds the simulated cursor
+  sim: {},               // per profile: {t, level, rect, where} like the script's state file
+  target: null,
+  bindStyle: "code",
+  zonePath: "~/.local/bin/zone",
+};
+
+// ---- Geometry: same rules as client/zone.sh ---------------------------------
+function logical(m) {
+  const rot = ((m.transform || 0) % 2) === 1;
+  const s = m.scale || 1;
+  return { name: m.name, x: m.x, y: m.y, w: (rot ? m.height : m.width) / s, h: (rot ? m.width : m.height) / s,
+           reserved: m.reserved || [0, 0, 0, 0], focused: !!m.focused };
+}
+function usable(m, p) {
+  if (!p.exclude_reserved) return { name: m.name, x: m.x, y: m.y, w: m.w, h: m.h };
+  const r = m.reserved;
+  return { name: m.name, x: m.x + r[0], y: m.y + r[1], w: m.w - r[0] - r[2], h: m.h - r[1] - r[3] };
+}
+function shrink(r, p) {
+  const m = p.margin || 0;
+  return { name: r.name, x: r.x + m, y: r.y + m, w: Math.max(r.w - 2 * m, 1), h: Math.max(r.h - 2 * m, 1) };
+}
+function allMonitors() { return state.monitors.filter((m) => !m.disabled).map(logical); }
+function orderedMonitors() {
+  const all = allMonitors();
+  const order = state.cfg.monitor_order;
+  const named = order.map((n) => all.find((m) => m.name === n)).filter(Boolean);
+  const rest = all.filter((m) => !order.includes(m.name)).sort((a, b) => a.x - b.x || a.y - b.y);
+  return named.concat(rest);
+}
+function cursorMonitor() {
+  const all = allMonitors();
+  return all.find((m) => m.name === state.cursorMonitor) || all.find((m) => m.focused) || all[0];
+}
+// The focused window is unknown here: mock one in the middle of the monitor.
+function mockWindow(m) { return { name: "window", x: m.x + m.w * 0.18, y: m.y + m.h * 0.2, w: m.w * 0.64, h: m.h * 0.62 }; }
+function baseArea(p) {
+  const all = allMonitors();
+  if (p.area === "window") return shrink(mockWindow(cursorMonitor()), p);
+  if (p.area === "focused-monitor") return shrink(usable(all.find((m) => m.focused) || cursorMonitor(), p), p);
+  return shrink(usable(cursorMonitor(), p), p);
+}
+function activeGrid(p, now) {
+  const st = state.sim[state.profile];
+  const refining = p.mode === "refine" && st && (now - st.t) <= p.refine.timeout_ms && st.level < p.refine.levels;
+  if (refining) return { rect: st.rect, cols: p.refine.cols, rows: p.refine.rows, level: st.level + 1, where: st.where };
+  const base = baseArea(p);
+  return { rect: base, cols: p.grid.cols, rows: p.grid.rows, level: 1, where: base.name };
+}
+function pressCell(col, row) {
+  const p = state.cfg.profiles[state.profile];
+  const now = Date.now();
+  const g = activeGrid(p, now);
+  if (col > g.cols || row > g.rows) return { text: `zone: cell ${col},${row} is outside the ${g.cols}x${g.rows} grid` };
+  const cw = g.rect.w / g.cols, ch = g.rect.h / g.rows;
+  const cell = { x: g.rect.x + (col - 1) * cw, y: g.rect.y + (row - 1) * ch, w: cw, h: ch };
+  const x = Math.round(cell.x + cw / 2 + p.offset.x), y = Math.round(cell.y + ch / 2 + p.offset.y);
+  if (p.mode === "refine") state.sim[state.profile] = { t: now, level: g.level, rect: cell, where: g.where };
+  else delete state.sim[state.profile];
+  state.target = { x, y };
+  return { text: `# ${g.where} level ${g.level}: cell ${col},${row} of ${g.cols}x${g.rows}\nhyprctl dispatch movecursor ${x} ${y}` };
+}
+function pressScreen(n) {
+  const p = state.cfg.profiles[state.profile];
+  const mons = orderedMonitors();
+  if (n > mons.length) return { text: `zone: no screen ${n}: ${mons.length} monitor(s)` };
+  const r = usable(mons[n - 1], p);
+  const x = Math.round(r.x + r.w / 2 + p.offset.x), y = Math.round(r.y + r.h / 2 + p.offset.y);
+  delete state.sim[state.profile];
+  state.cursorMonitor = r.name;
+  state.target = { x, y };
+  return { text: `# screen ${n} = ${r.name}\nhyprctl --batch "dispatch focusmonitor ${r.name} ; dispatch movecursor ${x} ${y}"` };
+}
+
+// ---- Outputs -----------------------------------------------------------------
+function configText() { return JSON.stringify(state.cfg, null, 2) + "\n"; }
+function bindsText() {
+  const key = (k) => (state.bindStyle === "code" ? `code:${KEYCODE[k]}` : k);
+  const zone = state.zonePath.trim() || "~/.local/bin/zone";
+  let out = "# Hyprland binds for the Toucan mouse modes. Generated by client/config-ui.\n" +
+    "# The keyboard sends Hyper = Ctrl+Alt+Shift+Super together with one key.\n" +
+    "# Load from hyprland.conf with: source = ~/.config/zone/zone-binds.conf\n\n" +
+    "$hyper = CTRL ALT SHIFT SUPER\n" + `$zone = ${zone}\n`;
+  for (const prof of ["tog", "hold"]) {
+    out += `\n# ${KEYS[prof].title}\n`;
+    KEYS[prof].rows.forEach((row, r) => {
+      out += `bind = $hyper, ${key(row[0])}, exec, $zone -p ${prof} screen ${r + 1}    # ${row[0]}\n`;
+    });
+    KEYS[prof].rows.forEach((row, r) => {
+      row.slice(1).forEach((k, c) => {
+        out += `bind = $hyper, ${key(k)}, exec, $zone -p ${prof} cell ${c + 1} ${r + 1}    # ${k}\n`;
+      });
+    });
+  }
+  return out;
+}
+function zmkText() {
+  let out = "";
+  for (const [prof, pre, file] of [["tog", "TOG", "config/mouse_tog.dtsi"], ["hold", "HOLD", "config/mouse_hold.dtsi"]]) {
+    const z = state.cfg.zmk_tuning[prof];
+    const pad = (s) => s.padEnd(pre.length + 30);
+    out += `// ${file}\n` +
+      "/* ---- Tuning knobs (client/config-ui generates this block) ---- */\n" +
+      pad(`#define ${pre}_MOVE ${z.move}`) + "// pointer top speed while thumb 39 is held (fast)\n" +
+      pad(`#define ${pre}_TIME_TO_MAX_MS ${z.ttm}`) + "// ramp-up time to top speed\n" +
+      pad(`#define ${pre}_ACCEL_EXP ${z.exp}`) + "// 0 = constant speed, 1 = linear ramp, 2 = slow start\n" +
+      pad(`#define ${pre}_PREC_DIV ${z.prec}`) + "// speed divider by default (precision); thumb 39 lifts it\n" +
+      pad(`#define ${pre}_SCRL ${z.scrl}`) + "// wheel speed\n" +
+      "/* -------------------------------------------------------------- */\n\n";
+  }
+  return out;
+}
+
+// ---- Rendering -----------------------------------------------------------------
+const $ = (id) => document.getElementById(id);
+const SVG = "http://www.w3.org/2000/svg";
+function el(name, attrs, text) {
+  const e = document.createElementNS(SVG, name);
+  for (const k of Object.keys(attrs || {})) e.setAttribute(k, attrs[k]);
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+function getPath(obj, path) { return path.split(".").reduce((o, k) => (o == null ? o : o[k]), obj); }
+function setPath(obj, path, value) {
+  const keys = path.split(".");
+  const last = keys.pop();
+  keys.reduce((o, k) => o[k], obj)[last] = value;
+}
+
+function renderPreview() {
+  const svg = $("preview");
+  svg.textContent = "";
+  const all = allMonitors();
+  if (!all.length) return;
+  const minX = Math.min(...all.map((m) => m.x)), minY = Math.min(...all.map((m) => m.y));
+  const maxX = Math.max(...all.map((m) => m.x + m.w)), maxY = Math.max(...all.map((m) => m.y + m.h));
+  const W = 760, k = W / (maxX - minX), H = (maxY - minY) * k;
+  svg.setAttribute("viewBox", `0 0 ${W} ${Math.max(H, 40)}`);
+  const X = (x) => (x - minX) * k, Y = (y) => (y - minY) * k;
+  const p = state.cfg.profiles[state.profile];
+  const cur = cursorMonitor();
+  const ordered = orderedMonitors();
+  const keys = KEYS[state.profile];
+
+  for (const m of all) {
+    const r = el("rect", { x: X(m.x), y: Y(m.y), width: m.w * k, height: m.h * k, rx: 4,
+                           class: "mon" + (m.name === cur.name ? " current" : "") });
+    r.addEventListener("click", () => { state.cursorMonitor = m.name; delete state.sim[state.profile]; state.target = null; render(); });
+    svg.appendChild(r);
+    const rs = m.reserved;
+    if (rs[1]) svg.appendChild(el("rect", { x: X(m.x), y: Y(m.y), width: m.w * k, height: rs[1] * k, class: "reserved" }));
+    if (rs[3]) svg.appendChild(el("rect", { x: X(m.x), y: Y(m.y + m.h - rs[3]), width: m.w * k, height: rs[3] * k, class: "reserved" }));
+    if (rs[0]) svg.appendChild(el("rect", { x: X(m.x), y: Y(m.y), width: rs[0] * k, height: m.h * k, class: "reserved" }));
+    if (rs[2]) svg.appendChild(el("rect", { x: X(m.x + m.w - rs[2]), y: Y(m.y), width: rs[2] * k, height: m.h * k, class: "reserved" }));
+  }
+
+  const base = baseArea(p);
+  svg.appendChild(el("rect", { x: X(base.x), y: Y(base.y), width: base.w * k, height: base.h * k, class: "area" }));
+  const g = activeGrid(p, Date.now());
+  const drawGrid = (rect, cols, rows, cls, clickable) => {
+    const cw = rect.w / cols, ch = rect.h / rows;
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        const x = rect.x + c * cw, y = rect.y + r * ch;
+        const cell = el("rect", { x: X(x), y: Y(y), width: cw * k, height: ch * k, class: cls });
+        if (clickable) cell.addEventListener("click", () => { showCmd(pressCell(c + 1, r + 1)); });
+        svg.appendChild(cell);
+        if (r < 3 && c < 4 && cw * k > 16 && ch * k > 12) {
+          const small = cw * k < 40;
+          svg.appendChild(el("text", { x: X(x + cw / 2), y: Y(y + ch / 2), class: "key" + (small ? " small" : "") },
+            small ? PHYS[r][c + 1] : `${PHYS[r][c + 1]}${keys.rows[r][c + 1] !== PHYS[r][c + 1] ? " · " + keys.rows[r][c + 1] : ""}`));
+        }
+      }
+    }
+  };
+  if (g.level === 1) {
+    drawGrid(g.rect, g.cols, g.rows, "cell", true);
+  } else {
+    drawGrid(base, p.grid.cols, p.grid.rows, "cell", false);
+    drawGrid(g.rect, g.cols, g.rows, "sub", true);
+  }
+  // Names and screen badges go on top of the grid, along the top edge.
+  for (const m of all) {
+    svg.appendChild(el("text", { x: X(m.x) + 6, y: Y(m.y) + 13, class: "monname" },
+      `${m.name} · ${Math.round(m.w)}×${Math.round(m.h)}`));
+    const n = ordered.findIndex((o) => o.name === m.name) + 1;
+    if (n >= 1 && n <= 3) {
+      const bx = X(m.x + m.w) - 58, by = Y(m.y) + 4;
+      const badge = el("rect", { x: bx, y: by, width: 54, height: 16, rx: 8, class: "screenkey" });
+      badge.addEventListener("click", () => { showCmd(pressScreen(n)); });
+      svg.appendChild(badge);
+      svg.appendChild(el("text", { x: bx + 27, y: by + 8, class: "screenkey-t" }, `${n} · ${PHYS[n - 1][0]}`));
+    }
+  }
+  if (state.target) svg.appendChild(el("circle", { cx: X(state.target.x), cy: Y(state.target.y), r: 5, class: "target" }));
+  $("sim-note").textContent = g.level > 1 ? `Refining: level ${g.level}, expires after ${p.refine.timeout_ms} ms.` :
+    (p.area === "window" ? "The window is a stand-in: the script uses the focused window." : "");
+}
+
+let simTimer = null;
+function showCmd(result) {
+  $("cmd").textContent = result.text;
+  render();
+  // Redraw when a pending refinement expires, as the script would forget it.
+  clearTimeout(simTimer);
+  const st = state.sim[state.profile];
+  if (st) simTimer = setTimeout(render, state.cfg.profiles[state.profile].refine.timeout_ms + 30);
+}
+
+function renderCurve() {
+  const z = state.cfg.zmk_tuning[state.profile];
+  const svg = $("curve");
+  svg.textContent = "";
+  const T = Math.max(z.ttm * 1.6, 600), W = 320, H = 110, L = 34, B = 18, top = 8;
+  const speed = (t, max) => (z.ttm === 0 || z.exp === 0 || t > z.ttm ? max : max * Math.pow(t / z.ttm, z.exp));
+  const path = (max) => {
+    let d = "";
+    for (let i = 0; i <= 60; i++) {
+      const t = (T * i) / 60;
+      d += `${i ? "L" : "M"}${(L + (W - L - 6) * (i / 60)).toFixed(1)},${(H - B - (H - B - top) * (speed(t, max) / z.move)).toFixed(1)}`;
+    }
+    return d;
+  };
+  svg.appendChild(el("path", { d: path(z.move) }));
+  svg.appendChild(el("path", { d: path(z.move / z.prec), class: "slow" }));
+  svg.appendChild(el("text", { x: 2, y: top + 8 }, String(z.move)));
+  svg.appendChild(el("text", { x: 2, y: H - B }, "0"));
+  svg.appendChild(el("text", { x: L, y: H - 4 }, "0 ms"));
+  svg.appendChild(el("text", { x: W - 44, y: H - 4 }, `${Math.round(T)} ms`));
+  // Time to travel 1920 counts: integrate the ramp, then cruise at top speed.
+  const ramp = z.exp === 0 || z.ttm === 0 ? 0 : (z.move * (z.ttm / 1000)) / (z.exp + 1);
+  const t1920 = ramp >= 1920
+    ? (z.ttm / 1000) * Math.pow((1920 * (z.exp + 1)) / (z.move * (z.ttm / 1000)), 1 / (z.exp + 1))
+    : (z.exp === 0 || z.ttm === 0 ? 0 : z.ttm / 1000) + (1920 - ramp) / z.move;
+  $("curve-hint").textContent = `Blue: normal. Yellow: slow key (÷${z.prec}). About ${t1920.toFixed(1)} s to cross ` +
+    "1920 px, before the PC's own pointer acceleration.";
+}
+
+function renderForm() {
+  const p = state.cfg.profiles[state.profile];
+  document.querySelectorAll("[data-path]").forEach((input) => {
+    const v = getPath(p, input.dataset.path);
+    if (input.type === "checkbox") input.checked = !!v; else input.value = v;
+  });
+  document.querySelectorAll("[data-zmk]").forEach((input) => { input.value = state.cfg.zmk_tuning[state.profile][input.dataset.zmk]; });
+  document.querySelectorAll(".tab").forEach((t) => t.setAttribute("aria-selected", String(t.dataset.profile === state.profile)));
+  $("profile-hint").textContent = KEYS[state.profile].hint;
+  $("refine-box").style.display = p.mode === "refine" ? "" : "none";
+  $("order").value = state.cfg.monitor_order.join(", ");
+  $("bind-style").value = state.bindStyle;
+  $("zone-path").value = state.zonePath;
+  if ($("monitors").value !== state.monitorsText) $("monitors").value = state.monitorsText;
+}
+function renderOutputs() {
+  $("out-config").value = configText();
+  $("out-binds").value = bindsText();
+  $("out-zmk").value = zmkText();
+}
+function save() {
+  try {
+    localStorage.setItem(STORE_KEY, JSON.stringify({ cfg: state.cfg, monitorsText: state.monitorsText, profile: state.profile,
+      bindStyle: state.bindStyle, zonePath: state.zonePath }));
+  } catch (e) { /* storage unavailable: the page still works */ }
+}
+function render() { renderForm(); renderPreview(); renderCurve(); renderOutputs(); save(); }
+
+// ---- Events ----------------------------------------------------------------------
+function loadConfig(obj) {
+  const cfg = { version: 1, default_profile: obj.default_profile || "tog",
+    monitor_order: Array.isArray(obj.monitor_order) ? obj.monitor_order.map(String) : [],
+    profiles: {}, zmk_tuning: {} };
+  for (const prof of ["tog", "hold"]) {
+    cfg.profiles[prof] = merge(PROFILE_DEFAULTS, (obj.profiles || {})[prof] || {});
+    cfg.zmk_tuning[prof] = merge(ZMK_DEFAULTS, (obj.zmk_tuning || {})[prof] || {});
+  }
+  state.cfg = cfg;
+}
+function parseMonitors(text) {
+  const data = JSON.parse(text);
+  if (!Array.isArray(data) || !data.length) throw new Error("expected a non-empty JSON array");
+  for (const m of data) {
+    if (typeof m.name !== "string" || ![m.width, m.height, m.x, m.y].every(Number.isFinite)) {
+      throw new Error("each monitor needs name, width, height, x, y");
+    }
+  }
+  return data;
+}
+
+document.querySelectorAll(".tab").forEach((t) => t.addEventListener("click", () => {
+  state.profile = t.dataset.profile; state.target = null; $("cmd").textContent = "Click a cell."; render();
+}));
+document.querySelectorAll("[data-preset]").forEach((b) => b.addEventListener("click", () => {
+  state.cfg.profiles[state.profile] = merge(state.cfg.profiles[state.profile], PRESETS[b.dataset.preset]);
+  delete state.sim[state.profile]; state.target = null; render();
+}));
+document.querySelectorAll("[data-path]").forEach((input) => input.addEventListener("input", () => {
+  let v;
+  if (input.type === "checkbox") v = input.checked;
+  else if (input.type === "number") {
+    v = Number(input.value);
+    if (!Number.isFinite(v) || input.value === "") return;
+    if (input.min !== "") v = Math.max(v, Number(input.min));
+    if (input.max !== "") v = Math.min(v, Number(input.max));
+    v = Math.round(v);
+  } else v = input.value;
+  setPath(state.cfg.profiles[state.profile], input.dataset.path, v);
+  delete state.sim[state.profile]; state.target = null;
+  renderPreview(); renderOutputs(); save();
+  $("refine-box").style.display = state.cfg.profiles[state.profile].mode === "refine" ? "" : "none";
+}));
+document.querySelectorAll("[data-zmk]").forEach((input) => input.addEventListener("input", () => {
+  const v = Number(input.value);
+  if (!Number.isFinite(v) || input.value === "") return;
+  const lo = input.min !== "" && input.min !== undefined ? Number(input.min) : -Infinity;
+  state.cfg.zmk_tuning[state.profile][input.dataset.zmk] = Math.max(Math.round(v), Number.isFinite(lo) ? lo : Math.round(v));
+  renderCurve(); renderOutputs(); save();
+}));
+$("monitors").addEventListener("input", () => {
+  state.monitorsText = $("monitors").value;
+  try {
+    state.monitors = parseMonitors(state.monitorsText);
+    $("monitors-error").textContent = "";
+    state.cursorMonitor = null; state.sim = {}; state.target = null;
+    renderPreview(); save();
+  } catch (e) { $("monitors-error").textContent = "Not valid: " + e.message; }
+});
+$("order").addEventListener("input", () => {
+  state.cfg.monitor_order = $("order").value.split(",").map((s) => s.trim()).filter(Boolean);
+  renderPreview(); renderOutputs(); save();
+});
+$("bind-style").addEventListener("change", () => { state.bindStyle = $("bind-style").value; renderOutputs(); save(); });
+$("zone-path").addEventListener("input", () => { state.zonePath = $("zone-path").value; renderOutputs(); save(); });
+$("reset-sim").addEventListener("click", () => { state.sim = {}; state.target = null; $("cmd").textContent = "Click a cell."; render(); });
+
+function note(id, text) { const n = $("note-" + id); if (n) { n.textContent = text; setTimeout(() => { n.textContent = ""; }, 2000); } }
+document.querySelectorAll("[data-copy]").forEach((b) => b.addEventListener("click", async () => {
+  const ta = $(b.dataset.copy);
+  try {
+    await navigator.clipboard.writeText(ta.value);
+    note(b.dataset.copy, "Copied.");
+  } catch (e) {
+    ta.select();
+    note(b.dataset.copy, document.execCommand && document.execCommand("copy") ? "Copied." : "Select the text and copy it.");
+  }
+}));
+document.querySelectorAll("[data-download]").forEach((b) => b.addEventListener("click", () => {
+  const url = URL.createObjectURL(new Blob([$(b.dataset.download).value], { type: "text/plain" }));
+  const a = document.createElement("a");
+  a.href = url; a.download = b.dataset.name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  note(b.dataset.download, "Saved to your downloads folder.");
+}));
+$("import-btn").addEventListener("click", () => $("import-file").click());
+$("import-file").addEventListener("change", async () => {
+  const file = $("import-file").files[0];
+  if (!file) return;
+  try { loadConfig(JSON.parse(await file.text())); note("out-config", "Imported."); render(); }
+  catch (e) { note("out-config", "Not a valid config file."); }
+  $("import-file").value = "";
+});
+
+// ---- Start -----------------------------------------------------------------------
+try {
+  const saved = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
+  if (saved) {
+    loadConfig(saved.cfg || {});
+    if (saved.profile === "hold") state.profile = "hold";
+    if (saved.bindStyle === "sym") state.bindStyle = "sym";
+    if (typeof saved.zonePath === "string") state.zonePath = saved.zonePath;
+    if (typeof saved.monitorsText === "string") {
+      state.monitorsText = saved.monitorsText;
+      try { state.monitors = parseMonitors(saved.monitorsText); } catch (e) { state.monitors = SAMPLE_MONITORS; }
+    }
+  }
+} catch (e) { /* first visit or storage unavailable */ }
+render();
+</script>
+</body>
+</html>

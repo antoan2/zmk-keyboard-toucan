@@ -36,6 +36,9 @@ include:
     shield: toucan_left_peripheral rgbled_adapter nice_view
   - board: seeeduino_xiao_ble
     shield: toucan_right rgbled_adapter
+    # Upstream's toucan_right.conf is merged after config/toucan_right.conf and
+    # sets 1 h; a cmake arg wins over both. 15 min, same as the other units.
+    cmake-args: -DCONFIG_ZMK_IDLE_SLEEP_TIMEOUT=900000
   # Pedal units (nRF52840 SuperMini = nice_nano_v2): split peripherals.
   - board: nice_nano_v2
     shield: toucan_pedal_left

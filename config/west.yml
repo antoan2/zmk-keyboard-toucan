@@ -26,11 +26,12 @@ manifest:
     - name: zmk-input-zoom
       remote: beekeeb
       revision: main
-    # Prospector dongle screen: carrefinho's main (targets ZMK v0.3) plus one
-    # commit on our fork, branch toucan-battery-grid: battery levels in a 2x2
-    # grid (halves on top, pedals below).
+    # Prospector dongle screen: carrefinho's main (targets ZMK v0.3) plus our
+    # commits on the fork, branch toucan-display-extras: battery levels in a
+    # 2x2 grid (halves on top, pedals below), caps-lock arrow, push-to-talk
+    # square, keypress fireworks.
     - name: prospector-zmk-module
       remote: antoan2
-      revision: toucan-battery-grid
+      revision: toucan-display-extras
   self:
     path: config
