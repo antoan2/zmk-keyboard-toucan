@@ -27,20 +27,21 @@ DROPPED_KEY_POSITIONS = {
 # key of a conditional layer such as SYS.
 HELD_KEYS = {
     "toucan": {
-        "nav": {39: "NAV"},
+        "nav": {39: "NAV", 46: "NAV"},
         "sym": {38: "SYM"},
         "num": {37: "NUM"},
         "sys": {38: "SYM", 39: "NAV"},
-        "prec": {37: "PREC"},
-        "ultra": {36: "ULTRA"},
-        # Mouse modes: "mouse" is toggled (pedal 42), "hold" is held (pedal 44).
+        # Mouse modes: "mouse" is toggled (pedal 47), "hold" is held (pedal 45).
         "mouse tele": {37: "TELE"},
-        "mouse slow": {36: "SLOW"},
-        "hold": {44: "HOLD"},
-        "hold tele": {37: "TELE", 44: "HOLD"},
-        "hold slow": {36: "SLOW", 44: "HOLD"},
+        "hold": {45: "HOLD"},
+        "hold tele": {37: "TELE", 45: "HOLD"},
     },
 }
+# Layers left out of the drawing: trackpad speed layers and the phantom
+# "fast" layers of the mouse modes. They hold no key worth reading.
+HIDDEN_LAYERS = {"touch", "prec", "ultra", "mouse fast", "hold fast"}
+# Separately drawn combos shown first, in this order (the rest keep theirs).
+FIRST_COMBOS = ["CAPS", "NUM WORD"]
 # Opinionated combo display layout:
 # - key = virtual layer name
 # - value = list of combo labels (the combo "k" value in generated YAML)
@@ -212,6 +213,13 @@ def transform_yaml(
 
     if dropped:
         drop_key_positions(data, dropped)
+
+    for name in HIDDEN_LAYERS:
+        (data.get("layers") or {}).pop(name, None)
+
+    rank = {label: i for i, label in enumerate(FIRST_COMBOS)}
+    combos.sort(key=lambda c: rank.get(str(c.get("k", "")).strip(), len(rank)))
+    data["combos"] = combos
 
     unmatched: list[str] = []
     matched_count = 0
