@@ -27,14 +27,14 @@ DROPPED_KEY_POSITIONS = {
 # key of a conditional layer such as SYS.
 HELD_KEYS = {
     "toucan": {
-        "nav": {39: "NAV", 46: "NAV"},
+        "nav": {39: "NAV", 45: "NAV"},
         "sym": {38: "SYM"},
         "num": {37: "NUM"},
         "sys": {38: "SYM", 39: "NAV"},
-        # Mouse modes: "mouse" is toggled (pedal 47), "hold" is held (pedal 45).
+        # Mouse modes: "mouse" is toggled (pedal 47), "hold" is held (pedal 46).
         "mouse tele": {37: "TELE", 43: "TELE"},
-        "hold": {45: "HOLD"},
-        "hold tele": {37: "TELE", 43: "TELE", 45: "HOLD"},
+        "hold": {46: "HOLD"},
+        "hold tele": {37: "TELE", 43: "TELE", 46: "HOLD"},
     },
 }
 # Layers left out of the drawing: trackpad speed layers and the phantom

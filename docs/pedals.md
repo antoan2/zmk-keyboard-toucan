@@ -33,20 +33,20 @@ Positions 42-47 are the last row of every layer, from left to right:
 
 | Unit       | left (outer)       | center                | right (inner)              |
 |------------|--------------------|-----------------------|----------------------------|
-| left foot  | 42 `A`             | 43 `Enter`            | 44 push to talk (`F14`)    |
+| left foot  | 42 `A`             | 43 push to talk (`F14`) | 44 `Enter`               |
 
 | Unit       | left (inner)                 | center             | right (outer)                |
 |------------|------------------------------|--------------------|------------------------------|
-| right foot | 45 mouse mode, while held    | 46 NAV layer, held | 47 mouse mode, toggle        |
+| right foot | 45 NAV layer, held           | 46 mouse mode, while held | 47 mouse mode, toggle |
 
 - 42 `&kp A`.
-- 43 `&kp ENTER`: push to talk (44) then Enter, without the hands.
-- 46 `&mo NAV_L`: the layer is active while the pedal is down.
+- 43 `&kp F14`: hold to talk. Hyprland starts dictation on press and stops it
+  on release.
+- 44 `&kp ENTER`: push to talk (43) then Enter, with the same foot.
+- 45 `&mo NAV_L`: the layer is active while the pedal is down.
+- 46 `&mo M_HOLD`: the HOLD mouse mode is active while the pedal is down.
 - In both mouse modes, the left pedals change: 43 holds the teleport layer,
   44 holds fast pointer speed (no push to talk in mouse mode).
-- 44 `&kp F14`: hold to talk. Hyprland starts dictation on press and stops it
-  on release.
-- 45 `&mo M_HOLD`: the HOLD mouse mode is active while the pedal is down.
 - 47 `&tog M_TOG`: press to enter the TOGGLE mouse mode, press again to leave.
 - SYS layer (hold both inner thumbs, SYM + NAV): inner pedals (44, 45) put
   their unit in bootloader mode, middle pedals (43, 46) reset it. Same order

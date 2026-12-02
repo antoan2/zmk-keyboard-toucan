@@ -8,10 +8,10 @@ either one without touching the other.
 | Pedal              | Binding       | Effect                                   |
 |--------------------|---------------|------------------------------------------|
 | 47 (f, right outer) | `&tog M_TOG` | TOGGLE mode: on, press again for off     |
-| 44 (c, left inner)  | `&kp F14`    | push to talk: hold to talk               |
-| 45 (d, right inner) | `&mo M_HOLD` | HOLD mode: on while the pedal is held    |
+| 46 (e, right middle) | `&mo M_HOLD` | HOLD mode: on while the pedal is held   |
 
-Pedal 43 (b) types Enter, 46 (e) holds the NAV layer, 42 (a) types `A`.
+Outside the mouse modes: 42 (a) types `A`, 43 (b) is push to talk, 44 (c)
+types Enter, 45 (d) holds the NAV layer.
 
 ## Keys, both modes
 
@@ -58,9 +58,9 @@ The keyboard only sends a shortcut; the PC script `zone` moves the cursor.
   to right then top to bottom), `J` `K` `L` (4th column). These codes are
   invisible to the user: the fingers press the same keys as in HOLD mode.
   PC profile: `tog`.
-- Pedal 45 held while this mode is on: HOLD mode takes over until release.
+- Pedal 46 held while this mode is on: HOLD mode takes over until release.
 
-## HOLD mode (pedal 45)
+## HOLD mode (pedal 46)
 
 - Files: `config/mouse_hold.dtsi` (tuning, behaviors `&mmv_hold` `&msc_hold`,
   input listeners), `config/mouse_hold_layers.dtsi` (layers).
