@@ -47,13 +47,25 @@ Branch for the Toucan2 port: `toucan2-migration` (PR #2). Upstream remote: `touc
 3. Macro binding: define it in `config/macros.dtsi`, map its label in `raw_binding_map`.
 4. Add the drawn label to `COMBOS_BY_DISPLAY_LAYER` in `scripts/draw.py`.
 
+## Naming thumbs and pedals to the user
+
+Never give the user a bare position number (36-47): they do not read them. Use this code,
+in this order: kind, side of the hand or foot, key from left to right (G gauche, M milieu,
+D droite). Add the position number in parentheses only when it helps a code reader.
+
+| Code | Position | Key |
+|---|---|---|
+| PcGG PcGM PcGD | 36 37 38 | left-hand thumbs, from left (outer) to right (inner) |
+| PcDG PcDM PcDD | 39 40 41 | right-hand thumbs, from left (inner) to right (outer) |
+| PdGG PdGM PdGD | 42 43 44 | left-foot pedals, from left (outer) to right (inner) |
+| PdDG PdDM PdDD | 45 46 47 | right-foot pedals, from left (inner) to right (outer) |
+
 ## Keymap facts
 
 - Key positions: grid comment at the top of `config/toucan.keymap`. Thumbs: left 36 37 38,
   right 39 40 41 (39 is the innermost right).
 - The space thumb (39) is `&space NAV_L SPACE`, a hold-tap: holding activates `NAV_L` and never
-  sends a held space. Push-to-talk tools that need a held space use `&kt SPACE` on 41
-  (press once to hold, press again to release). ESC lives on the `wer` combo.
+  sends a held space. Push to talk is `F14` (thumb 36, pedal 43). ESC lives on the `wer` combo.
 - Never edit `boards/shields/toucan/`: it is upstream's file. Override nodes from
   `config/toucan.keymap` (both halves) or `config/toucan_right.keymap` (right half only,
   e.g. `&tps43_trackpad`, which does not exist on the left half; it `#include`s
