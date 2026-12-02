@@ -7,7 +7,7 @@
       "mode": "grid",
       "area": "cursor-monitor",
       "grid": {
-        "cols": 3,
+        "cols": 4,
         "rows": 3
       },
       "refine": {
@@ -32,7 +32,7 @@
       "mode": "grid",
       "area": "cursor-monitor",
       "grid": {
-        "cols": 3,
+        "cols": 4,
         "rows": 3
       },
       "refine": {

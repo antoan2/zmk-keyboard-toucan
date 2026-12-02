@@ -80,34 +80,34 @@ parse_config:
     HOLD_WHEEL_DOWN: Wheel ↓
     '&kp TOG_HYPER(U)': {t: 'Screen 1', s: 'Hyper U'}
     '&kp HOLD_HYPER(Q)': {t: 'Screen 1', s: 'Hyper Q'}
-    '&kp TOG_HYPER(N1)': {t: '↖', s: 'Hyper 1'}
-    '&kp HOLD_HYPER(W)': {t: '↖', s: 'Hyper W'}
-    '&kp TOG_HYPER(N2)': {t: '↑', s: 'Hyper 2'}
-    '&kp HOLD_HYPER(E)': {t: '↑', s: 'Hyper E'}
-    '&kp TOG_HYPER(N3)': {t: '↗', s: 'Hyper 3'}
-    '&kp HOLD_HYPER(R)': {t: '↗', s: 'Hyper R'}
-    '&kp TOG_HYPER(J)': {t: 'Col 4 · 1', s: 'Hyper J'}
-    '&kp HOLD_HYPER(T)': {t: 'Col 4 · 1', s: 'Hyper T'}
+    '&kp TOG_HYPER(N1)': {t: "■···\n····\n····"}
+    '&kp HOLD_HYPER(W)': {t: "■···\n····\n····"}
+    '&kp TOG_HYPER(N2)': {t: "·■··\n····\n····"}
+    '&kp HOLD_HYPER(E)': {t: "·■··\n····\n····"}
+    '&kp TOG_HYPER(N3)': {t: "··■·\n····\n····"}
+    '&kp HOLD_HYPER(R)': {t: "··■·\n····\n····"}
+    '&kp TOG_HYPER(J)': {t: "···■\n····\n····"}
+    '&kp HOLD_HYPER(T)': {t: "···■\n····\n····"}
+    '&kp TOG_HYPER(N4)': {t: "····\n■···\n····"}
+    '&kp HOLD_HYPER(S)': {t: "····\n■···\n····"}
+    '&kp TOG_HYPER(N5)': {t: "····\n·■··\n····"}
+    '&kp HOLD_HYPER(D)': {t: "····\n·■··\n····"}
+    '&kp TOG_HYPER(N6)': {t: "····\n··■·\n····"}
+    '&kp HOLD_HYPER(F)': {t: "····\n··■·\n····"}
+    '&kp TOG_HYPER(K)': {t: "····\n···■\n····"}
+    '&kp HOLD_HYPER(G)': {t: "····\n···■\n····"}
+    '&kp TOG_HYPER(N7)': {t: "····\n····\n■···"}
+    '&kp HOLD_HYPER(X)': {t: "····\n····\n■···"}
+    '&kp TOG_HYPER(N8)': {t: "····\n····\n·■··"}
+    '&kp HOLD_HYPER(C)': {t: "····\n····\n·■··"}
+    '&kp TOG_HYPER(N9)': {t: "····\n····\n··■·"}
+    '&kp HOLD_HYPER(V)': {t: "····\n····\n··■·"}
+    '&kp TOG_HYPER(L)': {t: "····\n····\n···■"}
+    '&kp HOLD_HYPER(B)': {t: "····\n····\n···■"}
     '&kp TOG_HYPER(I)': {t: 'Screen 2', s: 'Hyper I'}
     '&kp HOLD_HYPER(A)': {t: 'Screen 2', s: 'Hyper A'}
-    '&kp TOG_HYPER(N4)': {t: '←', s: 'Hyper 4'}
-    '&kp HOLD_HYPER(S)': {t: '←', s: 'Hyper S'}
-    '&kp TOG_HYPER(N5)': {t: '●', s: 'Hyper 5'}
-    '&kp HOLD_HYPER(D)': {t: '●', s: 'Hyper D'}
-    '&kp TOG_HYPER(N6)': {t: '→', s: 'Hyper 6'}
-    '&kp HOLD_HYPER(F)': {t: '→', s: 'Hyper F'}
-    '&kp TOG_HYPER(K)': {t: 'Col 4 · 2', s: 'Hyper K'}
-    '&kp HOLD_HYPER(G)': {t: 'Col 4 · 2', s: 'Hyper G'}
     '&kp TOG_HYPER(O)': {t: 'Screen 3', s: 'Hyper O'}
     '&kp HOLD_HYPER(Z)': {t: 'Screen 3', s: 'Hyper Z'}
-    '&kp TOG_HYPER(N7)': {t: '↙', s: 'Hyper 7'}
-    '&kp HOLD_HYPER(X)': {t: '↙', s: 'Hyper X'}
-    '&kp TOG_HYPER(N8)': {t: '↓', s: 'Hyper 8'}
-    '&kp HOLD_HYPER(C)': {t: '↓', s: 'Hyper C'}
-    '&kp TOG_HYPER(N9)': {t: '↘', s: 'Hyper 9'}
-    '&kp HOLD_HYPER(V)': {t: '↘', s: 'Hyper V'}
-    '&kp TOG_HYPER(L)': {t: 'Col 4 · 3', s: 'Hyper L'}
-    '&kp HOLD_HYPER(B)': {t: 'Col 4 · 3', s: 'Hyper B'}
 
     '&mkp LCLK': LClick
     '&mkp RCLK': RClick

@@ -6,31 +6,32 @@
         // finger on the trackpad TOUCH_L is active below, and a transparent
         // thumb would land on its speed keys.
         // E S D F move, W/R wheel up/down, J K L click. Z X C V: Super Alt Ctrl Shift
-        // (same order as NUM), for modifier-clicks and Super+drag. Thumb 39
-        // held: fast pointer (precision is the default). Right thumbs 40 41:
-        // Ctrl and Shift. Thumbs 36 and 38 do nothing. No exit key: release the pedal.
-        // Pedals stay transparent: 47 still toggles the other mode, 44 is
-        // push to talk, 45 is the held &mo itself.
+        // (same order as NUM), for modifier-clicks and Super+drag. Thumb 39 or
+        // left pedal 44 held: fast pointer (precision is the default). Thumb
+        // 37 or left pedal 43 held: teleport. Thumb 36: push to talk (F14).
+        // Right thumbs 40 41: Ctrl and Shift. Thumb 38 does nothing. No exit
+        // key: release the pedal. Other pedals stay transparent: 47 still
+        // toggles the other mode, 45 is the held &mo itself.
         hold_layer {
             display-name = "hold";
             bindings = <
 &none  &none  HOLD_WHEEL_UP  HOLD_UP  HOLD_WHEEL_DOWN  &none      &trans  &trans     &trans     &trans     &trans  &trans
 &none  &none  HOLD_LEFT   HOLD_DOWN  HOLD_RIGHT   &none                &trans  &mkp LCLK  &mkp MCLK  &mkp RCLK  &trans  &trans
 &none  &kp LGUI  &kp LALT  &kp LCTRL  &kp LSHFT  &none               &trans  &trans     &trans     &trans     &trans  &trans
-                        &none  &mo M_HOLD_TELE  &none                       &mo M_HOLD_FAST  &kp LCTRL  &kp LSHFT
-            PEDALS_TRANS
+                        &kp F14  &mo M_HOLD_TELE  &none                       &mo M_HOLD_FAST  &kp LCTRL  &kp LSHFT
+            &trans  &mo M_HOLD_TELE  &mo M_HOLD_FAST    &trans  &trans  &trans
             >;
         };
 
-        // Held with thumb 37. Q A Z: screens 1 2 3. W E R T / S D F G /
-        // X C V B: grid cells, column then row (T G B = optional 4th column).
+        // Held with thumb 37 or left pedal 43. Q A Z: screens 1 2 3.
+        // W E R T / S D F G / X C V B: 4x3 grid cells, column then row.
         // Thumbs, clicks and pedals fall through to hold_layer.
         hold_tele_layer {
             display-name = "hold tele";
             bindings = <
-&none  &kp HOLD_HYPER(Q)  &kp HOLD_HYPER(W)  &kp HOLD_HYPER(E)  &kp HOLD_HYPER(R)  &kp HOLD_HYPER(T)      &trans  &trans  &trans  &trans  &trans  &trans
-&none  &kp HOLD_HYPER(A)  &kp HOLD_HYPER(S)  &kp HOLD_HYPER(D)  &kp HOLD_HYPER(F)  &kp HOLD_HYPER(G)      &trans  &trans  &trans  &trans  &trans  &trans
-&none  &kp HOLD_HYPER(Z)  &kp HOLD_HYPER(X)  &kp HOLD_HYPER(C)  &kp HOLD_HYPER(V)  &kp HOLD_HYPER(B)      &trans  &trans  &trans  &trans  &trans  &trans
+&none  &kp HOLD_HYPER(Q)  &kp HOLD_HYPER(W)  &kp HOLD_HYPER(E)  &kp HOLD_HYPER(R)  &kp HOLD_HYPER(T)       &trans  &trans  &trans  &trans  &trans  &trans
+&none  &kp HOLD_HYPER(A)  &kp HOLD_HYPER(S)  &kp HOLD_HYPER(D)  &kp HOLD_HYPER(F)  &kp HOLD_HYPER(G)       &trans  &trans  &trans  &trans  &trans  &trans
+&none  &kp HOLD_HYPER(Z)  &kp HOLD_HYPER(X)  &kp HOLD_HYPER(C)  &kp HOLD_HYPER(V)  &kp HOLD_HYPER(B)       &trans  &trans  &trans  &trans  &trans  &trans
                         &trans  &trans  &trans                 &trans  &trans  &trans
             PEDALS_TRANS
             >;

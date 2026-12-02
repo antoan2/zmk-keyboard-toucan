@@ -42,6 +42,8 @@ Positions 42-47 are the last row of every layer, from left to right:
 - 42 `&kp A`.
 - 43 `&kp ENTER`: push to talk (44) then Enter, without the hands.
 - 46 `&mo NAV_L`: the layer is active while the pedal is down.
+- In both mouse modes, the left pedals change: 43 holds the teleport layer,
+  44 holds fast pointer speed (push to talk moves to thumb 36).
 - 44 `&kp F14`: hold to talk. Hyprland starts dictation on press and stops it
   on release.
 - 45 `&mo M_HOLD`: the HOLD mouse mode is active while the pedal is down.

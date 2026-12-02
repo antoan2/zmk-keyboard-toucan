@@ -19,28 +19,30 @@ Pedal 43 (b) types Enter, 46 (e) holds the NAV layer, 42 (a) types `A`.
  Q  -      W  wheel↑ E  up     R  wheel↓  T  -           |  right hand unchanged,
  A  -      S  left   D  down   F  right   G  -           |  except J K L =
  Z  Super  X  Alt    C  Ctrl   V  Shift   B  -           |  left, middle, right click
-           36 -      37 teleport   38 -                  |  39 fast  40 Ctrl  41 Shift
+           36 PTT    37 teleport   38 -                  |  39 fast  40 Ctrl  41 Shift
+ Left pedals: 42 -   43 teleport   44 fast
 ```
 
 - The pointer moves in precision by default (top speed / `*_PREC_DIV`). Hold
-  thumb 39 (right inner) for full speed; release it to go back to precision.
+  thumb 39 (right inner) or left pedal 44 (inner) for full speed; release it
+  to go back to precision.
 - Z X C V hold Super, Alt, Ctrl, Shift (same order as NUM): modifier-clicks,
   Super + drag moves a window in Hyprland.
-- Hold thumb 37 for the teleport layer (see below).
+- Hold thumb 37 or left pedal 43 (middle) for the teleport layer (see below).
 - Drag: hold `J`, move with `E S D F`.
 - Ctrl-click and Shift-click: right thumbs 40 and 41.
 - The other left-hand keys do nothing (`&none`), so no letter or home-row mod
   fires by accident. Combos are limited to the base layer: they are off in both
   modes, so `S D F` pressed together do not send Tab or Enter.
-- Push to talk (pedal 44) works on every layer except SYS, where the pedals
-  reboot their unit.
+- Push to talk: thumb 36 in both mouse modes (pedal 44 is fast there); pedal
+  44 elsewhere, except on SYS, where the pedals reboot their unit.
 
-### Teleport layer (thumb 37 held)
+### Teleport layer (thumb 37 or left pedal 43 held)
 
 ```
- Q  screen 1   W E R T   row 1 of the grid
+ Q  screen 1   W E R T   row 1 of the 4x3 grid
  A  screen 2   S D F G   row 2
- Z  screen 3   X C V B   row 3        (T G B = 4th column, used by 4x3 grids)
+ Z  screen 3   X C V B   row 3
 ```
 
 The keyboard only sends a shortcut; the PC script `zone` moves the cursor.
@@ -145,7 +147,6 @@ zone -p hold show         # print the effective settings
 | Setting                         | What it does                                                         | Why test it                                             |
 |---------------------------------|----------------------------------------------------------------------|---------------------------------------------------------|
 | `mode: grid`, 3x3               | one press, one of 9 cells                                            | the baseline; keys match `W E R / S D F / X C V`        |
-| `mode: grid`, 4x3               | adds the `T G B` column                                              | finer on wide screens, same single press                |
 | `mode: refine`                  | first press picks a cell, the next one within `timeout_ms` picks a sub-cell | 81 targets with two presses, fewer arrow moves after |
 | `area: cursor-monitor`          | grid on the monitor that holds the cursor                            | predictable: nothing depends on focus                   |
 | `area: focused-monitor`         | grid on the focused monitor                                          | useful if you switch screens with Hyprland binds        |
