@@ -49,16 +49,17 @@ Branch for the Toucan2 port: `toucan2-migration` (PR #2). Upstream remote: `touc
 
 ## Naming thumbs and pedals to the user
 
-Never give the user a bare position number (36-47): they do not read them. Use this code,
-in this order: kind, side of the hand or foot, key from left to right (G gauche, M milieu,
-D droite). Add the position number in parentheses only when it helps a code reader.
+Never give the user a bare position number (36-47): they do not read them. Write the
+kind and side in full (pouce gauche, pouce droit, pied gauche, pied droit), then a
+3-mark code for the key, from left to right: `|··` left, `·|·` middle, `··|` right.
+Add the position number in parentheses only when it helps a code reader.
 
-| Code | Position | Key |
-|---|---|---|
-| PcGG PcGM PcGD | 36 37 38 | left-hand thumbs, from left (outer) to right (inner) |
-| PcDG PcDM PcDD | 39 40 41 | right-hand thumbs, from left (inner) to right (outer) |
-| PdGG PdGM PdGD | 42 43 44 | left-foot pedals, from left (outer) to right (inner) |
-| PdDG PdDM PdDD | 45 46 47 | right-foot pedals, from left (inner) to right (outer) |
+| Code | Position |
+|---|---|
+| pouce gauche `\|··` `·\|·` `··\|` | 36 37 38 (outer → inner) |
+| pouce droit `\|··` `·\|·` `··\|` | 39 40 41 (inner → outer) |
+| pied gauche `\|··` `·\|·` `··\|` | 42 43 44 (outer → inner) |
+| pied droit `\|··` `·\|·` `··\|` | 45 46 47 (inner → outer) |
 
 ## Keymap facts
 
