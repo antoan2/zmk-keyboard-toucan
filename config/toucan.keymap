@@ -256,10 +256,10 @@
         num_layer {
             display-name = "num";
             bindings = <
-&trans  &none     &none     &none      &none             &none       &kp PLUS   HT_7_F7  HT_8_F8  HT_9_F9  HT_STAR_F10   &trans
-&trans  &kp LGUI  &kp LALT  &kp LCTRL  &hmsl LSHIFT DOT  &kp COLON   &kp EQUAL  HT_4_F4  HT_5_F5  HT_6_F6  HT_SLASH_F11  &trans
-&trans  &none     &none     &none      &kp FSLH          &none       &kp MINUS  HT_1_F1  HT_2_F2  HT_3_F3  &kp F12       &trans
-                                        &trans  &trans  &trans         &trans  &kp NUMBER_0  &kp COMMA
+&trans  &none     &kp FSLH  &kp ASTRK  &none      &kp COLON   &none      HT_7_F7  HT_8_F8  HT_9_F9  &kp F10  &trans
+&trans  &kp LGUI  &kp LALT  &kp LCTRL  &kp LSHFT  &kp DOT     &none      HT_4_F4  HT_5_F5  HT_6_F6  &kp F11  &trans
+&trans  &none     &kp MINUS &kp PLUS   &kp EQUAL  &none       &none      HT_1_F1  HT_2_F2  HT_3_F3  &kp F12  &trans
+                                        &trans  &trans  &trans         &trans  &kp NUMBER_0  &none
             PEDALS_TRANS
             >;
         };

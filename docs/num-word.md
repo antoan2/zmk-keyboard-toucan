@@ -39,7 +39,12 @@ Any other key turns NUM off, then types itself: `F1` to `F12`, `F14` (thumb
 Pedal 43 is the natural end: type the number, press Enter with the foot.
 
 Thumb 39 keeps Space (`&trans`), so Space ends the number and types the space:
-`12 apples`. Thumb 40 is `0`, thumb 41 is `,`; `.` stays on `F`.
+`12 apples`. Thumb 40 is `0`; thumb 41 is free.
+
+Left hand, every symbol on the top and bottom rows (QWERTY names):
+`/` W, `*` E, `:` T, `.` G, `-` X, `+` C, `=` V. A S D F hold Gui Alt Ctrl
+Shift (plain modifiers, no tap). The right hand holds 7-8-9 / 4-5-6 / 1-2-3
+(F1-F9 on hold) and F10, F11, F12 on the outer column.
 
 Limit of the current NUM layer: letters, Enter, Escape and Tab cannot be typed
 while NUM is on. The free left-hand keys are `&none`. The base-layer combos
