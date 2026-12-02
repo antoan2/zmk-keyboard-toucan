@@ -24,6 +24,7 @@ parse_config:
     '&hmrr LALT L': {t: L, h: Alt}
     '&kp LS(RGUI)': ⇧+Gui
     '&caps_word': CAPS
+    '&num_word 3': NUM WORD
     '&tog NAV_L': NAV ↔
     HT_1_F1: {t: '1', h: F1}
     HT_2_F2: {t: '2', h: F2}
@@ -239,6 +240,7 @@ parse_config:
   zmk_combos:
     combo_caps: {draw_separate: true}
     combo_apps: {draw_separate: true}
+    combo_num_word: {draw_separate: true}
     combo_enter_ctrl: {align: top, offset: 0.01, width: 50}
     combo_space: {align: bottom, offset: 0.01, width: 50}
     combo_esc: {align: top, offset: 0.01, width: 50}
