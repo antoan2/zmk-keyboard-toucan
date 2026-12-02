@@ -50,11 +50,11 @@ layers:
   - ENTER
   - ''
   - A
-  - ENTER
   - Push to talk
+  - ENTER
+  - nav
   - t: Mouse
     h: hold
-  - nav
   - t: Mouse
     h: toggle
   nav:
@@ -118,10 +118,10 @@ layers:
     type: trans
   - t: ▽
     type: trans
-  - t: ▽
-    type: trans
   - t: NAV
     type: held
+  - t: ▽
+    type: trans
   - t: ▽
     type: trans
   sym:
@@ -617,10 +617,10 @@ layers:
     h: hold
   - t: Fast
     h: hold
-  - t: HOLD
-    type: held
   - t: ▽
     type: trans
+  - t: HOLD
+    type: held
   - t: ▽
     type: trans
   hold tele:
@@ -738,10 +738,10 @@ layers:
     type: held
   - t: ▽
     type: trans
-  - t: HOLD
-    type: held
   - t: ▽
     type: trans
+  - t: HOLD
+    type: held
   - t: ▽
     type: trans
   Combos/Symbols:
